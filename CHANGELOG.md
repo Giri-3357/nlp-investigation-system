@@ -4,6 +4,26 @@ Each entry says what changed in the pipeline and why. Bump `project.pipeline_ver
 in `configs/default.yaml` to match, so every document in the database records which
 version processed it (column `documents.pipeline_version`).
 
+## 0.3.1 (2026-12-09)
+
+Found by the first Phase 2a run on the real corpus (603 documents, 88,789 chunks).
+
+- **Classifier label schemes.** With EDGAR filing slots as classes, `supplementary_exhibit`
+  had F1 0.0: all 43 EX-99.2 exhibits were predicted as press releases. They come from only
+  4 companies (NVIDIA 18, AMD 18, ADI 5, Intel 2) and read like the press release they
+  accompany, so company-grouped folds leave nothing general to learn. New default
+  `--labels merged` (press releases + EX-99.2 = `earnings_release`); `--labels fine` keeps
+  the old classes for comparison. Each scheme writes its own results file.
+- **Masking sanity check:** the classifier now reports how many documents the cover-word
+  masking actually changed, so an unchanged score can be told apart from a no-op ablation.
+- **Document-level threshold 0.9** (`--doc-threshold`); chunks stay at 0.8. At 0.8 the
+  5 document "duplicates" were all pairs of consecutive 10-Qs (similarity 0.80-0.84).
+- **MinHash estimate error is measured on planted pairs** (mean and 95th percentile).
+  Before, it was measured on random pairs, where both values are about 0, so the reported
+  0.000 said nothing.
+- Progress messages every 100 documents during the document stage.
+- Tests: 49 -> 52.
+
 ## 0.3.0 (2026-12-09)
 
 Phase 2a: document classification (Step 2.3) and duplicate detection (Step 2.4).

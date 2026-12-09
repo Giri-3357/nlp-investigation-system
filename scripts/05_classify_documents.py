@@ -23,13 +23,16 @@ def main():
     ap.add_argument("--max-words", type=int, default=2000, help="words read from the start of each document")
     ap.add_argument("--min-class-count", type=int, default=10, help="classes with fewer documents are not trained on")
     ap.add_argument("--threshold", type=float, default=0.6, help="below this confidence a prediction is 'uncertain'")
+    ap.add_argument("--labels", choices=["merged", "fine"], default="merged",
+                    help="merged (default): press releases and EX-99.2 exhibits form one class 'earnings_release'; "
+                         "fine: EDGAR's filing slots as separate classes")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     store = Store(cfg["paths"]["database"])
     model, results, predictions = run_classification(
         store, max_words=args.max_words, min_class_count=args.min_class_count, threshold=args.threshold,
-        seed=cfg["project"].get("seed", 13))
+        seed=cfg["project"].get("seed", 13), scheme=args.labels)
     store.close()
 
     print("\n== Macro-F1 with company-grouped cross-validation (unseen companies in each test fold)")
@@ -59,7 +62,7 @@ def main():
         print("  (none)")
     print(f"\n{results['n_uncertain']} documents labelled 'uncertain' (confidence below {args.threshold})")
 
-    out = cfg["root"] / "reports" / "results" / "doc_classifier.json"
+    out = cfg["root"] / "reports" / "results" / f"doc_classifier_{args.labels}.json"
     save_results(results, out)
     model_path = cfg["root"] / "models" / "doc_classifier.joblib"
     model_path.parent.mkdir(parents=True, exist_ok=True)

@@ -31,22 +31,34 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config")
     ap.add_argument("--level", choices=["both", "doc", "chunk"], default="both")
-    ap.add_argument("--threshold", type=float, default=0.8)
+    ap.add_argument("--threshold", type=float, default=0.8, help="chunk level (estimated Jaccard)")
+    ap.add_argument("--doc-threshold", type=float, default=0.9,
+                    help="document level: consecutive 10-Qs share about 80%% of their wording, so 0.8 would "
+                         "flag different quarters; true copies are near 1.0")
     ap.add_argument("--no-eval", action="store_true", help="skip the planted-duplicate evaluation")
     ap.add_argument("--export", type=int, default=50, help="pairs exported for manual precision labelling")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     store = Store(cfg["paths"]["database"])
-    report = {"threshold": args.threshold}
+    report = {"threshold_chunk": args.threshold, "threshold_doc": args.doc_threshold}
     levels = ["doc", "chunk"] if args.level == "both" else [args.level]
     for level in levels:
-        print(f"\n== {level}-level near-duplicates (estimated Jaccard >= {args.threshold})")
-        stats, items, sigs, groups = find_duplicates(store, level, threshold=args.threshold)
+        threshold = args.doc_threshold if level == "doc" else args.threshold
+        print(f"\n== {level}-level near-duplicates (estimated Jaccard >= {threshold})")
+        if level == "doc":
+            print("  (first run: about 1-3 minutes, progress every 100 documents)")
+        stats, items, sigs, groups = find_duplicates(store, level, threshold=threshold)
         report[level] = stats
         print(f"  {stats['items']} items, {stats['new_signatures']} new signatures, {stats['groups']} groups, "
               f"{stats['items_in_groups']} items in groups ({stats['share_in_groups']:.1%}), "
               f"{stats['exact_duplicates']} exact copies of their canonical item")
+        if level == "doc":
+            for g in groups:
+                canon = min(g, key=lambda i: items[i][2])
+                for i in sorted(g, key=lambda i: items[i][2]):
+                    if i != canon:
+                        print(f"    {items[i][0]}  ~  {items[canon][0]}")
         biggest = sorted(groups, key=len, reverse=True)[:5]
         if biggest:
             print("  largest groups (size: canonical item | start of text):")
@@ -82,7 +94,8 @@ def main():
                 neg = ev["random_pairs_different_documents"]
                 print(f"  false-positive rate on {neg['n_pairs']} random pairs from different documents: "
                       f"{neg['false_positive_rate']:.3f}")
-                print(f"  mean |estimated - true Jaccard|: {ev['estimate_error_mean_abs']:.3f}")
+                print(f"  MinHash estimate error on planted pairs: mean {ev['estimate_error_mean_abs']:.3f}, "
+                      f"95th percentile {ev['estimate_error_p95_abs']:.3f}")
                 print(f"  LSH candidate probability by Jaccard: {ev['lsh_curve']}")
 
             pairs_path = cfg["root"] / "reports" / "results" / "dedup_pairs_to_label.csv"

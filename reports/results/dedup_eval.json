@@ -1,12 +1,13 @@
 {
-  "threshold": 0.8,
+  "threshold_chunk": 0.8,
+  "threshold_doc": 0.9,
   "doc": {
     "level": "doc",
     "items": 589,
     "new_signatures": 0,
-    "groups": 5,
-    "items_in_groups": 10,
-    "share_in_groups": 0.01697792869269949,
+    "groups": 0,
+    "items_in_groups": 0,
+    "share_in_groups": 0.0,
     "exact_duplicates": 0
   },
   "chunk": {
@@ -76,7 +77,8 @@
       "false_positive_rate": 0.0,
       "n_pairs": 296
     },
-    "estimate_error_mean_abs": 0.00011615420486982904,
+    "estimate_error_mean_abs": 0.016103447465141887,
+    "estimate_error_p95_abs": 0.059937038502109706,
     "lsh_curve": {
       "0.3": 0.001,
       "0.5": 0.061,

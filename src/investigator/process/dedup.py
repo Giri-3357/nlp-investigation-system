@@ -148,7 +148,8 @@ def signatures_for(store, items, level, hasher, log=print):
         else:
             sigs[i] = hasher.signature(text)
             new_rows.append((item_id, level, crc, sigs[i].astype(np.uint32).tobytes()))
-        if log and (i + 1) % 20000 == 0:
+        step = 100 if level == "doc" else 20000
+        if log and (i + 1) % step == 0:
             log(f"  {level}: {i + 1}/{len(items)} signatures")
     with store.conn:
         store.conn.executemany("INSERT OR REPLACE INTO minhash VALUES (?,?,?,?)", new_rows)
@@ -224,7 +225,7 @@ def planted_evaluation(items, n_samples=300, threshold=0.8, bands=16, rows=8, se
     if len(pool) < 10:
         return {"skipped": f"only {len(pool)} chunks with enough words for a planted evaluation"}
     sample = rng.sample(pool, min(n_samples, len(pool)))
-    results = {}
+    results, planted_errors = {}, []
     for kind in PERTURBATIONS:
         found, sims, true_j = 0, [], []
         for _, text, _ in sample:
@@ -235,6 +236,7 @@ def planted_evaluation(items, n_samples=300, threshold=0.8, bands=16, rows=8, se
             found += int(candidate and est >= threshold)
             sims.append(est)
             true_j.append(exact_jaccard(hasher.shingles(text), hasher.shingles(copy)))
+            planted_errors.append(abs(est - true_j[-1]))
         results[kind] = {"recall": found / len(sample), "mean_estimated_jaccard": float(np.mean(sims)),
                          "mean_true_jaccard": float(np.mean(true_j))}
     # negatives: random pairs of chunks from different documents
@@ -249,7 +251,10 @@ def planted_evaluation(items, n_samples=300, threshold=0.8, bands=16, rows=8, se
         errors.append(abs(est - exact_jaccard(hasher.shingles(ta), hasher.shingles(tb))))
     results["random_pairs_different_documents"] = {"false_positive_rate": false_pos / max(1, len(errors)),
                                                    "n_pairs": len(errors)}
-    results["estimate_error_mean_abs"] = float(np.mean(errors)) if errors else None
+    # Accuracy of the MinHash estimate, measured where similarity actually varies (planted
+    # pairs). On random pairs both values are about 0, so their error says nothing.
+    results["estimate_error_mean_abs"] = float(np.mean(planted_errors))
+    results["estimate_error_p95_abs"] = float(np.percentile(planted_errors, 95))
     results["lsh_curve"] = {f"{j:.1f}": round(candidate_probability(j, bands, rows), 3)
                             for j in (0.3, 0.5, 0.6, 0.7, 0.8, 0.9)}
     return results

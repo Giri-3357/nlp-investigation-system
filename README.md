@@ -13,7 +13,7 @@ and stored in SQLite with incremental updates.
 | Chunks with `[company \| form \| period \| section]` headers | A: justified text representation |
 | SQLite tables `documents`, `chunks`, `facts` | A: metadata management; B: temporal and numeric retrieval later |
 | `add_document()`, re-runs that skip unchanged files | A: incremental addition without rebuilding |
-| 49 tests that run offline | Evidence that the pipeline is correct |
+| 52 tests that run offline | Evidence that the pipeline is correct |
 
 Still to come in Phase 2: document classification (2.3), duplicate detection (2.4), and entity and relation extraction (2.5).
 
@@ -33,7 +33,7 @@ pip install -e .
 pytest -q
 ```
 
-Expected: `49 passed`. The tests use a fake SEC server, so they need no internet. If any test fails, stop and fix it first.
+Expected: `52 passed`. The tests use a fake SEC server, so they need no internet. If any test fails, stop and fix it first.
 
 ## 1. Configure
 
@@ -161,13 +161,18 @@ pip install -r requirements.txt
 pytest -q
 ```
 
-Expected: `49 passed`.
+Expected: `52 passed`.
 
 ### Step 2.3: classify documents from their text
 
 ```bash
-python scripts/05_classify_documents.py
+python scripts/05_classify_documents.py --labels fine    # EDGAR's filing slots as classes (the "before")
+python scripts/05_classify_documents.py                  # merged, content-based classes (default, the "after")
 ```
+
+Each run writes its own results file (`doc_classifier_fine.json`, `doc_classifier_merged.json`); the database keeps the labels of the last run, so run the merged one last.
+
+**Why two label schemes:** with filing slots, EX-99.2 exhibits are never recognised (F1 0.0 on the real corpus). Only 4 companies file them (NVIDIA, AMD, ADI, Intel), and they read like the press release they accompany, so under company-grouped evaluation there is nothing general to learn. "merged" defines the class by content: press releases and their supplementary exhibits are both `earnings_release`. Report both: the comparison shows why the label definition matters.
 
 The labels come free from EDGAR (10-K → annual report, 10-Q → quarterly report, 8-K EX-99.1 → press release, other EX-99.x → supplementary exhibit). The classifier must recognise them from the words alone, so it also works for files without metadata.
 
@@ -187,7 +192,9 @@ Saved: `reports/results/doc_classifier.json` (all metrics), `models/doc_classifi
 python scripts/06_find_duplicates.py
 ```
 
-The first run computes about 90,000 MinHash signatures (1–3 minutes); later runs reuse them and only hash new or changed text.
+The first run computes about 90,000 MinHash signatures (a few minutes; the document stage prints progress every 100 documents); later runs reuse them and only hash new or changed text. **Don't press keys while it runs**: Ctrl+C stops it.
+
+**Two thresholds:** chunks use 0.8; whole documents use 0.9 (`--doc-threshold`). Consecutive 10-Qs of one company share about 80% of their wording, so at 0.8 different quarters were flagged as "duplicates"; true copies (re-filed or copied documents) sit near 1.0.
 
 **Read the output:**
 

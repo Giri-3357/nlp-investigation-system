@@ -37,8 +37,21 @@ FORM_WORDS = re.compile(
 
 
 # ----------------------------------------------------------------------------- labels
-def label_for(row):
+# "fine" follows EDGAR's filing slots. "merged" follows content: EX-99.2 exhibits (CFO
+# commentary, supplementary tables) are filed by only a few companies and read like the
+# press release they accompany, so both become "earnings_release".
+LABEL_SCHEMES = ("merged", "fine")
+
+
+def label_for(row, scheme="fine"):
     """Gold label from metadata, or None for documents that are not classified (XBRL JSON)."""
+    label = _fine_label(row)
+    if scheme == "merged" and label in ("press_release", "supplementary_exhibit"):
+        return "earnings_release"
+    return label
+
+
+def _fine_label(row):
     if row.get("source_type") == "xbrl_companyfacts" or row.get("format") == "json":
         return None
     form = base_form(row.get("form") or "")
@@ -92,6 +105,9 @@ def cross_validate(texts, labels, groups, method, n_splits=5, seed=13):
     for train, test in folds.split(texts, y, groups):
         if method == "keywords":
             p = np.array([keyword_rule(texts[i]) for i in test], dtype=object)
+            if "earnings_release" in classes:     # merged scheme: the rule's exhibit labels merge too
+                p = np.array(["earnings_release" if x in ("press_release", "supplementary_exhibit") else x
+                              for x in p], dtype=object)
         else:
             model = build_model(seed) if method == "tfidf_lr" else DummyClassifier(strategy="most_frequent")
             model.fit([texts[i] for i in train], y[train])
@@ -116,12 +132,13 @@ def summarise(labels, preds, fold_scores):
     }
 
 
-def run_classification(store, max_words=2000, min_class_count=10, n_splits=5, threshold=0.6, seed=13, log=print):
+def run_classification(store, max_words=2000, min_class_count=10, n_splits=5, threshold=0.6, seed=13,
+                       scheme="merged", log=print):
     """Evaluate baselines and the TF-IDF model, then label every document in the database."""
     rows = {r["doc_id"]: r for r in store.query("SELECT * FROM documents")}
     texts_by_id = store.document_texts(max_words=max_words)
 
-    gold = {d: label_for(rows[d]) for d in texts_by_id}
+    gold = {d: label_for(rows[d], scheme) for d in texts_by_id}
     counts = Counter(l for l in gold.values() if l)
     trainable = {c for c, n in counts.items() if n >= min_class_count}
     ids = sorted(d for d, l in gold.items() if l in trainable)
@@ -137,7 +154,15 @@ def run_classification(store, max_words=2000, min_class_count=10, n_splits=5, th
     if skipped:
         log(f"Too few documents to train on (< {min_class_count}): {skipped}; predicted as out-of-scope tests")
 
-    results = {"setup": {"max_words": max_words, "n_splits": n_splits, "min_class_count": min_class_count,
+    # Sanity check for the ablation: how much text does masking actually remove?
+    hits = [len(FORM_WORDS.findall(t)) for t in texts]
+    masking = {"documents_with_cover_words": sum(h > 0 for h in hits) / len(hits),
+               "mean_matches_per_document": float(np.mean(hits))}
+    log(f"Masking removes cover words from {masking['documents_with_cover_words']:.0%} of documents "
+        f"({masking['mean_matches_per_document']:.1f} matches per document on average)")
+
+    results = {"setup": {"scheme": scheme, "masking": masking,
+                         "max_words": max_words, "n_splits": n_splits, "min_class_count": min_class_count,
                          "class_counts": dict(counts), "trained_classes": sorted(trainable),
                          "n_documents": len(ids), "n_companies": len(set(groups))},
                "runs": {}}

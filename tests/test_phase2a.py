@@ -177,3 +177,24 @@ def test_planted_evaluation_runs(corpus):
     assert ev["identical"]["recall"] == 1.0
     assert ev["change_numbers"]["recall"] > 0.8
     assert ev["random_pairs_different_documents"]["false_positive_rate"] < 0.1
+
+
+# ------------------------------------------------------------------- 0.3.1 additions
+def test_merged_label_scheme():
+    assert label_for({"form": "8-K", "exhibit_type": "EX-99.2"}, "merged") == "earnings_release"
+    assert label_for({"form": "8-K", "exhibit_type": "EX-99.1"}, "merged") == "earnings_release"
+    assert label_for({"form": "10-Q"}, "merged") == "quarterly_report"
+
+
+def test_fine_scheme_keeps_exhibit_classes_and_reports_masking(corpus):
+    _, results, _ = run_classification(corpus, min_class_count=5, n_splits=4, scheme="fine", log=lambda *_: None)
+    assert "supplementary_exhibit" in results["setup"]["trained_classes"]
+    assert results["setup"]["masking"]["documents_with_cover_words"] > 0.9   # the ablation really removes words
+    _, merged, _ = run_classification(corpus, min_class_count=5, n_splits=4, scheme="merged", log=lambda *_: None)
+    assert merged["setup"]["trained_classes"] == ["annual_report", "earnings_release", "quarterly_report"]
+
+
+def test_estimate_error_is_measured_on_planted_pairs(corpus):
+    _, items, _, _ = find_duplicates(corpus, "chunk", log=None)
+    ev = planted_evaluation(items, n_samples=40, min_words=20)
+    assert 0 < ev["estimate_error_mean_abs"] < 0.06 and "estimate_error_p95_abs" in ev
