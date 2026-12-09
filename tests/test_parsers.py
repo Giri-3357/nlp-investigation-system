@@ -161,3 +161,24 @@ def test_older_annual_report_layout_starts_item_1_at_our_strategy(fixtures_dir):
     assert "Item 1: Our Strategy" in by_title
     assert "Natural Capital" in by_title["Item 1: Our Strategy"]          # business text is in Item 1 ...
     assert "Natural Capital" not in by_title["Front matter"]              # ... not in the front matter
+
+
+# ------------------------------------------------------------- multi-column PDF pages
+def test_pdf_columns_are_read_one_after_the_other(fixtures_dir):
+    doc = parse_pdf(fixtures_dir / "sample_two_column.pdf", {"doc_id": "ACME_pdf_cols", "title": "t"})
+    page1 = doc.sections[0].text
+    flat = " ".join(page1.split())
+    # each column's sentence stays whole ...
+    assert "Our Steering Committee sets the sustainability strategy and reviews progress every quarter." in flat
+    assert "Accelerated computing helps researchers model wildfires and protect wildlife habitats." in flat
+    # ... and lines of different columns are never glued together
+    assert "sustainability Accelerated" not in flat
+    # the left column comes before the right one, the heading first, running header/footer removed
+    assert flat.index("Governance and Impact Overview") < flat.index("Our Steering") < flat.index("Accelerated computing")
+    assert "Acme Sustainability Report 2024" not in flat and "Sustainability Report |" not in flat
+
+
+def test_pdf_plain_layout_interleaves_columns(fixtures_dir):
+    # the old reader, kept for comparison: it reads straight across the page
+    doc = parse_pdf(fixtures_dir / "sample_two_column.pdf", {"doc_id": "ACME_pdf_plain", "title": "t"}, layout="plain")
+    assert "sustainability Accelerated" in " ".join(doc.sections[0].text.split())

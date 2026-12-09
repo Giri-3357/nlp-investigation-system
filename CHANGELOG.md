@@ -4,6 +4,21 @@ Each entry says what changed in the pipeline and why. Bump `project.pipeline_ver
 in `configs/default.yaml` to match, so every document in the database records which
 version processed it (column `documents.pipeline_version`).
 
+## 0.2.2 (2026-12-09)
+
+Found by reading PDF chunks after adding the first manual source (NVIDIA Sustainability
+Report FY2025): sentences from two or three text columns were woven together, e.g.
+"This committee is helping protect wildlife and mitigate include in our reporting...".
+
+- **Column-aware PDF reading.** `parse_pdf` now uses pdfminer's layout analysis (already
+  installed with pdfplumber): text is grouped into blocks (paragraphs, column segments)
+  and read block by block. The old line-by-line reader stays available as
+  `layout="plain"` (config `ingest.pdf_layout: plain`) so the two can be compared later.
+- Header/footer removal on PDF pages keeps blank lines, which now separate text blocks.
+- Known limitation: very complex layouts (sidebars, text inside charts or images) can still
+  come out in an imperfect order; scanned PDFs still need OCR.
+- Tests: 36 -> 38 (two-column and three-column test PDF).
+
 ## 0.2.1 (2026-12-09)
 
 Found by the Item 1 coverage check (61/66): Intel's 10-Ks filed 2021-2024 have no

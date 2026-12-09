@@ -263,11 +263,15 @@ def split_items(text, form="10-K"):
 
 
 # ------------------------------------------------------------------------------ PDF
-def parse_pdf(path, meta):
-    import pdfplumber
+def parse_pdf(path, meta, layout="columns"):
+    """One section per page, with page numbers kept for citations.
 
-    with pdfplumber.open(path) as pdf:
-        pages = [(i + 1, page.extract_text() or "") for i, page in enumerate(pdf.pages)]
+    layout="columns" (default) uses pdfminer's layout analysis: text is grouped into
+    blocks (paragraphs, column segments) and read block by block, so two- and three-
+    column pages are not mixed line by line. layout="plain" reads straight across the
+    page (pdfplumber), which interleaves columns; it is kept for comparison (Step 8).
+    """
+    pages = _pdf_pages_columns(path) if layout == "columns" else _pdf_pages_plain(path)
     pages = strip_running_lines(pages)
     sections = []
     for number, text in pages:
@@ -280,23 +284,48 @@ def parse_pdf(path, meta):
     return Document(meta["doc_id"], "pdf", meta, sections, title=meta.get("title", ""))
 
 
+def _pdf_pages_columns(path):
+    """[(page number, text)], each text block separated by a blank line (= a paragraph)."""
+    from pdfminer.high_level import extract_pages
+    from pdfminer.layout import LAParams, LTTextContainer
+
+    pages = []
+    for number, layout in enumerate(extract_pages(str(path), laparams=LAParams()), start=1):
+        blocks = [el.get_text().strip("\n") for el in layout if isinstance(el, LTTextContainer)]
+        pages.append((number, "\n\n".join(b for b in blocks if b.strip())))
+    return pages
+
+
+def _pdf_pages_plain(path):
+    import pdfplumber
+
+    with pdfplumber.open(path) as pdf:
+        return [(i + 1, page.extract_text() or "") for i, page in enumerate(pdf.pages)]
+
+
 def strip_running_lines(pages, edge=2, min_share=0.5):
-    """Remove headers/footers: lines in the top or bottom `edge` lines of most pages.
+    """Remove headers/footers: lines in the top or bottom `edge` text lines of most pages.
 
     Digits are masked so "Annual Report 2023 | 14" and "... | 15" count as the same line.
+    Blank lines are kept: they separate the text blocks (paragraphs) of a page.
     """
     if len(pages) < 3:
         return pages
     key = lambda s: re.sub(r"\d+", "#", s.strip().lower())
+    split = [(n, t.split("\n")) for n, t in pages]
+
+    def edge_lines(lines):
+        filled = [i for i, l in enumerate(lines) if l.strip()]
+        return set(filled[:edge] + filled[-edge:])
+
     counts = Counter()
-    split = [(n, [l for l in t.split("\n") if l.strip()]) for n, t in pages]
     for _, lines in split:
-        counts.update({key(l) for l in lines[:edge] + lines[-edge:]})
+        counts.update({key(lines[i]) for i in edge_lines(lines)})
     running = {k for k, c in counts.items() if c >= max(3, min_share * len(pages))}
     out = []
     for n, lines in split:
-        keep = [l for i, l in enumerate(lines)
-                if not ((i < edge or i >= len(lines) - edge) and key(l) in running)]
+        edges = edge_lines(lines)
+        keep = [l for i, l in enumerate(lines) if not (i in edges and key(l) in running)]
         out.append((n, "\n".join(keep)))
     return out
 
@@ -400,7 +429,7 @@ def parse_document(meta, cfg):
     if fmt == "html":
         return parse_html(path, meta)
     if fmt == "pdf":
-        return parse_pdf(path, meta)
+        return parse_pdf(path, meta, cfg.get("ingest", {}).get("pdf_layout", "columns"))
     if fmt == "json" and meta.get("source_type") == "xbrl_companyfacts":
         c = cfg["corpus"]
         return parse_companyfacts(path, meta, cfg["xbrl"]["key_tags"], c.get("filed_from"), c.get("filed_to"))
