@@ -1,0 +1,430 @@
+{
+  "setup": {
+    "max_words": 2000,
+    "n_splits": 5,
+    "min_class_count": 10,
+    "class_counts": {
+      "annual_report": 66,
+      "quarterly_report": 205,
+      "press_release": 274,
+      "supplementary_exhibit": 43,
+      "sustainability_report": 1
+    },
+    "trained_classes": [
+      "annual_report",
+      "press_release",
+      "quarterly_report",
+      "supplementary_exhibit"
+    ],
+    "n_documents": 588,
+    "n_companies": 15
+  },
+  "runs": {
+    "majority/full_text": {
+      "macro_f1": 0.15893271461716937,
+      "macro_f1_fold_mean": 0.15920148247845609,
+      "macro_f1_fold_sd": 0.006521928301290911,
+      "accuracy": 0.46598639455782315,
+      "per_class": {
+        "annual_report": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 66
+        },
+        "press_release": {
+          "precision": 0.46598639455782315,
+          "recall": 1.0,
+          "f1": 0.6357308584686775,
+          "support": 274
+        },
+        "quarterly_report": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 205
+        },
+        "supplementary_exhibit": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 43
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "annual_report",
+          "press_release",
+          "quarterly_report",
+          "supplementary_exhibit"
+        ],
+        "matrix": [
+          [
+            0,
+            66,
+            0,
+            0
+          ],
+          [
+            0,
+            274,
+            0,
+            0
+          ],
+          [
+            0,
+            205,
+            0,
+            0
+          ],
+          [
+            0,
+            43,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "keywords/full_text": {
+      "macro_f1": 0.8111373307990694,
+      "macro_f1_fold_mean": 0.7606050369472801,
+      "macro_f1_fold_sd": 0.0977410570263891,
+      "accuracy": 0.8214285714285714,
+      "per_class": {
+        "annual_report": {
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
+          "f1": 0.9565217391304348,
+          "support": 66
+        },
+        "press_release": {
+          "precision": 0.9635416666666666,
+          "recall": 0.6751824817518248,
+          "f1": 0.7939914163090128,
+          "support": 274
+        },
+        "quarterly_report": {
+          "precision": 0.8299595141700404,
+          "recall": 1.0,
+          "f1": 0.9070796460176991,
+          "support": 205
+        },
+        "supplementary_exhibit": {
+          "precision": 0.5510204081632653,
+          "recall": 0.627906976744186,
+          "f1": 0.5869565217391305,
+          "support": 43
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "annual_report",
+          "press_release",
+          "quarterly_report",
+          "supplementary_exhibit"
+        ],
+        "matrix": [
+          [
+            66,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            185,
+            41,
+            22
+          ],
+          [
+            0,
+            0,
+            205,
+            0
+          ],
+          [
+            2,
+            7,
+            1,
+            27
+          ]
+        ]
+      }
+    },
+    "tfidf_lr/full_text": {
+      "macro_f1": 0.724412183295432,
+      "macro_f1_fold_mean": 0.7260420577852065,
+      "macro_f1_fold_sd": 0.015495808209089579,
+      "accuracy": 0.9217687074829932,
+      "per_class": {
+        "annual_report": {
+          "precision": 0.9565217391304348,
+          "recall": 1.0,
+          "f1": 0.9777777777777777,
+          "support": 66
+        },
+        "press_release": {
+          "precision": 0.8643533123028391,
+          "recall": 1.0,
+          "f1": 0.9272419627749577,
+          "support": 274
+        },
+        "quarterly_report": {
+          "precision": 1.0,
+          "recall": 0.9853658536585366,
+          "f1": 0.9926289926289926,
+          "support": 205
+        },
+        "supplementary_exhibit": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 43
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "annual_report",
+          "press_release",
+          "quarterly_report",
+          "supplementary_exhibit"
+        ],
+        "matrix": [
+          [
+            66,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            274,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            202,
+            0
+          ],
+          [
+            0,
+            43,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "majority/masked_cover_words": {
+      "macro_f1": 0.15893271461716937,
+      "macro_f1_fold_mean": 0.15920148247845609,
+      "macro_f1_fold_sd": 0.006521928301290911,
+      "accuracy": 0.46598639455782315,
+      "per_class": {
+        "annual_report": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 66
+        },
+        "press_release": {
+          "precision": 0.46598639455782315,
+          "recall": 1.0,
+          "f1": 0.6357308584686775,
+          "support": 274
+        },
+        "quarterly_report": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 205
+        },
+        "supplementary_exhibit": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 43
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "annual_report",
+          "press_release",
+          "quarterly_report",
+          "supplementary_exhibit"
+        ],
+        "matrix": [
+          [
+            0,
+            66,
+            0,
+            0
+          ],
+          [
+            0,
+            274,
+            0,
+            0
+          ],
+          [
+            0,
+            205,
+            0,
+            0
+          ],
+          [
+            0,
+            43,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "keywords/masked_cover_words": {
+      "macro_f1": 0.2563688858695652,
+      "macro_f1_fold_mean": 0.24943385798084913,
+      "macro_f1_fold_sd": 0.026868604398908036,
+      "accuracy": 0.4217687074829932,
+      "per_class": {
+        "annual_report": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 66
+        },
+        "press_release": {
+          "precision": 0.9159663865546218,
+          "recall": 0.7956204379562044,
+          "f1": 0.8515625,
+          "support": 274
+        },
+        "quarterly_report": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 205
+        },
+        "supplementary_exhibit": {
+          "precision": 0.09933774834437085,
+          "recall": 0.6976744186046512,
+          "f1": 0.17391304347826086,
+          "support": 43
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "annual_report",
+          "press_release",
+          "quarterly_report",
+          "supplementary_exhibit"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            61
+          ],
+          [
+            0,
+            218,
+            1,
+            33
+          ],
+          [
+            0,
+            13,
+            0,
+            178
+          ],
+          [
+            0,
+            7,
+            0,
+            30
+          ]
+        ]
+      }
+    },
+    "tfidf_lr/masked_cover_words": {
+      "macro_f1": 0.724412183295432,
+      "macro_f1_fold_mean": 0.7260420577852065,
+      "macro_f1_fold_sd": 0.015495808209089579,
+      "accuracy": 0.9217687074829932,
+      "per_class": {
+        "annual_report": {
+          "precision": 0.9565217391304348,
+          "recall": 1.0,
+          "f1": 0.9777777777777777,
+          "support": 66
+        },
+        "press_release": {
+          "precision": 0.8643533123028391,
+          "recall": 1.0,
+          "f1": 0.9272419627749577,
+          "support": 274
+        },
+        "quarterly_report": {
+          "precision": 1.0,
+          "recall": 0.9853658536585366,
+          "f1": 0.9926289926289926,
+          "support": 205
+        },
+        "supplementary_exhibit": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 43
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "annual_report",
+          "press_release",
+          "quarterly_report",
+          "supplementary_exhibit"
+        ],
+        "matrix": [
+          [
+            66,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            274,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            202,
+            0
+          ],
+          [
+            0,
+            43,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "out_of_scope_predictions": [
+    {
+      "doc_id": "NVDA_pdf_nvidia-sustainability-report-fiscal-year-2025",
+      "predicted": "press_release",
+      "confidence": 0.6137031715372989,
+      "best_guess": "press_release",
+      "gold": "sustainability_report"
+    }
+  ],
+  "n_uncertain": 20
+}

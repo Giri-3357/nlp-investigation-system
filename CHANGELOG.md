@@ -4,6 +4,25 @@ Each entry says what changed in the pipeline and why. Bump `project.pipeline_ver
 in `configs/default.yaml` to match, so every document in the database records which
 version processed it (column `documents.pipeline_version`).
 
+## 0.3.0 (2026-12-09)
+
+Phase 2a: document classification (Step 2.3) and duplicate detection (Step 2.4).
+
+- `process/classify.py`, `scripts/05_classify_documents.py`: labels from EDGAR metadata;
+  majority and keyword-rule baselines; TF-IDF (1-2 grams) + logistic regression;
+  cross-validation grouped by company; an ablation with cover-page words masked;
+  classes with too few documents are predicted as out-of-scope tests, and predictions
+  below 0.6 confidence become "uncertain". Results go to `documents.doc_class`.
+- `process/dedup.py`, `scripts/06_find_duplicates.py`: exact (normalised SHA-256) and
+  near-duplicates with MinHash (128 hashes, word 5-gram shingles, numpy) and LSH
+  (16 bands x 8 rows), written from scratch; document and chunk level; signatures cached
+  in the `minhash` table; groups linked to a canonical (earliest) member in `duplicates`;
+  planted-perturbation evaluation and a pair sample for manual precision labelling.
+- Database: new tables `minhash` and `duplicates`, new columns `documents.doc_class` and
+  `documents.class_conf`, added automatically to existing databases.
+- Requirements: numpy, scikit-learn.
+- Tests: 38 -> 49.
+
 ## 0.2.2 (2026-12-09)
 
 Found by reading PDF chunks after adding the first manual source (NVIDIA Sustainability

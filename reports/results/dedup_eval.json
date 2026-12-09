@@ -1,0 +1,89 @@
+{
+  "threshold": 0.8,
+  "doc": {
+    "level": "doc",
+    "items": 589,
+    "new_signatures": 0,
+    "groups": 5,
+    "items_in_groups": 10,
+    "share_in_groups": 0.01697792869269949,
+    "exact_duplicates": 0
+  },
+  "chunk": {
+    "level": "chunk",
+    "items": 88789,
+    "new_signatures": 0,
+    "groups": 10814,
+    "items_in_groups": 42788,
+    "share_in_groups": 0.4819065424771086,
+    "exact_duplicates": 16766
+  },
+  "chunk_share_by_section": {
+    "other": 0.366258812089782,
+    "Front matter": 0.6271594139514541,
+    "Item 1": 0.4226925338036449,
+    "Item 1A": 0.7893468611287254,
+    "Item 1B": 0.95,
+    "Item 2": 0.37120766450962267,
+    "Item 3": 0.6897233201581028,
+    "Item 4": 0.9390625,
+    "Item 5": 0.3125,
+    "Item 6": 0.6700268817204301,
+    "Item 7": 0.23293275377141395,
+    "Item 7A": 0.4053333333333333,
+    "Item 8": 0.3591342626559061,
+    "Item 9": 1.0,
+    "Item 9A": 0.7679738562091504,
+    "Item 9B": 0.45569620253164556,
+    "Item 9C": 0.7727272727272727,
+    "Item 10": 0.5730337078651685,
+    "Item 11": 0.4,
+    "Item 12": 0.5463917525773195,
+    "Item 13": 0.5,
+    "Item 14": 0.45,
+    "Item 15": 0.36183574879227054,
+    "Item 16": 0.36904761904761907,
+    "Item 1C": 0.21296296296296297,
+    "PDF page": 0.0
+  },
+  "planted_evaluation": {
+    "identical": {
+      "recall": 1.0,
+      "mean_estimated_jaccard": 1.0,
+      "mean_true_jaccard": 1.0
+    },
+    "change_numbers": {
+      "recall": 0.9833333333333333,
+      "mean_estimated_jaccard": 0.9397916666666667,
+      "mean_true_jaccard": 0.939331344283139
+    },
+    "swap_two_sentences": {
+      "recall": 0.9333333333333333,
+      "mean_estimated_jaccard": 0.897890625,
+      "mean_true_jaccard": 0.8965019743569549
+    },
+    "delete_one_sentence": {
+      "recall": 0.6366666666666667,
+      "mean_estimated_jaccard": 0.8307552083333334,
+      "mean_true_jaccard": 0.8300208287576324
+    },
+    "drop_30pct_sentences": {
+      "recall": 0.31,
+      "mean_estimated_jaccard": 0.6901041666666666,
+      "mean_true_jaccard": 0.6906685725461539
+    },
+    "random_pairs_different_documents": {
+      "false_positive_rate": 0.0,
+      "n_pairs": 296
+    },
+    "estimate_error_mean_abs": 0.00011615420486982904,
+    "lsh_curve": {
+      "0.3": 0.001,
+      "0.5": 0.061,
+      "0.6": 0.237,
+      "0.7": 0.613,
+      "0.8": 0.947,
+      "0.9": 1.0
+    }
+  }
+}

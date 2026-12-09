@@ -7,9 +7,11 @@ PyYAML>=6.0
 pandas>=2.0
 pytest>=8.0
 
+# Phase 2a (Steps 2.3-2.4): classification and duplicate detection
+numpy>=1.26
+scikit-learn>=1.4
+
 # Later phases: uncomment when you reach them
-# scikit-learn>=1.4          # Step 2.3 classifier baseline, Step 4 baselines
-# numpy>=1.26
 # networkx>=3.2              # Step 2.5 knowledge graph
 # spacy>=3.7                 # Step 2.5 NER + EntityRuler
 # faiss-cpu>=1.8             # Step 3 dense index

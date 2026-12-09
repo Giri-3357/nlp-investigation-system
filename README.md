@@ -13,7 +13,7 @@ and stored in SQLite with incremental updates.
 | Chunks with `[company \| form \| period \| section]` headers | A: justified text representation |
 | SQLite tables `documents`, `chunks`, `facts` | A: metadata management; B: temporal and numeric retrieval later |
 | `add_document()`, re-runs that skip unchanged files | A: incremental addition without rebuilding |
-| 38 tests that run offline | Evidence that the pipeline is correct |
+| 49 tests that run offline | Evidence that the pipeline is correct |
 
 Still to come in Phase 2: document classification (2.3), duplicate detection (2.4), and entity and relation extraction (2.5).
 
@@ -33,7 +33,7 @@ pip install -e .
 pytest -q
 ```
 
-Expected: `38 passed`. The tests use a fake SEC server, so they need no internet. If any test fails, stop and fix it first.
+Expected: `49 passed`. The tests use a fake SEC server, so they need no internet. If any test fails, stop and fix it first.
 
 ## 1. Configure
 
@@ -152,6 +152,56 @@ WHERE ticker = 'NVDA' GROUP BY tag, period_start, period_end HAVING versions > 1
 
 ---
 
+## Phase 2a: classification and duplicates (Steps 2.3–2.4)
+
+New libraries (numpy, scikit-learn), so install once more, then run the tests:
+
+```bash
+pip install -r requirements.txt
+pytest -q
+```
+
+Expected: `49 passed`.
+
+### Step 2.3: classify documents from their text
+
+```bash
+python scripts/05_classify_documents.py
+```
+
+The labels come free from EDGAR (10-K → annual report, 10-Q → quarterly report, 8-K EX-99.1 → press release, other EX-99.x → supplementary exhibit). The classifier must recognise them from the words alone, so it also works for files without metadata.
+
+**Read the output like an examiner would:**
+
+- [ ] **Majority baseline**: the floor. Your model must beat it clearly.
+- [ ] **Keyword rules vs TF-IDF + logistic regression**: if the rules are already near-perfect, say so. Cover pages print "FORM 10-K".
+- [ ] **The masked ablation** (`masked_cover_words`) removes cover-page giveaways. Rules should collapse; a model that learned the *content* of each document type should hold. This is your evidence that the classifier is not just reading the cover.
+- [ ] **Confusion matrix**: press releases and supplementary exhibits (CFO commentary) are the hard pair. Explain why.
+- [ ] **Out-of-scope**: your PDF(s) are a class too small to train on. A good classifier says "uncertain" instead of forcing a wrong label.
+
+Saved: `reports/results/doc_classifier.json` (all metrics), `models/doc_classifier.joblib`, and `documents.doc_class` in the database.
+
+### Step 2.4: find exact and near-duplicates
+
+```bash
+python scripts/06_find_duplicates.py
+```
+
+The first run computes about 90,000 MinHash signatures (1–3 minutes); later runs reuse them and only hash new or changed text.
+
+**Read the output:**
+
+- [ ] **Document level**: amendments (10-K/A) and repeated filings.
+- [ ] **Chunk level, share by section type**: risk factors are copied from year to year, so expect a high share in Item 1A. That matters later: duplicate evidence should be cited once, and the *changed* sentences between years are candidates for Step 6.
+- [ ] **Planted evaluation**: recall on near-copies of real chunks per kind of change, false-positive rate on random pairs, and how close the MinHash estimate is to the true Jaccard.
+- [ ] **Precision by hand**: open `reports/results/dedup_pairs_to_label.csv`, fill the last column with `y` or `n` for the 50 pairs, and report the share of `y`. The planted test measures recall; only your labels measure precision on real data.
+
+### Exercises (good material for the report)
+
+1. **Threshold sweep:** run with `--threshold 0.7` and `--threshold 0.9`. How do group counts and planted recall change? Pick a threshold and justify it.
+2. **Chunk length matters:** deleting one sentence from a 40-word chunk removes far more shingles than from a 200-word chunk. Compare planted recall with what you expect from your chunk sizes.
+3. **Read 10 groups in Item 1A:** are they true duplicates, or the same paragraph with one number changed? The second kind are exactly the "differences in reporting period" that Step 6 must handle.
+
 ## How the code is organised
 
 ```text
@@ -161,8 +211,11 @@ scripts/01_download_sec.py        Step 1: SEC filings, earnings exhibits, XBRL f
 scripts/02_register_manual.py     Step 1: hand-collected PDFs
 scripts/03_ingest.py              Step 2: parse, chunk, store (incremental)
 scripts/04_inspect.py             Step 2: statistics and samples to check by eye
+scripts/05_classify_documents.py  Step 2.3: document classifier with baselines and ablation
+scripts/06_find_duplicates.py     Step 2.4: MinHash + LSH duplicates, planted evaluation
 src/investigator/acquire/         edgar.py (polite SEC client), manifest.py, pipeline.py
 src/investigator/ingest/          parsers.py, normalise.py, chunker.py, store.py, pipeline.py, inspect.py
+src/investigator/process/         classify.py (Step 2.3), dedup.py (Step 2.4)
 tests/                            offline tests with a fake SEC server and sample files
 reports/DATASHEET.md              dataset documentation to complete
 ```
@@ -178,6 +231,6 @@ reports/DATASHEET.md              dataset documentation to complete
 | A ticker is "not found in the SEC ticker file" | It may be delisted, renamed or a foreign filer (20-F). Replace it. |
 | Windows: `python3` not found | Use `python`. In `manual_sources.csv`, use forward slashes in paths. |
 
-## Next: Phase 2
+## Phase 2b (next)
 
-Phase 2 is document classification, duplicate detection, and entity and relation extraction (guide sections 2.3–2.5). Start it once `04_inspect.py` looks clean on the full corpus.
+Entity and relation extraction (guide section 2.5): spaCy NER with custom METRIC and PERIOD patterns, entity linking to CIKs, relation triples, and a small knowledge graph.
