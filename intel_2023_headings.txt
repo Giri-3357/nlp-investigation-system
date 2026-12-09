@@ -1,0 +1,373 @@
+=== Front matter (77281 chars)
+UNITED STATES SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 10-K
+(Mark One)
+Commission File Number 000-06217
+INTEL CORPORATION
+(Exact name of registrant as specified in its charter)
+Registrant's telephone number, including area code: (408) 765-8080
+None
+DOCUMENTS INCORPORATED BY REFERENCE
+Organization of Our Form 10-K
+Management's Discussion and Analysis
+Other Key Information
+Financial Statements and Supplemental Details
+Forward-Looking Statements
+Note Regarding Third-Party Information
+Availability of Company Information
+A Year in Review
+Managing to our long-term financial model
+Delivering leadership products
+Investing in at-scale manufacturing
+Strengthening focus on the core business
+Committing to positive global impact
+Our Strategy
+Our Priorities
+Product Leadership
+Open Platforms
+Manufacturing at Scale
+Our People
+Growth Imperative
+Focus on Innovation and Execution
+Our Capital
+Financial
+Intellectual
+Manufacturing
+Human
+Social and Relationship
+Natural
+Comprehensive ESG and Corporate Responsibility Strategy: RISE
+Financial Capital
+Cash from Operating Activities $B
+■ Cash from Operating Activities ■ Adjusted Free Cash Flow 1
+Our Financial Capital Allocation Strategy
+Invest in the Business
+Return Excess Cash to Stockholders
+R&D and Capital Investments $B Cash to Stockholders $B
+■ R&D ■ Logic ■ Memory 2 ■ Repurchases ■ Dividend
+Acquire and Integrate
+Intellectual Capital
+Research and Development
+Areas Key to Product Leadership
+IP Rights
+Manufacturing Capital
+Network and Supply Chain
+Human Capital
+Talent Management
+Inclusion
+Compensation and Benefits
+Health, Safety, and Wellness
+Social and Relationship Capital
+Supply Chain Responsibility
+Natural Capital
+Energy
+Water Stewardship
+Circular Economy and Waste Management
+Governance and Disclosure
+=== Item 7: Management's Discussion and Analysis (98516 chars)
+Management's Discussion and Analysis
+Our Products
+Key Developments
+Market and Business Overview
+Market Trends and Strategy
+Products and Competition
+Financial Performance
+CCG Revenue $B CCG Operating Income $B
+Revenue Summary
+2022 vs. 2021
+2021 vs. 2020
+Operating Income Summary
+(In Millions)
+Key Developments
+Market and Business Overview
+Market Trends and Strategy
+Products and Competition
+Financial Performance
+DCAI Revenue $B DCAI Operating Income $B
+Revenue Summary
+2022 vs. 2021
+2021 vs. 2020
+Operating Income Summary
+(In Millions)
+Key Developments
+Market and Business Overview
+Market Trends and Strategy
+Products and Competition
+Financial Performance
+NEX Revenue $B NEX Operating Income $B
+Revenue Summary
+2022 vs. 2021
+2021 vs. 2020
+Operating Income Summary
+(In Millions)
+Key Developments
+Market and Business Overview
+Market Trends and Strategy
+Products and Competition
+Financial Performance
+Mobileye Revenue $B Mobileye Operating Income $B
+Revenue and Operating Income Summary
+2022 vs. 2021
+2021 vs. 2020
+Key Developments
+Market and Business Overview
+Market Trends and Strategy
+Products and Competitiveness
+Financial Performance
+AXG Revenue $B AXG Operating Income (Loss) $B
+Revenue and Operating Income (Loss) Summary
+2022 vs. 2021
+2021 vs. 2020
+Key Developments
+Market and Business Overview
+Market Trends and Strategy
+Products and Competition
+Financial Performance
+IFS Revenue $B IFS Operating Income (Loss) $B
+Revenue and Operating Income (Loss) Summary
+2022 vs. 2021
+2021 vs. 2020
+Consolidated Results of Operations
+Revenue
+Segment Revenue Walk $B
+2022 vs. 2021
+2021 vs. 2020
+Gross Margin
+Gross Margin $B
+(Percentages in chart indicate gross margin as a percentage of total revenue)
+(In Millions)
+Operating Expenses
+(Percentages indicate expenses as a percentage of total revenue)
+Research and Development
+2022 vs. 2021
+2021 vs. 2020
+Marketing, General and Administrative
+2022 vs. 2021
+2021 vs. 2020
+Restructuring and Other Charges
+Gains (Losses) on Equity Investments and Interest and Other, Net
+Gains (Losses) on Equity Investments, Net
+Interest and Other, Net
+Provision for (Benefit from) Taxes
+Liquidity and Capital Resources
+1 See "Non-GAAP Financial Measures" within MD&A
+Operating Activities
+Investing Activities
+Financing Activities
+Critical Accounting Estimates
+Non-GAAP Financial Measures
+Other Key Information
+Sales and Marketing
+Customers
+Sales Arrangements
+Distribution
+Seasonal Trends
+Marketing
+=== Item 7A: Quantitative and Qualitative Disclosures About Market Risk (6442 chars)
+Quantitative and Qualitative Disclosures About Market Risk
+Currency Exchange Rates
+Interest Rates
+Equity Prices
+Commodity Price Risk
+=== Item 1A: Risk Factors (100576 chars)
+Risk Factors
+▪defending against litigation and/or paying resulting damages; and
+▪changes in accounting standards; and
+=== Item 2: Properties (1042 chars)
+Properties
+=== Item 5: Market for Our Common Stock (11325 chars)
+Market for Our Common Stock
+Stock Performance Graph
+Comparison of Five-Year Cumulative Return for
+Intel, S&P 100 Index, S&P 500 Index, S&P 500 IT Index, and SOX Index
+Issuer Purchases of Equity Securities
+Information About Our Executive Officers
+Chief Executive Officer
+Executive Vice President and General Manager, Client Computing Group
+Executive Vice President and Chief Legal Officer
+Executive Vice President and General Manager, Data Center and AI Group
+Executive Vice President and Chief Financial Officer
+Disclosure Pursuant to Section 13(r) of the Securities Exchange Act of 1934
+=== Item 8: Financial Statements and Supplemental Details (158045 chars)
+Financial Statements and Supplemental Details
+Basis
+Performance and Operations
+Investments, Long-Term Assets, and Debt
+Risk Management and Other
+Index to Supplemental Details
+Report of Independent Registered Public Accounting Firm
+To the Stockholders and the Board of Directors of Intel Corporation
+Opinion on the Financial Statements
+Basis for Opinion
+Critical Audit Matter
+Inventory Valuation
+/s/ Ernst & Young LLP
+San Jose, California
+January 26, 2023
+Report of Independent Registered Public Accounting Firm
+To the Stockholders and the Board of Directors of Intel Corporation
+Opinion on Internal Control Over Financial Reporting
+Basis for Opinion
+Definition and Limitations of Internal Control Over Financial Reporting
+/s/ Ernst & Young LLP
+San Jose, California
+January 26, 2023
+Consolidated Statements of Income
+Financial Statements Consolidated Statements of Income 76
+Consolidated Statements of Comprehensive Income
+Financial Statements Consolidated Statements of Comprehensive Income 77
+Consolidated Balance Sheets
+Assets
+Liabilities and stockholders' equity
+Commitments and Contingencies (Note 19)
+Financial Statements Consolidated Balance Sheets 78
+Consolidated Statements of Cash Flows
+Financial Statements Consolidated Statements of Cash Flows 79
+Consolidated Statements of Stockholders' Equity
+Financial Statements Consolidated Statements of Stockholders' Equity 80
+Notes to Consolidated Financial Statements
+Note 1 : Basis of Presentation
+Use of Estimates
+Note 2 : Accounting Policies
+Revenue Recognition
+Inventories
+Long-Lived Assets
+Property, Plant and Equipment
+Identified Intangible Assets
+Goodwill
+Government Incentives
+Fair Value
+Debt Investments
+Equity Investments
+Derivative Financial Instruments
+Credit Risk
+Variable Interest Entities
+Business Combinations
+Employee Equity Incentive Plans
+Income Taxes
+Leases
+Loss Contingencies
+Note 3 : Operating Segments
+▪Client Computing Group
+▪Data Center and AI
+▪Network and Edge
+▪Mobileye
+▪Accelerated Computing Systems and Graphics
+▪Intel Foundry Services
+Client Computing
+Note 4 : Non-Controlling Interests
+Semiconductor Co-Investment Program
+Mobileye
+Note 5 : Earnings Per Share
+Note 6 : Other Financial Statement Details
+Accounts Receivable
+Inventories
+Property, Plant and Equipment
+Other Accrued Liabilities
+Advertising
+Interest and Other, Net
+Note 7 : Restructuring and Other Charges
+Note 8 : Income Taxes
+Provision for (Benefit From) Taxes
+Deferred and Current Income Taxes
+Valuation allowance for deferred tax assets
+Uncertain Tax Positions
+Note 9 : Investments
+Short-term Investments
+Equity Investments
+Note 10 : Acquisitions and Divestitures
+Acquisitions
+Acquisition of Tower Semiconductor
+Divestitures
+NAND Memory Business
+Home Gateway Platform Division
+Note 11 : Goodwill
+Note 12 : Identified Intangible Assets
+Note 13 : Borrowings
+Short-Term Debt
+Long-Term Debt
+Long-Term Debt
+Senior Notes
+Oregon and Arizona Bonds
+Revolving Credit Facilities
+Debt Maturities
+Note 14 : Fair Value
+Assets and Liabilities Measured and Recorded at Fair Value on a Recurring Basis
+Assets
+Liabilities
+Assets Measured and Recorded at Fair Value on a Non-Recurring Basis
+Financial Instruments Not Recorded at Fair Value on a Recurring Basis
+Note 15 : Other Comprehensive Income (Loss)
+Note 16 : Derivative Financial Instruments
+Volume of Derivative Activity
+Fair Value of Derivative Instruments in the Consolidated Balance Sheets
+Amounts Offset in the Consolidated Balance Sheets
+December 31, 2022
+Gross Amounts Not Offset in the Balance Sheet
+December 25, 2021
+Gross Amounts Not Offset in the Balance Sheet
+Derivatives in Cash Flow Hedging Relationships
+Derivatives in Fair Value Hedging Relationships
+Gains (Losses) Recognized in Statement of Income on Derivatives
+Derivatives Not Designated as Hedging Instruments
+Note 17 : Retirement Benefit Plans
+Defined Contribution Plans
+US Retiree Medical Plan
+Pension Benefit Plans
+Benefit Obligation and Plan Assets for Pension Benefit Plans
+Amounts recognized in the Consolidated Balance Sheets
+Plan with accumulated benefit obligation in excess of plan assets
+Plan with projected benefit obligation in excess of plan assets
+Assumptions for Pension Benefit Plans
+Weighted average actuarial assumptions used to determine benefit obligations
+Weighted average actuarial assumptions used to determine costs
+Funding
+Net Periodic Benefit Cost
+Pension Plan Assets
+Fair Value Measured at Reporting Date Using
+US Plan Assets
+Non-US Plan Assets
+Estimated Future Benefit Payments for Pension Benefit Plans
+Note 18 : Employee Equity Incentive Plans
+Share-Based Compensation
+Restricted Stock Units and Performance Stock Units
+Stock Purchase Plan
+Note 19 : Commitments and Contingencies
+Leases
+Commitments
+Legal Proceedings
+European Commission Competition Matter
+Litigation Related to Security Vulnerabilities
+Litigation Related to 7nm Product Delay Announcement
+Litigation Related to Patent and IP Claims
+VLSI Technology LLC v. Intel
+Business Interruption Insurance Proceeds
+Key Terms
+=== Item 9A: Controls and Procedures (3852 chars)
+Controls and Procedures
+Inherent Limitations on Effectiveness of Controls
+Evaluation of Disclosure Controls and Procedures
+Changes in Internal Control Over Financial Reporting
+Management Report on Internal Control Over Financial Reporting
+=== Item 15: Exhibits (18966 chars)
+Exhibits
+Exhibit Index
+Form 10-K Cross-Reference Index
+Part I
+Part II
+Part III
+Part IV
+Signatures
+INTEL CORPORATION Registrant
+Patrick P. Gelsinger
+Chief Executive Officer, Director, and Principal Executive Officer
+January 26, 2023
+Financial Officer
+/s/ SCOTT GAWEL
+Scott Gawel
+January 26, 2023
+/s/ BARBARA G NOVICK
+Barbara G. Novick
+Director
+January 26, 2023

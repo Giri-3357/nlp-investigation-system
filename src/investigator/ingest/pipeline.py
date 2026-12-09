@@ -41,8 +41,10 @@ class Ingestor:
     def add_document(self, meta, force=False):
         """Parse, chunk and store one manifest row. Returns (status, n_chunks, ms)."""
         status = self.store.status(meta["doc_id"], meta["sha256"])
-        if status == "unchanged" and not force:
-            return "unchanged", 0, 0.0
+        if status == "unchanged":
+            if not force:
+                return "unchanged", 0, 0.0
+            status = "reprocessed"
         t0 = time.perf_counter()
         doc = parse_document(meta, self.cfg)
         fiscal = self.store.fiscal_for_accession(meta.get("accession"))

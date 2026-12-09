@@ -35,6 +35,10 @@ def main():
     print_table([{"kind": k, **v} for k, v in r["chunk_tokens"].items()])
     print("\n== 10-K section coverage (documents where the section was found)")
     print_table([{"section": k, "found": v} for k, v in r["10k_section_coverage"].items()])
+    if r["10q_mdna_coverage"]:
+        print(f"\n== 10-Q coverage\n  {r['10q_mdna_coverage']}")
+    print("\n== 10-K/10-Q filings without any Item section (amendments can be fine; investigate the rest)")
+    print_table(r["filings_without_items"])
     print(f"\n== fiscal labels\n  {r['fiscal_labels']}")
     print(f"\n== XBRL facts stored\n  {r['n_facts']}")
     if r["ingest_ms_per_document"]:

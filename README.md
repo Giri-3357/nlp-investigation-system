@@ -13,7 +13,7 @@ and stored in SQLite with incremental updates.
 | Chunks with `[company \| form \| period \| section]` headers | A: justified text representation |
 | SQLite tables `documents`, `chunks`, `facts` | A: metadata management; B: temporal and numeric retrieval later |
 | `add_document()`, re-runs that skip unchanged files | A: incremental addition without rebuilding |
-| 31 tests that run offline | Evidence that the pipeline is correct |
+| 36 tests that run offline | Evidence that the pipeline is correct |
 
 Still to come in Phase 2: document classification (2.3), duplicate detection (2.4), and entity and relation extraction (2.5).
 
@@ -33,7 +33,7 @@ pip install -e .
 pytest -q
 ```
 
-Expected: `31 passed`. The tests use a fake SEC server, so they need no internet. If any test fails, stop and fix it first.
+Expected: `36 passed`. The tests use a fake SEC server, so they need no internet. If any test fails, stop and fix it first.
 
 ## 1. Configure
 

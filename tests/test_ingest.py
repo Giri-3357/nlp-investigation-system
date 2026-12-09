@@ -81,7 +81,7 @@ def test_add_single_document(project, fake_session, fixtures_dir):
     try:
         assert ingestor.add_document(row)[0] == "unchanged"
         status, n_chunks, ms = ingestor.add_document(row, force=True)
-        assert status == "unchanged" and n_chunks > 0 and ms > 0      # forced re-processing of one file only
+        assert status == "reprocessed" and n_chunks > 0 and ms > 0    # forced re-processing of one file only
     finally:
         ingestor.close()
 
@@ -92,4 +92,6 @@ def test_inspect_report(project, fake_session, fixtures_dir):
     r = corpus_report(cfg, n_samples=3)
     assert r["10k_section_coverage"]["Item 7"] == "3/3"
     assert len(r["samples"]) == 3
+    assert r["filings_without_items"] == []
+    assert r["10q_mdna_coverage"].startswith("1/1")
     assert "2/4" in r["fiscal_labels"]   # 10-K FY2023 and 10-Q Q1 have XBRL facts; the 2021 10-K and 10-K/A do not

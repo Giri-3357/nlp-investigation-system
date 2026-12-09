@@ -77,3 +77,87 @@ def test_companyfacts_facts_and_sentences(fixtures_dir):
     assert "Assets of 41,182,000,000 USD as of 2023-12-31" in fy23
     assert "1.74 USD per share" in fy23
     assert "AccountsPayableCurrent" not in fy23     # not a key tag
+
+
+# --------------------------------------------------- annual-report-style 10-K (e.g. Intel)
+from investigator.ingest.parsers import remove_running_footers  # noqa: E402
+
+META_AR = {"doc_id": "ACME_10-K_ar", "form": "10-K", "company": "ACME CORPORATION"}
+
+
+def test_annual_report_style_headings_map_to_items(fixtures_dir):
+    doc = parse_html(fixtures_dir / "sample_10k_annual_report_style.html", META_AR)
+    titles = [s.title for s in doc.sections]
+    assert titles == [
+        "Front matter",
+        "Item 1: Fundamentals of Our Business",
+        "Item 7: Management's Discussion and Analysis",
+        "Item 1A: Risk Factors",
+        "Item 1C: Cybersecurity",
+        "Item 2: Properties",
+        "Item 5: Market for Our Common Stock",
+        "Item 8: Financial Statements and Supplemental Details",
+        "Item 9A: Controls and Procedures",
+        "Item 15: Exhibits",
+    ]
+    by_title = {s.title: s.text for s in doc.sections}
+    # the short "Organization of Our Form 10-K" overview stays in the front matter
+    assert "Organization of Our Form 10-K" in by_title["Front matter"]
+    # the real MD&A body (not the overview entry) became Item 7
+    assert "Revenue for 2024 was $53.1 billion" in by_title["Item 7: Management's Discussion and Analysis"]
+    # "Legal Proceedings" inside the notes does not split the financial statements
+    assert "patent claims" in by_title["Item 8: Financial Statements and Supplemental Details"]
+
+
+def test_annual_report_style_footers_removed_content_kept(fixtures_dir):
+    doc = parse_html(fixtures_dir / "sample_10k_annual_report_style.html", META_AR)
+    text = "\n".join(s.text for s in doc.sections)
+    for footer in ["MD&A 13", "MD&A 15", "Our Capital 5", "Risk Factors and Other Key Information 31"]:
+        assert footer not in text.split("\n"), footer
+    for kept in ["Level 1", "Level 2", "Level 3", "2024 vs. 2023", "Note 19 : Commitments and Contingencies"]:
+        assert kept in text.split("\n"), kept
+
+
+def test_footer_rule_is_conservative():
+    text = "\n".join([
+        "Item 1", "Business text.", "Item 2", "Properties text.", "Item 3", "Legal text.",   # headings, not footers
+        "Annual Report 12", "a", "Annual Report 13", "b", "Annual Report 14",               # footers
+        "PCIe Gen 5", "PCIe Gen 6",                                                         # only twice: kept
+        "Page totals 9", "Page totals 3", "Page totals 4",                                   # not increasing: kept
+        "[TABLE]", "Segment 1", "Segment 2", "Segment 3", "[/TABLE]",                       # inside a table: kept
+    ])
+    out = remove_running_footers(text).split("\n")
+    assert "Annual Report 12" not in out and "Annual Report 14" not in out
+    for kept in ["Item 1", "Item 2", "Item 3", "PCIe Gen 5", "Page totals 9", "Segment 2"]:
+        assert kept in out, kept
+
+
+def test_text_after_a_dropped_duplicate_heading_is_not_lost():
+    filler = "Real content sentence number {}. " * 1
+    body = "\n".join([
+        "Item 7. Management's Discussion", *[filler.format(i) * 20 for i in range(3)],
+        "Item 8. Financial Statements", "Statement text A. " * 20,
+        "Item 7. See Item 7 above",                        # a short cross-reference: a duplicate
+        "This sentence must survive in Item 8. " * 3,
+    ])
+    sections = split_items(body)
+    by_title = {s.title: s.text for s in sections}
+    assert "This sentence must survive in Item 8." in by_title["Item 8"]
+    assert "Real content sentence number 2." in by_title["Item 7"]
+
+
+def test_older_annual_report_layout_starts_item_1_at_our_strategy(fixtures_dir):
+    # Older Intel 10-Ks have no "Fundamentals of Our Business" heading: the business
+    # description starts directly with "Our Strategy".
+    html = (fixtures_dir / "sample_10k_annual_report_style.html").read_text(encoding="utf-8")
+    older = html.replace("<div><p>Fundamentals of Our Business</p></div>", "")
+    path = fixtures_dir.parent / "_older_layout_tmp.html"
+    path.write_text(older, encoding="utf-8")
+    try:
+        doc = parse_html(path, META_AR)
+    finally:
+        path.unlink()
+    by_title = {s.title: s.text for s in doc.sections}
+    assert "Item 1: Our Strategy" in by_title
+    assert "Natural Capital" in by_title["Item 1: Our Strategy"]          # business text is in Item 1 ...
+    assert "Natural Capital" not in by_title["Front matter"]              # ... not in the front matter

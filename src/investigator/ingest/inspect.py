@@ -1,10 +1,12 @@
 """Corpus statistics and sanity checks: read these before moving on to Phase 2."""
 import random
+import re
 import statistics
 
 from .store import Store
 
 KEY_10K_ITEMS = ["Item 1", "Item 1A", "Item 7", "Item 8"]
+ITEM_NUMBER = re.compile(r"Item (\d+[A-C]?)\b")
 
 
 def _percentile(values, q):
@@ -35,19 +37,27 @@ def corpus_report(cfg, n_samples=5, seed=13):
         for kind, v in tokens.items()
     }
 
-    # Did the 10-K section splitter find the sections we will query most?
+    # Did the section splitter find the sections we will query most?
     tenk = q("SELECT doc_id FROM documents WHERE form IN ('10-K', '10-K/A')")
-    coverage = {}
-    if tenk:
-        sections = {}
-        for row in q("SELECT DISTINCT c.doc_id, c.section FROM chunks c JOIN documents d ON d.doc_id = c.doc_id "
-                     "WHERE d.form IN ('10-K', '10-K/A')"):
-            sections.setdefault(row["doc_id"], set()).add(row["section"].split("Item ")[-1] if "Item " in row["section"] else "")
-        for item in KEY_10K_ITEMS:
-            number = item.split()[-1]
-            found = sum(1 for d in tenk if number in sections.get(d["doc_id"], set()))
-            coverage[item] = f"{found}/{len(tenk)}"
-    r["10k_section_coverage"] = coverage
+    items = {}
+    for row in q("SELECT DISTINCT c.doc_id, c.section FROM chunks c JOIN documents d ON d.doc_id = c.doc_id "
+                 "WHERE d.form IN ('10-K', '10-K/A')"):
+        m = ITEM_NUMBER.search(row["section"])
+        if m:
+            items.setdefault(row["doc_id"], set()).add(m.group(1))
+    r["10k_section_coverage"] = {
+        item: f"{sum(1 for d in tenk if item.split()[-1] in items.get(d['doc_id'], set()))}/{len(tenk)}"
+        for item in KEY_10K_ITEMS} if tenk else {}
+
+    tenq = q("SELECT doc_id FROM documents WHERE form IN ('10-Q', '10-Q/A')")
+    with_mdna = q("SELECT COUNT(DISTINCT c.doc_id) AS n FROM chunks c JOIN documents d ON d.doc_id = c.doc_id "
+                  "WHERE d.form IN ('10-Q', '10-Q/A') AND c.section LIKE 'Part I Item 2%'")[0]["n"]
+    r["10q_mdna_coverage"] = f"{with_mdna}/{len(tenq)} 10-Q documents have Part I Item 2 (MD&A)" if tenq else ""
+
+    # Filings in which no Item section was recognised at all: check their headings by hand.
+    r["filings_without_items"] = q(
+        "SELECT doc_id, form, n_sections, n_chunks FROM documents WHERE form IN ('10-K', '10-K/A', '10-Q', '10-Q/A') "
+        "AND doc_id NOT IN (SELECT doc_id FROM chunks WHERE section LIKE '%Item %') ORDER BY doc_id")
 
     filings = q("SELECT COUNT(*) AS n, SUM(fiscal_year IS NOT NULL) AS labelled FROM documents "
                 "WHERE form IN ('10-K', '10-Q', '10-K/A', '10-Q/A')")[0]

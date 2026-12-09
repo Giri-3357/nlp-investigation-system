@@ -8,16 +8,20 @@ Supported source types:
 """
 import json
 import re
+import warnings
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup, NavigableString, XMLParsedAsHTMLWarning
 
 from ..acquire.edgar import base_form
 from ..config import absolute_from_root
 from .normalise import TABLE_END, TABLE_START, normalise_text
 from .schema import Document, Section
+
+# Some filers (e.g. Intel) publish strict XHTML. Reading it as HTML is what we want.
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 # ----------------------------------------------------------------------------- HTML
 BLOCK_TAGS = ["p", "div", "tr", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6",
@@ -31,6 +35,45 @@ ITEM_RE = re.compile(
     r"^item\s*(1a|1b|1c|1|2|3|4|5|6|7a|7|8|9a|9b|9c|9|10|11|12|13|14|15|16)\s*(?:[.:\-–—]|\s|$)(.{0,150})$",
     re.I)
 PART_RE = re.compile(r"^part\s+(iv|iii|ii|i)\b\.?(.{0,100})$", re.I)
+
+# Fallback for filers that lay out the 10-K like an annual report, with their own headings
+# and a "Form 10-K Cross-Reference Index" instead of "Item 7." headings (Intel does this).
+# Whole-line headings are mapped to the SEC item they correspond to. "Legal Proceedings" is
+# left out on purpose: it is also a sub-heading inside the notes to the financial statements.
+HEADING_ALIASES = {
+    "10-K": {
+        "business": "Item 1",
+        "fundamentals of our business": "Item 1",
+        "our strategy": "Item 1",          # older Intel layouts start the business section here
+        "risk factors": "Item 1A",
+        "cybersecurity": "Item 1C",
+        "properties": "Item 2",
+        "market for our common stock": "Item 5",
+        "market for registrant's common equity, related stockholder matters and issuer purchases of equity securities": "Item 5",
+        "management's discussion and analysis": "Item 7",
+        "management's discussion and analysis of financial condition and results of operations": "Item 7",
+        "quantitative and qualitative disclosures about market risk": "Item 7A",
+        "financial statements and supplementary data": "Item 8",
+        "financial statements and supplemental details": "Item 8",
+        "controls and procedures": "Item 9A",
+        "exhibits": "Item 15",
+        "exhibits and financial statement schedules": "Item 15",
+    },
+    "10-Q": {
+        "financial statements": "Part I Item 1",
+        "management's discussion and analysis": "Part I Item 2",
+        "management's discussion and analysis of financial condition and results of operations": "Part I Item 2",
+        "quantitative and qualitative disclosures about market risk": "Part I Item 3",
+        "controls and procedures": "Part I Item 4",
+        "risk factors": "Part II Item 1A",
+        "exhibits": "Part II Item 6",
+    },
+}
+
+# Running page footers such as "MD&A 13", "Our Capital 5" or "Acme Corp 2024 Form 10-K 45".
+FOOTER_RE = re.compile(r"^(?P<prefix>.*[A-Za-z].*?)\s+(?P<page>\d{1,3})$")
+NOT_A_FOOTER = re.compile(
+    r"^(item|part|note|level|tier|phase|step|stage|class|series|scope|fab|figure|table|exhibit|schedule)\b", re.I)
 
 
 def parse_html(path, meta):
@@ -56,9 +99,10 @@ def parse_html(path, meta):
         tag.insert_before("\n")
         tag.insert_after("\n")
 
-    text = normalise_text(soup.get_text())
-    if base_form(meta.get("form", "")) in ("10-K", "10-Q"):
-        sections = split_items(text)
+    text = remove_running_footers(normalise_text(soup.get_text()))
+    form = base_form(meta.get("form", ""))
+    if form in ("10-K", "10-Q"):
+        sections = split_items(text, form)
     else:
         sections = [Section(meta.get("exhibit_type") or "Full text", text)]
     return Document(meta["doc_id"], "html", meta, sections, title=title or meta.get("title", ""))
@@ -100,16 +144,36 @@ def table_to_text(table):
     return f"\n{TABLE_START}\n{body}\n{TABLE_END}\n"
 
 
-def split_items(text):
-    """Split a 10-K/10-Q into 'Part X Item Y' sections.
+def remove_running_footers(text, min_repeats=3):
+    """Drop page footers: short lines "<same words> <page number>" that repeat with increasing numbers.
 
-    Item headings appear twice: in the table of contents and in the body. We
-    (1) drop a leading run of five or more tiny sections (a table of contents written
-    as text; TOCs written as tables are already skipped), then (2) keep the longest
-    occurrence of each heading. The run must start at the first heading: Part III
-    items 10-14 are often tiny too ("incorporated by reference"), and must stay.
+    A footer such as "MD&A 13", "MD&A 14", ... has the same words each time and a page
+    number that only goes up. Requiring 3+ repeats, distinct increasing numbers, and a
+    prefix that is not "Item", "Note", "Level" ... keeps real content such as headings
+    "Item 1"/"Item 2" or "Level 1"/"Level 2". Lines inside tables are never touched.
     """
     lines = text.split("\n")
+    hits = defaultdict(list)            # prefix -> [(line index, page number)]
+    in_table = False
+    for i, line in enumerate(lines):
+        if line == TABLE_START:
+            in_table = True
+        elif line == TABLE_END:
+            in_table = False
+        elif not in_table and len(line) <= 100:
+            m = FOOTER_RE.match(line)
+            if m and len(m["prefix"].strip()) >= 4 and not NOT_A_FOOTER.match(m["prefix"]):
+                hits[m["prefix"].strip()].append((i, int(m["page"])))
+    drop = set()
+    for prefix, found in hits.items():
+        pages = [p for _, p in found]
+        if len(found) >= min_repeats and len(set(pages)) == len(pages) and pages == sorted(pages):
+            drop.update(i for i, _ in found)
+    return "\n".join(line for i, line in enumerate(lines) if i not in drop)
+
+
+def _item_marks(lines):
+    """(line index, key, title) for every "Item N." heading outside tables."""
     marks, part, in_table = [], None, False
     for i, line in enumerate(lines):
         if line == TABLE_START:
@@ -124,10 +188,49 @@ def split_items(text):
             continue
         m = ITEM_RE.match(line)
         if m:
-            num = m.group(1).upper()
-            marks.append((i, f"Part {part} Item {num}" if part else f"Item {num}"))
+            title = f"Part {part} Item {m.group(1).upper()}" if part else f"Item {m.group(1).upper()}"
+            marks.append((i, title, title))
+    return marks
+
+
+def _alias_marks(lines, form):
+    """(line index, key, title) for whole-line headings listed in HEADING_ALIASES."""
+    aliases = HEADING_ALIASES.get(form, {})
+    marks, in_table = [], False
+    for i, line in enumerate(lines):
+        if line == TABLE_START:
+            in_table = True
+        elif line == TABLE_END:
+            in_table = False
+        if in_table:
+            continue
+        heading = line.strip(" .:")
+        key = aliases.get(heading.lower())
+        if key:
+            marks.append((i, key, f"{key}: {heading}"))
+    return marks
+
+
+def split_items(text, form="10-K"):
+    """Split a 10-K/10-Q into item sections, e.g. "Part II Item 7".
+
+    1. Find "Item N." headings. If there are none (an annual-report layout such as
+       Intel's), fall back to known whole-line headings (HEADING_ALIASES).
+    2. Headings appear twice: in the table of contents and in the body. Drop a leading
+       run of five or more tiny sections (a table of contents written as text; TOCs
+       written as tables are skipped already). The run must start at the first heading:
+       Part III items 10-14 are often tiny too ("incorporated by reference") and must stay.
+    3. Keep the longest occurrence of each heading. A section runs until the next KEPT
+       heading, so text after a dropped duplicate is never lost. Consecutive headings
+       that map to the same item are merged first.
+    """
+    lines = text.split("\n")
+    marks = _item_marks(lines) or _alias_marks(lines, form)
     if not marks:
         return [Section("Full text", text)]
+    # Two headings for the same item in a row ("Fundamentals of Our Business" directly
+    # followed by "Our Strategy") are one section: keep the first heading as its title.
+    marks = [m for k, m in enumerate(marks) if k == 0 or m[1] != marks[k - 1][1]]
 
     def lines_between(i, j):
         chunk = lines[i:j]
@@ -135,29 +238,27 @@ def split_items(text):
             chunk = chunk[:-1]  # a "PART II" line belongs to the next section, not this one
         return "\n".join(chunk).strip()
 
-    bodies = []
-    for k, (i, title) in enumerate(marks):
-        j = marks[k + 1][0] if k + 1 < len(marks) else len(lines)
-        bodies.append((title, lines_between(i, j)))
+    ends = [marks[k + 1][0] if k + 1 < len(marks) else len(lines) for k in range(len(marks))]
+    sizes = [len(lines_between(i, end)) for (i, _, _), end in zip(marks, ends)]
 
-    # (1) table of contents as plain text: a leading run of tiny sections
     lead = 0
-    while lead < len(bodies) and len(bodies[lead][1]) < 200:
+    while lead < len(marks) and sizes[lead] < 200:
         lead += 1
-    toc = set(range(lead)) if 5 <= lead < len(bodies) else set()
+    toc = set(range(lead)) if 5 <= lead < len(marks) else set()
 
-    # (2) longest occurrence of each heading
     best = {}
-    for k, (title, text_k) in enumerate(bodies):
-        if k in toc:
-            continue
-        if title not in best or len(text_k) > len(bodies[best[title]][1]):
-            best[title] = k
+    for k, (_, key, _) in enumerate(marks):
+        if k not in toc and (key not in best or sizes[k] > sizes[best[key]]):
+            best[key] = k
+    kept = sorted(best.values())
 
-    front_end = marks[min(best.values())][0] if best else len(lines)
-    front = lines_between(0, front_end)
-    sections = [Section("Front matter", front)] if front else []
-    sections += [Section(bodies[k][0], bodies[k][1]) for k in sorted(best.values())]
+    sections = []
+    front = lines_between(0, marks[kept[0]][0])
+    if front:
+        sections.append(Section("Front matter", front))
+    for n, k in enumerate(kept):
+        end = marks[kept[n + 1]][0] if n + 1 < len(kept) else len(lines)
+        sections.append(Section(marks[k][2], lines_between(marks[k][0], end)))
     return sections
 
 
@@ -264,8 +365,9 @@ def parse_text(path, meta):
     raw = Path(path).read_text(encoding="utf-8", errors="replace")
     if "<html" in raw[:5000].lower():
         return parse_html(path, meta)
-    text = normalise_text(re.sub(r"<[^>]+>", " ", raw))     # strip SGML wrappers of old filings
-    sections = split_items(text) if base_form(meta.get("form", "")) in ("10-K", "10-Q") else [Section("Full text", text)]
+    text = remove_running_footers(normalise_text(re.sub(r"<[^>]+>", " ", raw)))  # strip old SGML wrappers
+    form = base_form(meta.get("form", ""))
+    sections = split_items(text, form) if form in ("10-K", "10-Q") else [Section("Full text", text)]
     return Document(meta["doc_id"], "txt", meta, sections, title=meta.get("title", ""))
 
 

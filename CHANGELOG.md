@@ -1,0 +1,48 @@
+# Changelog
+
+Each entry says what changed in the pipeline and why. Bump `project.pipeline_version`
+in `configs/default.yaml` to match, so every document in the database records which
+version processed it (column `documents.pipeline_version`).
+
+## 0.2.1 (2026-12-09)
+
+Found by the Item 1 coverage check (61/66): Intel's 10-Ks filed 2021-2024 have no
+"Fundamentals of Our Business" heading, so their business description (about 77,000
+characters in the 2023 filing) sat unlabelled in "Front matter".
+
+- "Our Strategy" added to `HEADING_ALIASES` as Item 1: older Intel layouts start the
+  business section there. "A Year in Review" is deliberately not mapped: in the newest
+  layout it is a sub-heading inside MD&A.
+- Consecutive headings that map to the same item are merged (the first heading is the
+  section title), so the newest layout stays "Item 1: Fundamentals of Our Business".
+- Known limitation: Intel's "Other Key Information" part (customers, sales and
+  marketing) stays inside the MD&A section in the older layout.
+- Tests: 35 -> 36.
+
+## 0.2.0 (2026-12-09)
+
+Found by the 10-K section-coverage check on the full corpus: all five Intel 10-Ks
+(2021-2025) came out as one "Full text" section.
+
+- **Heading fallback for annual-report-style 10-Ks.** Intel lays out its 10-K with its own
+  section names ("Fundamentals of Our Business", "Management's Discussion and Analysis",
+  "Financial Statements and Supplemental Details") and a cross-reference index, not
+  "Item 7." headings. When no Item headings exist, whole-line headings listed in
+  `HEADING_ALIASES` (parsers.py) are mapped to their SEC items, e.g.
+  "Item 7: Management's Discussion and Analysis". "Legal Proceedings" is deliberately not
+  mapped, because it also appears inside the notes to the financial statements.
+- **Running page footers removed** ("MD&A 13", "Our Capital 5", "... 2024 Form 10-K 45"):
+  short lines with the same words and a page number that repeat 3+ times with increasing
+  numbers. Conservative by design: "Item 1/2/3", "Level 1/2/3" and table rows are kept.
+- **No text lost after duplicate headings.** A section now runs to the next *kept* heading,
+  so text after a short cross-reference ("Item 7. See above") stays in the right section.
+- **Inspection:** item numbers are read by pattern (both heading styles count), a 10-Q MD&A
+  coverage line, and a list of 10-K/10-Q filings with no Item section at all.
+- `--force` runs now report documents as `reprocessed` instead of `unchanged`.
+- BeautifulSoup's XMLParsedAsHTMLWarning (Intel's XHTML files) is silenced.
+- Tests: 31 -> 35.
+
+## 0.1.0 (2026-12-09)
+
+Phase 1: SEC download with provenance manifest, HTML/PDF/XBRL-JSON parsers, section-aware
+chunking with context headers, SQLite store with incremental ingestion, inspection report.
