@@ -1,0 +1,44 @@
+{
+  "cik": 1234567,
+  "entityName": "ACME CORP",
+  "facts": {
+    "dei": {
+      "EntityCommonStockSharesOutstanding": {
+        "label": "Entity Common Stock, Shares Outstanding",
+        "units": {"shares": [
+          {"end": "2024-02-10", "val": 2470000000, "accn": "0001234567-24-000012", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21"}
+        ]}
+      }
+    },
+    "us-gaap": {
+      "Revenues": {
+        "label": "Revenues",
+        "units": {"USD": [
+          {"start": "2022-01-01", "end": "2022-12-31", "val": 26914000000, "accn": "0001234567-23-000010", "fy": 2022, "fp": "FY", "form": "10-K", "filed": "2023-02-20", "frame": "CY2022"},
+          {"start": "2022-01-01", "end": "2022-12-31", "val": 26914000000, "accn": "0001234567-24-000012", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21"},
+          {"start": "2023-01-01", "end": "2023-12-31", "val": 26974000000, "accn": "0001234567-24-000012", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21", "frame": "CY2023"},
+          {"start": "2024-01-01", "end": "2024-03-31", "val": 7192000000, "accn": "0001234567-24-000030", "fy": 2024, "fp": "Q1", "form": "10-Q", "filed": "2024-05-01", "frame": "CY2024Q1"},
+          {"start": "2016-01-01", "end": "2016-12-31", "val": 6910000000, "accn": "0001234567-17-000005", "fy": 2016, "fp": "FY", "form": "10-K", "filed": "2017-02-27", "frame": "CY2016"}
+        ]}
+      },
+      "EarningsPerShareDiluted": {
+        "label": "Earnings Per Share, Diluted",
+        "units": {"USD/shares": [
+          {"start": "2023-01-01", "end": "2023-12-31", "val": 1.74, "accn": "0001234567-24-000012", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21", "frame": "CY2023"}
+        ]}
+      },
+      "Assets": {
+        "label": "Assets",
+        "units": {"USD": [
+          {"end": "2023-12-31", "val": 41182000000, "accn": "0001234567-24-000012", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21", "frame": "CY2023Q4I"}
+        ]}
+      },
+      "AccountsPayableCurrent": {
+        "label": "Accounts Payable, Current",
+        "units": {"USD": [
+          {"end": "2023-12-31", "val": 1193000000, "accn": "0001234567-24-000012", "fy": 2023, "fp": "FY", "form": "10-K", "filed": "2024-02-21"}
+        ]}
+      }
+    }
+  }
+}

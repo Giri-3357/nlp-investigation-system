@@ -1,0 +1,16 @@
+# Data is downloaded, never committed (it is large and re-creatable from the manifest)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Models and runs (Phase 2+)
+runs/
+models/

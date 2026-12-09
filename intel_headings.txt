@@ -1,0 +1,474 @@
+0: UNITED STATES SECURITIES AND EXCHANGE COMMISSION
+2: Washington, D.C. 20549
+4: FORM 10-K
+6: (Mark One)
+16: Commission File Number: 000-06217
+18: INTEL CORPORATION
+20: (Exact name of registrant as specified in its charter)
+29: Registrant's telephone number, including area code: (408) 765-8080
+38: Securities registered pursuant to Section 12(g) of the Act: None
+66: DOCUMENTS INCORPORATED BY REFERENCE
+70: Organization of Our Form 10-K
+84: Management's Discussion and Analysis
+90: Risk Factors and Other Key Information
+102: Financial Statements and Supplemental Details
+112: Forward-Looking Statements
+152: ▪expectations regarding our relationships with certain sanctioned parties; and
+212: Note Regarding Third-Party Information
+220: Availability of Company Information
+224: Fundamentals of Our Business
+228: Our Strategy
+234: Our Priorities
+236: Product Competitiveness
+248: Open Platforms
+252: Our Strategy 3
+256: Manufacturing at Scale
+266: Our People
+272: Focus on Innovation and Execution
+288: Our Strategy 4
+290: Our Capital
+296: Financial
+298: Intellectual
+300: Manufacturing
+302: Human
+304: Social and Relationship
+306: Natural
+310: Our Capital 5
+312: Financial Capital
+316: Cash from Operating Activities $B
+318: ■ Cash from Operating Activities ■ Adjusted Free Cash Flow 1
+320: Our Financial Capital Allocation Strategy
+322: Invest in the Business
+326: Return Excess Cash to Stockholders
+330: R&D and Capital Investments $B Cash to Stockholders $B
+332: ■ R&D ■ Logic ■ Memory 2 ■ Repurchases ■ Dividend
+334: Optimize our Portfolio and Unlock Value
+346: Our Capital 6
+348: Intellectual Capital
+350: Research and Development
+354: Areas Key to Product Competitiveness
+380: Areas Key to Process and Packaging Competitiveness
+386: Our Capital 7
+396: IP Rights
+406: Manufacturing Capital
+410: Process Technology
+416: Our Capital 8
+418: Manufacturing Facilities
+434: Supply Chain
+440: Our Capital 9
+442: Human Capital
+448: Talent Management
+454: Inclusion
+466: Our Capital 10
+468: Compensation and Benefits
+472: Health, Safety, and Wellness
+476: Social and Relationship Capital
+484: Supply Chain Responsibility
+490: Our Capital 11
+492: Natural Capital
+498: Energy
+502: Water Stewardship
+506: Circular Economy and Waste Management
+510: Governance and Disclosure
+516: Our Capital 12
+518: Management's Discussion and Analysis
+520: Overview
+524: A Year in Review
+532: Restructuring
+544: Segments and Prior Year Results
+548: MD&A 13
+554: Operating Segment Trends and Results
+556: Intel Products
+560: Client Computing Group
+562: Market and Business Overview
+564: Overview
+568: Market Trends and Strategy
+576: Products and Competition
+592: MD&A 14
+594: Data Center and AI
+596: Market and Business Overview
+598: Overview
+602: Market Trends and Strategy
+606: Products and Competition
+624: MD&A 15
+626: Network and Edge
+628: Market and Business Overview
+630: Overview
+634: Market Trends and Strategy
+640: Products
+656: MD&A 16
+658: Intel Products Financial Performance1
+661: Dec 28, 2024
+673: Dec 30, 2023
+685: Dec 31, 2022
+698: Operating Segment Revenue Summary
+700: 2024 vs. 2023
+710: MD&A 17
+712: 2023 vs. 2022
+722: Operating Segment Cost of Sales and Operating Expenses Summary
+724: 2024 vs. 2023
+726: Cost of Sales
+736: Operating Expenses
+746: 2023 vs. 2022
+748: Cost of Sales
+758: MD&A 18
+760: Operating Expenses
+770: Intel Foundry
+772: Market and Business Overview
+774: Overview
+778: Market Trends and Strategy
+786: Products, Services, and Competition
+792: MD&A 19
+798: Intel Foundry Financial Performance1
+813: Operating Segment Revenue Summary
+815: 2024 vs. 2023
+819: 2023 vs. 2022
+823: Operating Segment Cost of Sales and Operating Expenses Summary
+825: 2024 vs. 2023
+827: Cost of Sales
+831: Operating Expenses
+835: MD&A 20
+837: 2023 vs. 2022
+839: Cost of Sales
+843: Operating Expenses
+847: All Other
+851: All Other Financial Performance1
+866: Operating Segments Revenue Summary
+868: 2024 vs. 2023
+872: 2023 vs. 2022
+876: Operating Segments Cost of Sales and Operating Expenses Summary
+878: 2024 vs. 2023
+880: Cost of Sales
+884: Operating Expenses
+888: MD&A 21
+890: 2023 vs. 2022
+892: Cost of Sales
+896: Operating Expenses
+900: MD&A 22
+902: Consolidated Results of Operations
+926: Consolidated Revenue
+928: Consolidated Revenue Walk $B 1
+930: 2024 vs. 2023
+934: 1 Excludes intersegment revenue; totals may not sum due to rounding
+936: MD&A 23
+938: Consolidated Gross Margin
+942: Gross Margin $B
+943: (Percentages in chart indicate gross margin as a percentage of total revenue)
+945: 2024 vs. 2023
+951: MD&A 24
+953: Operating Expenses
+959: (Percentages indicate expenses as a percentage of total revenue)
+962: Research and Development
+964: 2024 vs. 2023
+967: Marketing, General, and Administrative
+969: 2024 vs. 2023
+972: MD&A 25
+974: Restructuring and Other Charges
+992: MD&A 26
+994: Gains (Losses) on Equity Investments and Interest and Other, Net
+1009: Gains (Losses) on Equity Investments, Net
+1015: Interest and Other, Net
+1019: Provision for (Benefit from) Taxes
+1030: MD&A 27
+1032: Liquidity and Capital Resources
+1054: MD&A 28
+1072: Operating Activities
+1078: Investing Activities
+1084: Financing Activities
+1090: MD&A 29
+1092: Critical Accounting Estimates
+1104: Non-GAAP Financial Measures
+1123: MD&A 30
+1125: Risk Factors and Other Key Information
+1127: Risk Factors
+1143: Risk Factors and Other Key Information 31
+1153: Risk Factors and Other Key Information 32
+1169: Risk Factors and Other Key Information 33
+1183: Risk Factors and Other Key Information 34
+1221: Risk Factors and Other Key Information 35
+1261: Risk Factors and Other Key Information 36
+1293: Risk Factors and Other Key Information 37
+1309: ▪paying fines imposed by regulatory agencies; and
+1323: Risk Factors and Other Key Information 38
+1339: Risk Factors and Other Key Information 39
+1367: Risk Factors and Other Key Information 40
+1405: Risk Factors and Other Key Information 41
+1425: Risk Factors and Other Key Information 42
+1447: Risk Factors and Other Key Information 43
+1471: ▪changes in US GAAP and non-US IFRS; and
+1485: Risk Factors and Other Key Information 44
+1495: Sales and Marketing
+1497: Customers
+1503: Sales Arrangements
+1509: Distribution
+1513: Risk Factors and Other Key Information 45
+1515: Seasonal Trends
+1519: Marketing
+1527: Risk Factors and Other Key Information 46
+1529: Quantitative and Qualitative Disclosures About Market Risk
+1533: Currency Exchange Rates
+1539: Interest Rates
+1547: Equity Prices
+1557: Risk Factors and Other Key Information 47
+1559: Commodity Price Risk
+1563: Cybersecurity
+1573: Risk Factors and Other Key Information 48
+1575: Properties
+1590: Market for Our Common Stock
+1596: Risk Factors and Other Key Information 49
+1598: Stock Performance Graph
+1602: Comparison of Five-Year Cumulative Return for
+1604: Intel, S&P 100 Index, S&P 500 Index, S&P 500 IT Index, and SOX Index
+1617: Issuer Purchases of Equity Securities
+1623: Rule 10b5-1 Trading Arrangements
+1627: Risk Factors and Other Key Information 50
+1629: Information About Our Executive Officers
+1636: Executive Vice President and General Manager, Data Center and AI Group
+1638: Executive Vice President and Chief Legal Officer
+1643: Risk Factors and Other Key Information 51
+1647: Interim Executive Chair of the Board
+1652: Disclosure Pursuant to Section 13(r) of the Securities Exchange Act of 1934
+1658: Risk Factors and Other Key Information 52
+1660: Financial Statements and Supplemental Details
+1673: Basis
+1676: Performance and Operations
+1683: Investments, Long-Term Assets, and Debt
+1690: Risk Management and Other
+1697: Index to Supplemental Details
+1703: Report of Independent Registered Public Accounting Firm
+1705: To the Stockholders and the Board of Directors of Intel Corporation
+1707: Opinion on the Financial Statements
+1713: Basis for Opinion
+1719: Critical Audit Matters
+1723: Auditor's Reports 54
+1726: Inventory Valuation
+1731: Goodwill Impairment Assessment – Mobileye Reporting Unit
+1738: /s/ Ernst & Young LLP
+1742: San Jose, California
+1744: January 31, 2025
+1746: Auditor's Reports 55
+1748: Report of Independent Registered Public Accounting Firm
+1750: To the Stockholders and the Board of Directors of Intel Corporation
+1752: Opinion on Internal Control Over Financial Reporting
+1758: Basis for Opinion
+1766: Definition and Limitations of Internal Control Over Financial Reporting
+1772: /s/ Ernst & Young LLP
+1774: San Jose, California
+1776: January 31, 2025
+1778: Auditor's Reports 56
+1780: Consolidated Statements of Operations
+1808: Financial Statements Consolidated Statements of Operations 57
+1810: Consolidated Statements of Comprehensive Income (Loss)
+1827: Financial Statements Consolidated Statements of Comprehensive Income (Loss) 58
+1829: Consolidated Balance Sheets
+1833: Assets
+1847: Liabilities and stockholders' equity
+1857: Commitments and Contingencies (Note 19)
+1871: Financial Statements Consolidated Balance Sheets 59
+1873: Consolidated Statements of Cash Flows
+1931: Financial Statements Consolidated Statements of Cash Flows 60
+1933: Consolidated Statements of Stockholders' Equity
+1968: Financial Statements Consolidated Statements of Stockholders' Equity 61
+1970: Notes to Consolidated Financial Statements
+1972: Note 1 : Basis of Presentation
+1978: Use of Estimates
+1984: Note 2 : Accounting Policies
+1986: Revenue Recognition
+1994: Long-Lived Assets
+1996: Property, Plant, and Equipment
+2002: Financial Statements Notes to Consolidated Financial Statements 62
+2006: Identified Intangible Assets
+2010: Goodwill
+2018: Inventories
+2030: Financial Statements Notes to Consolidated Financial Statements 63
+2032: Government Incentives
+2036: Fair Value
+2048: Equity Investments
+2062: Financial Statements Notes to Consolidated Financial Statements 64
+2070: Derivative Financial Instruments
+2082: Debt Investments
+2088: Financial Statements Notes to Consolidated Financial Statements 65
+2092: Credit Risk
+2102: Variable Interest Entities
+2106: Non-Controlling Interests
+2110: Financial Statements Notes to Consolidated Financial Statements 66
+2112: Business Combinations
+2126: Employee Equity Incentive Plans
+2132: Income Taxes
+2142: Leases
+2146: Financial Statements Notes to Consolidated Financial Statements 67
+2148: Loss Contingencies
+2152: Note 3 : Operating Segments
+2162: ▪Client Computing Group (CCG)
+2164: ▪Data Center and AI (DCAI)
+2166: ▪Network and Edge (NEX)
+2168: ▪Intel Foundry
+2172: ▪Altera
+2174: ▪Mobileye
+2176: ▪Other
+2182: Intel Products: CCG, DCAI, and NEX
+2188: Financial Statements Notes to Consolidated Financial Statements 68
+2190: Intel Foundry
+2196: All Other
+2210: ▪certain impairment charges; and
+2218: ▪interest and other income; and
+2226: Financial Statements Notes to Consolidated Financial Statements 69
+2232: Intel Products
+2243: Intel Products
+2254: Intel Products
+2263: Financial Statements Notes to Consolidated Financial Statements 70
+2265: Corporate Unallocated Expenses
+2303: Financial Statements Notes to Consolidated Financial Statements 71
+2305: Concentration of Revenue
+2329: Note 4 : Non-Controlling Interests
+2332: Non-Controlling Ownership %
+2359: Financial Statements Notes to Consolidated Financial Statements 72
+2361: Semiconductor Co-Investment Program
+2363: Ireland SCIP
+2371: Arizona SCIP
+2379: Mobileye
+2383: IMS Nanofabrication
+2387: Financial Statements Notes to Consolidated Financial Statements 73
+2389: Note 5 : Earnings (Loss) Per Share
+2409: Note 6 : Other Financial Statement Details
+2411: Accounts Receivable
+2415: Inventories
+2425: Financial Statements Notes to Consolidated Financial Statements 74
+2427: Property, Plant, and Equipment
+2458: Financial Statements Notes to Consolidated Financial Statements 75
+2460: Government Incentives
+2486: Advertising
+2490: Financial Statements Notes to Consolidated Financial Statements 76
+2492: Interest and Other, Net
+2506: Note 7 : Restructuring and Other Charges
+2536: Financial Statements Notes to Consolidated Financial Statements 77
+2544: Note 8 : Income Taxes
+2546: Provision for (Benefit From) Taxes
+2569: Financial Statements Notes to Consolidated Financial Statements 78
+2596: Financial Statements Notes to Consolidated Financial Statements 79
+2598: Deferred and Current Income Taxes
+2649: Financial Statements Notes to Consolidated Financial Statements 80
+2653: Uncertain Tax Positions
+2670: Note 9 : Investments
+2672: Short-term Investments
+2694: Financial Statements Notes to Consolidated Financial Statements 81
+2696: Equity Investments
+2727: Note 10 : Divestitures
+2729: NAND Memory Business
+2737: Financial Statements Notes to Consolidated Financial Statements 82
+2739: Note 11 : Goodwill
+2768: Financial Statements Notes to Consolidated Financial Statements 83
+2770: Note 12 : Identified Intangible Assets
+2805: Note 13 : Borrowings
+2807: Short-Term Debt
+2813: Financial Statements Notes to Consolidated Financial Statements 84
+2815: Long-Term Debt
+2865: Financial Statements Notes to Consolidated Financial Statements 85
+2888: Senior Notes
+2896: Oregon and Arizona Bonds
+2902: Revolving Credit Facilities
+2908: Debt Maturities
+2917: Financial Statements Notes to Consolidated Financial Statements 86
+2919: Note 14 : Fair Value
+2921: Assets and Liabilities Measured and Recorded at Fair Value on a Recurring Basis
+2927: Assets
+2942: Liabilities
+2956: Assets Measured and Recorded at Fair Value on a Non-Recurring Basis
+2960: Financial Instruments Not Recorded at Fair Value on a Recurring Basis
+2968: Financial Statements Notes to Consolidated Financial Statements 87
+2970: Note 15 : Other Comprehensive Income (Loss)
+2994: Note 16 : Derivative Financial Instruments
+2996: Volume of Derivative Activity
+3010: Financial Statements Notes to Consolidated Financial Statements 88
+3012: Fair Value of Derivative Instruments in the Consolidated Balance Sheets
+3038: Amounts Offset in the Consolidated Balance Sheets
+3043: December 28, 2024
+3044: Gross Amounts Not Offset in the Balance Sheet
+3055: Financial Statements Notes to Consolidated Financial Statements 89
+3058: December 30, 2023
+3059: Gross Amounts Not Offset in the Balance Sheet
+3072: Derivatives in Cash Flow Hedging Relationships
+3080: Derivatives in Fair Value Hedging Relationships
+3102: Financial Statements Notes to Consolidated Financial Statements 90
+3104: Derivatives Not Designated as Hedging Instruments
+3118: Note 17 : Retirement Benefit Plans
+3120: Defined Contribution Plans
+3126: US Retiree Medical Plan
+3141: Financial Statements Notes to Consolidated Financial Statements 91
+3143: Pension Benefit Plans
+3147: Benefit Obligation and Plan Assets for Pension Benefit Plans
+3170: Amounts recognized in the Consolidated Balance Sheets
+3187: Financial Statements Notes to Consolidated Financial Statements 92
+3191: Plans with accumulated benefit obligation in excess of plan assets
+3194: Plans with projected benefit obligation in excess of plan assets
+3199: Assumptions for Pension Benefit Plans
+3203: Weighted average actuarial assumptions used to determine benefit obligations
+3210: Weighted average actuarial assumptions used to determine costs
+3220: Funding
+3224: Net Periodic Benefit Cost
+3228: Pension Plan Assets
+3230: December 28, 2024
+3231: Fair Value Measured at Reporting Date Using
+3241: Financial Statements Notes to Consolidated Financial Statements 93
+3244: December 30, 2023
+3245: Fair Value Measured at Reporting Date Using
+3255: US Plan Assets
+3259: Non-US Plan Assets
+3263: Estimated Future Benefit Payments for Pension Benefit Plans
+3272: Note 18 : Employee Equity Incentive Plans
+3280: Financial Statements Notes to Consolidated Financial Statements 94
+3282: Share-Based Compensation
+3288: Restricted Stock Units and Performance Stock Units
+3316: Stock Purchase Plan
+3322: Financial Statements Notes to Consolidated Financial Statements 95
+3324: Note 19 : Commitments and Contingencies
+3326: Leases
+3345: Commitments
+3353: Legal Proceedings
+3359: Financial Statements Notes to Consolidated Financial Statements 96
+3361: European Commission Competition Matter
+3373: Litigation Related to Security Vulnerabilities
+3379: Litigation Related to Segment Reporting and Internal Foundry Model
+3383: Financial Statements Notes to Consolidated Financial Statements 97
+3387: Litigation Related to Patent and IP Claims
+3391: VLSI Technology LLC v. Intel
+3405: Financial Statements Notes to Consolidated Financial Statements 98
+3411: R2 Semiconductor Patent Litigation
+3417: Business Interruption Insurance Proceeds
+3421: Financial Statements Notes to Consolidated Financial Statements 99
+3423: Key Terms
+3471: Supplemental Details 100
+3512: Supplemental Details 101
+3514: Controls and Procedures
+3515: Inherent Limitations on Effectiveness of Controls
+3519: Evaluation of Disclosure Controls and Procedures
+3523: Changes in Internal Control Over Financial Reporting
+3527: Management Report on Internal Control Over Financial Reporting
+3537: Supplemental Details 102
+3539: Exhibits
+3557: Supplemental Details 103
+3559: Exhibit Index
+3580: Supplemental Details 104
+3602: Supplemental Details 105
+3627: Supplemental Details 106
+3659: Supplemental Details 107
+3661: Form 10-K Cross-Reference Index
+3665: Part I
+3676: Part II
+3690: Part III
+3696: Part IV
+3704: Supplemental Details 108
+3706: Signatures
+3711: INTEL CORPORATION Registrant
+3713: David Zinsner
+3715: January 31, 2025
+3728: /s/ SCOTT GAWEL
+3729: Scott Gawel
+3730: Corporate Vice President and Chief Accounting Officer
+3731: (Principal Accounting Officer)
+3732: January 31, 2025
+3759: /s/ FRANK D. YEARY
+3760: Frank D. Yeary
+3761: Interim Executive Chair of the Board and Director
+3762: January 31, 2025
+3765: Supplemental Details 109
