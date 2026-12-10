@@ -48,6 +48,24 @@ CREATE TABLE IF NOT EXISTS duplicates (
     PRIMARY KEY (level, item_id)
 );
 CREATE INDEX IF NOT EXISTS idx_duplicates_group ON duplicates(level, group_id);
+
+-- Phase 2b, Step 2.5: entity mentions (char offsets into chunks.body) and relation triples
+CREATE TABLE IF NOT EXISTS mentions (
+    chunk_id TEXT NOT NULL, start_char INTEGER, end_char INTEGER,
+    label TEXT, text TEXT, norm TEXT, cik INTEGER, source TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_mentions_chunk ON mentions(chunk_id);
+CREATE INDEX IF NOT EXISTS idx_mentions_label_norm ON mentions(label, norm);
+CREATE INDEX IF NOT EXISTS idx_mentions_cik ON mentions(cik);
+CREATE TABLE IF NOT EXISTS relations (
+    subject TEXT, subject_cik INTEGER, predicate TEXT, object TEXT, object_cik INTEGER,
+    value REAL, unit TEXT, value_kind TEXT, period TEXT, context_period TEXT, basis TEXT, qualifier TEXT,
+    chunk_id TEXT, sentence TEXT, method TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_relations_predicate ON relations(predicate);
+CREATE INDEX IF NOT EXISTS idx_relations_subject ON relations(subject_cik);
+CREATE INDEX IF NOT EXISTS idx_relations_chunk ON relations(chunk_id);
+CREATE TABLE IF NOT EXISTS entity_runs (chunk_id TEXT PRIMARY KEY, version TEXT, content_crc INTEGER);
 """
 
 # Columns added after Phase 1. Existing databases get them through _migrate().

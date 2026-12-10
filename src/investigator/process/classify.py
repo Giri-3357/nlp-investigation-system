@@ -119,7 +119,7 @@ def cross_validate(texts, labels, groups, method, n_splits=5, seed=13):
 
 def summarise(labels, preds, fold_scores):
     classes = sorted(set(labels))
-    p, r, f, n = precision_recall_fscore_support(labels, preds, labels=classes, zero_division=0)
+    p, r, f, n = precision_recall_fscore_support(labels, preds, labels=classes, average=None, zero_division=0)
     return {
         "macro_f1": float(f1_score(labels, preds, labels=classes, average="macro", zero_division=0)),
         "macro_f1_fold_mean": float(np.mean(fold_scores)),

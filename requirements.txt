@@ -11,16 +11,18 @@ pytest>=8.0
 numpy>=1.26
 scikit-learn>=1.4
 
+# Phase 2b (Step 2.5): entities, relations, knowledge graph
+spacy>=3.8
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+networkx>=3.2
+
 # Later phases: uncomment when you reach them
-# networkx>=3.2              # Step 2.5 knowledge graph
-# spacy>=3.7                 # Step 2.5 NER + EntityRuler
 # faiss-cpu>=1.8             # Step 3 dense index
 # sentence-transformers>=3.0 # Step 3 embeddings, cross-encoders
 # transformers>=4.44         # Step 4 fine-tuning
 # torch>=2.3
 # peft>=0.12                 # Step 4 LoRA
 # datasets>=2.20
-# seqeval>=1.2               # Step 2.5 NER evaluation
 # psutil>=5.9                # Step 8 memory measurement
 # matplotlib>=3.8            # Step 8-9 plots
 # streamlit>=1.36            # demo

@@ -11,6 +11,7 @@ import sys
 import _bootstrap  # noqa: F401
 
 REQUIRED = ["requests", "bs4", "lxml", "pdfplumber", "yaml", "pandas", "pytest"]
+PHASE2 = ["numpy", "sklearn", "spacy", "networkx"]       # Phase 2 (Steps 2.3-2.5)
 
 
 def main():
@@ -32,6 +33,21 @@ def main():
         except ImportError:
             print(f"  [fail] {name} missing: pip install -r requirements.txt")
             ok = False
+
+    for name in PHASE2:
+        try:
+            importlib.import_module(name)
+            print(f"  [ok] {name}")
+        except ImportError:
+            print(f"  [warn] {name} missing (needed from Phase 2): pip install -r requirements.txt")
+    try:
+        import spacy
+        spacy.load("en_core_web_sm", exclude=["tok2vec", "tagger", "parser", "attribute_ruler", "lemmatizer"])
+        print("  [ok] spaCy model en_core_web_sm")
+    except ImportError:
+        pass
+    except OSError:
+        print("  [warn] spaCy model missing (needed for Step 2.5): python -m spacy download en_core_web_sm")
 
     from investigator.config import load_config
     cfg = load_config(args.config)

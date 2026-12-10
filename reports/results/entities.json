@@ -1,0 +1,620 @@
+{
+  "mentions_by_label": {
+    "ORG": 133709,
+    "PERIOD": 96889,
+    "METRIC": 68071,
+    "MONEY": 53043,
+    "GPE": 38172,
+    "PERCENT": 20091,
+    "PERSON": 12766,
+    "LAW": 9729,
+    "PRODUCT": 7907
+  },
+  "mentions_by_source": {
+    "model": 314724,
+    "rule": 70803,
+    "model+link": 44162,
+    "gazetteer": 10688
+  },
+  "org_mentions": 133709,
+  "org_linked": 46229,
+  "top_linked": [
+    {
+      "norm": "HP INC",
+      "cik": 47217,
+      "n": 11302
+    },
+    {
+      "norm": "ADVANCED MICRO DEVICES INC",
+      "cik": 2488,
+      "n": 4880
+    },
+    {
+      "norm": "Dell Technologies Inc.",
+      "cik": 1571996,
+      "n": 4836
+    },
+    {
+      "norm": "INTEL CORP",
+      "cik": 50863,
+      "n": 4548
+    },
+    {
+      "norm": "NVIDIA CORP",
+      "cik": 1045810,
+      "n": 3746
+    },
+    {
+      "norm": "APPLIED MATERIALS INC /DE",
+      "cik": 6951,
+      "n": 3255
+    },
+    {
+      "norm": "MICRON TECHNOLOGY INC",
+      "cik": 723125,
+      "n": 1610
+    },
+    {
+      "norm": "Marvell Technology, Inc.",
+      "cik": 1835632,
+      "n": 1440
+    },
+    {
+      "norm": "Apple Inc.",
+      "cik": 320193,
+      "n": 1194
+    },
+    {
+      "norm": "Broadcom Inc.",
+      "cik": 1730168,
+      "n": 1186
+    },
+    {
+      "norm": "QUALCOMM INC/DE",
+      "cik": 804328,
+      "n": 1148
+    },
+    {
+      "norm": "KLA CORP",
+      "cik": 319201,
+      "n": 1007
+    },
+    {
+      "norm": "TEXAS INSTRUMENTS INC",
+      "cik": 97476,
+      "n": 861
+    },
+    {
+      "norm": "ARM HOLDINGS PLC /UK",
+      "cik": 1973239,
+      "n": 466
+    },
+    {
+      "norm": "Hewlett Packard Enterprise Co",
+      "cik": 1645590,
+      "n": 466
+    }
+  ],
+  "top_linked_by_others": [
+    {
+      "norm": "INTEL CORP",
+      "cik": 50863,
+      "n": 728,
+      "filers": 10
+    },
+    {
+      "norm": "ARM HOLDINGS PLC /UK",
+      "cik": 1973239,
+      "n": 466,
+      "filers": 5
+    },
+    {
+      "norm": "Hewlett Packard Enterprise Co",
+      "cik": 1645590,
+      "n": 466,
+      "filers": 6
+    },
+    {
+      "norm": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "cik": 1046179,
+      "n": 425,
+      "filers": 7
+    },
+    {
+      "norm": "MICROSOFT CORP",
+      "cik": 789019,
+      "n": 405,
+      "filers": 7
+    },
+    {
+      "norm": "Apple Inc.",
+      "cik": 320193,
+      "n": 403,
+      "filers": 6
+    },
+    {
+      "norm": "AIB Group plc/ADR",
+      "cik": 1728918,
+      "n": 268,
+      "filers": 2
+    },
+    {
+      "norm": "NASDAQ, INC.",
+      "cik": 1120193,
+      "n": 242,
+      "filers": 9
+    },
+    {
+      "norm": "Broadcom Inc.",
+      "cik": 1730168,
+      "n": 199,
+      "filers": 8
+    },
+    {
+      "norm": "ORACLE CORP",
+      "cik": 1341439,
+      "n": 194,
+      "filers": 5
+    },
+    {
+      "norm": "UNITED MICROELECTRONICS CORP",
+      "cik": 1033767,
+      "n": 184,
+      "filers": 4
+    },
+    {
+      "norm": "Dell Technologies Inc.",
+      "cik": 1571996,
+      "n": 158,
+      "filers": 5
+    },
+    {
+      "norm": "PARKERVISION INC",
+      "cik": 914139,
+      "n": 149,
+      "filers": 1
+    },
+    {
+      "norm": "ADVANCED MICRO DEVICES INC",
+      "cik": 2488,
+      "n": 148,
+      "filers": 8
+    },
+    {
+      "norm": "TEXAS INSTRUMENTS INC",
+      "cik": 97476,
+      "n": 137,
+      "filers": 5
+    }
+  ],
+  "linked_only_by_gazetteer": 7730,
+  "org_known_no_cik": 8621,
+  "top_unlinked": [
+    {
+      "text": "SEC",
+      "n": 1674
+    },
+    {
+      "text": "CSG",
+      "n": 910
+    },
+    {
+      "text": "ISG",
+      "n": 864
+    },
+    {
+      "text": "EC",
+      "n": 566
+    },
+    {
+      "text": "VLSI",
+      "n": 564
+    },
+    {
+      "text": "the Securities and Exchange Commission",
+      "n": 514
+    },
+    {
+      "text": "AOCI",
+      "n": 495
+    },
+    {
+      "text": "FASB",
+      "n": 492
+    },
+    {
+      "text": "Personal Systems",
+      "n": 487
+    },
+    {
+      "text": "PCB",
+      "n": 429
+    },
+    {
+      "text": "QCT",
+      "n": 410
+    },
+    {
+      "text": "Management's Discussion and Analysis of Financial Condition",
+      "n": 404
+    },
+    {
+      "text": "CODM",
+      "n": 404
+    },
+    {
+      "text": "Contingencies",
+      "n": 362
+    },
+    {
+      "text": "District Court",
+      "n": 354
+    }
+  ],
+  "top_metrics": [
+    {
+      "norm": "revenue",
+      "n": 31081
+    },
+    {
+      "norm": "inventory",
+      "n": 7620
+    },
+    {
+      "norm": "gross_margin",
+      "n": 5611
+    },
+    {
+      "norm": "rd_expense",
+      "n": 4804
+    },
+    {
+      "norm": "operating_income",
+      "n": 4173
+    },
+    {
+      "norm": "net_income",
+      "n": 3659
+    },
+    {
+      "norm": "eps_diluted",
+      "n": 2516
+    },
+    {
+      "norm": "operating_expenses",
+      "n": 2369
+    },
+    {
+      "norm": "capex",
+      "n": 2239
+    },
+    {
+      "norm": "free_cash_flow",
+      "n": 1552
+    },
+    {
+      "norm": "cash",
+      "n": 753
+    },
+    {
+      "norm": "operating_cash_flow",
+      "n": 643
+    },
+    {
+      "norm": "headcount",
+      "n": 520
+    },
+    {
+      "norm": "gross_profit",
+      "n": 517
+    },
+    {
+      "norm": "scope2_emissions",
+      "n": 6
+    }
+  ],
+  "top_periods": [
+    {
+      "norm": "CY2021",
+      "n": 5248
+    },
+    {
+      "norm": "CY2022",
+      "n": 5156
+    },
+    {
+      "norm": "CY2023",
+      "n": 4546
+    },
+    {
+      "norm": "CY2020",
+      "n": 3930
+    },
+    {
+      "norm": "FY2023",
+      "n": 2858
+    },
+    {
+      "norm": "CY2024",
+      "n": 2815
+    },
+    {
+      "norm": "FY2022",
+      "n": 2764
+    },
+    {
+      "norm": "FY2024",
+      "n": 2117
+    },
+    {
+      "norm": "FY2021",
+      "n": 2030
+    },
+    {
+      "norm": "CY2019",
+      "n": 1702
+    },
+    {
+      "norm": "FY2025",
+      "n": 1325
+    },
+    {
+      "norm": "CY2025",
+      "n": 1153
+    },
+    {
+      "norm": "CY2018",
+      "n": 786
+    },
+    {
+      "norm": "FY2020",
+      "n": 738
+    },
+    {
+      "norm": "asof-2022-12-31",
+      "n": 714
+    }
+  ],
+  "relations_by_predicate": {
+    "REPORTS": 13863,
+    "SUPPLIER_OF": 1602,
+    "ACQUIRED": 1325,
+    "PARTNERS_WITH": 1310,
+    "EXECUTIVE_OF": 879,
+    "COMPETES_WITH": 766,
+    "AGREED_TO_ACQUIRE": 244,
+    "CUSTOMER_OF": 143
+  },
+  "distinct_company_triples": 1048,
+  "reports_total": 13863,
+  "reports_with_period": 9590,
+  "reports_with_header_period_only": 1586,
+  "reports_by_metric": [
+    {
+      "metric": "revenue",
+      "value_kind": "level",
+      "n": 3988
+    },
+    {
+      "metric": "revenue",
+      "value_kind": "change",
+      "n": 1890
+    },
+    {
+      "metric": "operating_income",
+      "value_kind": "level",
+      "n": 1588
+    },
+    {
+      "metric": "gross_margin",
+      "value_kind": "level",
+      "n": 1210
+    },
+    {
+      "metric": "net_income",
+      "value_kind": "level",
+      "n": 838
+    },
+    {
+      "metric": "eps_diluted",
+      "value_kind": "level",
+      "n": 760
+    },
+    {
+      "metric": "inventory",
+      "value_kind": "level",
+      "n": 526
+    },
+    {
+      "metric": "operating_expenses",
+      "value_kind": "level",
+      "n": 439
+    },
+    {
+      "metric": "capex",
+      "value_kind": "level",
+      "n": 399
+    },
+    {
+      "metric": "operating_cash_flow",
+      "value_kind": "level",
+      "n": 320
+    },
+    {
+      "metric": "rd_expense",
+      "value_kind": "level",
+      "n": 275
+    },
+    {
+      "metric": "operating_income",
+      "value_kind": "change",
+      "n": 255
+    },
+    {
+      "metric": "free_cash_flow",
+      "value_kind": "level",
+      "n": 238
+    },
+    {
+      "metric": "cash",
+      "value_kind": "level",
+      "n": 226
+    },
+    {
+      "metric": "operating_expenses",
+      "value_kind": "change",
+      "n": 163
+    }
+  ],
+  "org_link_rate": 0.34574336806048955,
+  "graph": {
+    "nodes": 806,
+    "edges": 1047,
+    "edges_by_predicate": {
+      "SUPPLIER_OF": 276,
+      "PARTNERS_WITH": 303,
+      "COMPETES_WITH": 163,
+      "CUSTOMER_OF": 19,
+      "ACQUIRED": 115,
+      "EXECUTIVE_OF": 137,
+      "AGREED_TO_ACQUIRE": 34
+    },
+    "edges_seen_in_2plus_filings": 651,
+    "top_nodes_by_degree": [
+      [
+        "NVIDIA CORP",
+        204
+      ],
+      [
+        "INTEL CORP",
+        176
+      ],
+      [
+        "ADVANCED MICRO DEVICES INC",
+        120
+      ],
+      [
+        "Broadcom Inc.",
+        102
+      ],
+      [
+        "Dell Technologies Inc.",
+        80
+      ],
+      [
+        "QUALCOMM INC/DE",
+        75
+      ],
+      [
+        "HP INC",
+        64
+      ],
+      [
+        "Marvell Technology, Inc.",
+        52
+      ],
+      [
+        "LAM RESEARCH CORP",
+        40
+      ],
+      [
+        "MICRON TECHNOLOGY INC",
+        35
+      ],
+      [
+        "KLA CORP",
+        33
+      ],
+      [
+        "ANALOG DEVICES INC",
+        30
+      ]
+    ],
+    "top_triples": [
+      {
+        "subject": "ANALOG DEVICES INC",
+        "predicate": "ACQUIRED",
+        "object": "Maxim Integrated Products",
+        "filings": 39,
+        "sentences": 125
+      },
+      {
+        "subject": "ADVANCED MICRO DEVICES INC",
+        "predicate": "ACQUIRED",
+        "object": "Xilinx",
+        "filings": 38,
+        "sentences": 126
+      },
+      {
+        "subject": "Broadcom Inc.",
+        "predicate": "ACQUIRED",
+        "object": "VMware",
+        "filings": 37,
+        "sentences": 146
+      },
+      {
+        "subject": "NVIDIA CORP",
+        "predicate": "ACQUIRED",
+        "object": "Mellanox Technologies",
+        "filings": 24,
+        "sentences": 46
+      },
+      {
+        "subject": "Vincent Roche",
+        "predicate": "EXECUTIVE_OF",
+        "object": "ANALOG DEVICES INC",
+        "filings": 24,
+        "sentences": 28
+      },
+      {
+        "subject": "Sanjay Mehrotra",
+        "predicate": "EXECUTIVE_OF",
+        "object": "MICRON TECHNOLOGY INC",
+        "filings": 23,
+        "sentences": 29
+      },
+      {
+        "subject": "Enrique Lores",
+        "predicate": "EXECUTIVE_OF",
+        "object": "HP INC",
+        "filings": 23,
+        "sentences": 26
+      },
+      {
+        "subject": "Marvell Technology, Inc.",
+        "predicate": "ACQUIRED",
+        "object": "Inphi",
+        "filings": 20,
+        "sentences": 142
+      },
+      {
+        "subject": "Jensen Huang",
+        "predicate": "EXECUTIVE_OF",
+        "object": "NVIDIA CORP",
+        "filings": 20,
+        "sentences": 24
+      },
+      {
+        "subject": "QUALCOMM INC/DE",
+        "predicate": "PARTNERS_WITH",
+        "object": "Samsung Electronics",
+        "filings": 19,
+        "sentences": 37
+      },
+      {
+        "subject": "idm 2 0",
+        "predicate": "SUPPLIER_OF",
+        "object": "INTEL CORP",
+        "filings": 19,
+        "sentences": 30
+      },
+      {
+        "subject": "Colette Kress",
+        "predicate": "EXECUTIVE_OF",
+        "object": "NVIDIA CORP",
+        "filings": 19,
+        "sentences": 26
+      }
+    ]
+  }
+}

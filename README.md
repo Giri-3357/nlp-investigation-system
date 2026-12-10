@@ -220,9 +220,12 @@ scripts/03_ingest.py              Step 2: parse, chunk, store (incremental)
 scripts/04_inspect.py             Step 2: statistics and samples to check by eye
 scripts/05_classify_documents.py  Step 2.3: document classifier with baselines and ablation
 scripts/06_find_duplicates.py     Step 2.4: MinHash + LSH duplicates, planted evaluation
+scripts/07_extract_entities.py    Step 2.5: NER, entity linking, relations, knowledge graph
+scripts/08_score_labels.py        precision with confidence intervals from your hand labels
 src/investigator/acquire/         edgar.py (polite SEC client), manifest.py, pipeline.py
 src/investigator/ingest/          parsers.py, normalise.py, chunker.py, store.py, pipeline.py, inspect.py
-src/investigator/process/         classify.py (Step 2.3), dedup.py (Step 2.4)
+src/investigator/process/         classify.py (2.3), dedup.py (2.4), entities.py, relations.py, extract.py (2.5),
+                                  labels.py (scoring hand labels)
 tests/                            offline tests with a fake SEC server and sample files
 reports/DATASHEET.md              dataset documentation to complete
 ```
@@ -237,7 +240,98 @@ reports/DATASHEET.md              dataset documentation to complete
 | `no extractable text (scanned PDF?)` | The PDF is an image. Choose another PDF; OCR is out of scope. |
 | A ticker is "not found in the SEC ticker file" | It may be delisted, renamed or a foreign filer (20-F). Replace it. |
 | Windows: `python3` not found | Use `python`. In `manual_sources.csv`, use forward slashes in paths. |
+| `spaCy model 'en_core_web_sm' is not installed` | `pip install -r requirements.txt` again, or `python -m spacy download en_core_web_sm`. |
+| `07_extract_entities.py` is slow | Try `--processes 2`. If it fails on Windows, go back to 1 and let the full run finish; it can be resumed. |
+| `08_score_labels.py` says no rows are labelled | Write only `y` or `n` in the last column, and save as CSV, not as .xlsx. |
 
-## Phase 2b (next)
+## Phase 2b: entities, relations and the knowledge graph (Step 2.5)
 
-Entity and relation extraction (guide section 2.5): spaCy NER with custom METRIC and PERIOD patterns, entity linking to CIKs, relation triples, and a small knowledge graph.
+New libraries: spaCy, its small English model and networkx. `requirements.txt` installs the model too:
+
+```bash
+pip install -r requirements.txt
+python scripts/00_check_setup.py
+pytest -q
+```
+
+Expected: the setup check shows `[ok] spaCy model en_core_web_sm`, and the tests show `101 passed`.
+
+### Run it: a short trial first, then everything
+
+```bash
+python scripts/07_extract_entities.py --limit 2000
+python scripts/07_extract_entities.py
+```
+
+The trial prints a speed in chunks per second. Divide your number of text chunks (about 65,000) by it to know how long the full run takes, usually 10 to 20 minutes on a laptop. The full run continues where the trial stopped, saves every 2,000 chunks, and prints progress. If it is interrupted, run the same command again: finished chunks are skipped. The first run also downloads the SEC ticker file (about 10,000 company names) used for entity linking.
+
+### What happens to each text chunk
+
+| Stage | Method | Output |
+| --- | --- | --- |
+| Named entities | spaCy `en_core_web_sm`, NER component only (same entities, about 2.5 times faster) | ORG, PERSON, GPE, PRODUCT, MONEY, PERCENT, DATE |
+| Metrics | phrase rules, case-insensitive | METRIC with a canonical id: "net sales" → `revenue` |
+| Periods | DATE spans plus regex, normalised | "the fourth quarter of fiscal 2024" → `FY2024-Q4`, "three months ended July 30, 2023" → `3M-ending-2023-07-30` |
+| Entity linking | alias table: SEC company names without legal suffixes, plus curated short names | ORG with a CIK. Also corrects the model: it tags "Qualcomm" as PERSON |
+| Gazetteer | case-sensitive list of known company names | ORG mentions the model misses: it finds no entity at all in "NVIDIA Corporation today reported" |
+| Filters | domain lists | drops spans that are not organisations ("Consolidated Financial Statements", "Board of Directors"), relabels laws ("Securities Exchange Act") as LAW, ignores years outside 1990–2035 |
+| Relations | sentence patterns | `REPORTS`, `CUSTOMER_OF`, `SUPPLIER_OF`, `COMPETES_WITH`, `ACQUIRED`, `AGREED_TO_ACQUIRE` (pending deals), `PARTNERS_WITH`, `EXECUTIVE_OF` |
+
+Table chunks and XBRL fact chunks are skipped, because they are already structured. Every relation keeps its evidence sentence and chunk id, so any answer built on it can be cited.
+
+### Read the output
+
+- [ ] **Mentions by label and by source.** `model` = spaCy alone, `model+link` = spaCy and then matched to a known company, `gazetteer` = found only by the name list, `rule` = metrics and regex periods.
+- [ ] **Linking rate.** The share of ORG mentions that got a CIK. Read the **top unlinked** list: government bodies (no CIK by design), product lines tagged as ORG (model errors), and real companies missing an alias. Add the last kind to your config (below) and run with `--force`.
+- [ ] **REPORTS facts.** How many state their period in the sentence, and how many only inherit it from the chunk header. Step 6 compares these numbers with XBRL facts to find contradictions.
+- [ ] **Knowledge graph.** Edges seen in 2 or more filings are better supported than edges from one sentence. Each edge stores its filings and periods, so Step 3 can answer "who competed with AMD in FY2023?"
+
+Saved: tables `mentions` and `relations` in the database, `data/processed/knowledge_graph.graphml` (opens in Gephi), `reports/results/entities.json`.
+
+### Measure precision by hand (Step 2.5 evaluation)
+
+Rule-based extraction has no labelled test set, so you make a small one. Open the two sheets in Excel or VS Code, write `y` or `n` in the column `correct (y/n)`, and save as CSV:
+
+- `reports/results/ner_sample_to_label.csv`: 90 mentions; the entity is marked `[[like this]]` in its context. `y` means both the span and the label are right.
+- `reports/results/relations_sample_to_label.csv`: 10 relations per type. `y` means the sentence states the relation.
+
+Then score them, together with the duplicate pairs from Step 2.4:
+
+```bash
+python scripts/08_score_labels.py
+```
+
+You get precision per label, per source and per relation type, with a 95% Wilson confidence interval. With only 10 to 30 labels per group, the interval is wide, and the report should say so: "precision 0.90 [0.60, 0.98] on 10 labels" is honest, "90% precision" alone is not. Labelling takes 30 to 45 minutes.
+
+### Add your own aliases
+
+When the top unlinked list shows a company you care about, add it to `configs/default.yaml` under its ticker. A company that is no longer listed (acquired, so not in today's SEC ticker file) can be given by its CIK number instead:
+
+```yaml
+entities:
+  spacy_model: en_core_web_sm
+  extra_aliases:
+    TSM: ["Taiwan Semi"]
+    1124610: ["VMware"]      # CIK of VMware, Inc. (look it up on EDGAR full-text search)
+```
+
+Companies without a ticker that matter in this supply chain (Samsung, SK hynix, Foxconn, and acquired companies such as VMware, Xilinx, Maxim and Mellanox) are already known by name in `entities.py` (`COMPANIES_WITHOUT_TICKER`), so their name variants become one graph node.
+
+Then `python scripts/07_extract_entities.py --force` processes everything again.
+
+### Known limitations (write them in the report)
+
+1. **Mostly filer-centred relations.** Acquisitions recognise a third-party acquirer ("Broadcom completed its acquisition of VMware" in a Dell filing), but for suppliers, customers, competitors and partners one side is always the filer. "Lam Research sells to Samsung" in an NVIDIA filing would become a wrong NVIDIA relation.
+2. **Pattern recall.** A relation phrased in an unusual way is missed. Precision is measured; recall is not, unless you also label sentences the patterns did not match.
+3. **One period per metric.** "Revenue was $60.9 billion, up from $27.0 billion in fiscal 2023" keeps only the first value. Step 6 will need the comparison value too.
+4. **A small model.** `en_core_web_sm` is the fastest spaCy model and the least accurate. Step 4 compares it with a transformer model on your labelled sample.
+
+### Exercises
+
+1. **Gazetteer ablation:** compare the ORG precision of `model` and `gazetteer` mentions in `08_score_labels.py`, and count how many linked mentions come only from the gazetteer. What would the graph lose without it?
+2. **Read 20 REPORTS facts** for one company and compare them with its XBRL facts (`SELECT * FROM facts WHERE ticker = 'NVDA' AND tag = 'Revenues'`). Do the numbers agree? Disagreements are the first test cases for Step 6.
+3. **Graph question:** in Python, load `knowledge_graph.graphml` with `networkx.read_graphml` and list everyone who appears as a supplier of two or more of your companies.
+
+## Phase 3 (next)
+
+Retrieval (guide section 3): BM25 written from scratch, dense retrieval with embeddings, graph retrieval over the knowledge graph, temporal filters, and a router that picks the strategy per query.
