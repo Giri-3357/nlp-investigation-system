@@ -1,0 +1,69 @@
+qid,type,question,answer_spec,notes
+F01,factual,What was NVIDIA's total revenue in fiscal 2024?,xbrl:NVDA:revenue:FY2024,
+F02,factual,How much net income did Intel report for fiscal year 2023?,xbrl:INTC:net_income:FY2023,
+F03,factual,What were AMD's research and development expenses in fiscal 2023?,xbrl:AMD:rd_expense:FY2023,
+F04,factual,What was Micron's revenue in fiscal 2024?,xbrl:MU:revenue:FY2024,
+F05,factual,What diluted earnings per share did Qualcomm report for fiscal 2023?,xbrl:QCOM:eps_diluted:FY2023,
+F06,factual,What was Broadcom's net income in fiscal 2024?,xbrl:AVGO:net_income:FY2024,
+F07,factual,What was Texas Instruments' revenue in fiscal 2023?,xbrl:TXN:revenue:FY2023,
+F08,factual,How much did Applied Materials spend on research and development in fiscal 2024?,xbrl:AMAT:rd_expense:FY2024,
+F09,factual,What was Lam Research's net income in fiscal 2024?,xbrl:LRCX:net_income:FY2024,
+F10,factual,What was KLA's revenue in fiscal 2023?,xbrl:KLAC:revenue:FY2023,
+F11,factual,What was Analog Devices' operating income in fiscal 2023?,xbrl:ADI:operating_income:FY2023,
+F12,factual,What was Marvell's net income (loss) in fiscal 2024?,xbrl:MRVL:net_income:FY2024,
+F13,factual,What were Apple's net sales in fiscal 2024?,xbrl:AAPL:revenue:FY2024,
+F14,factual,What was Dell's revenue in fiscal 2024?,xbrl:DELL:revenue:FY2024,
+F15,factual,What was HP's net income in fiscal 2023?,xbrl:HPQ:net_income:FY2023,
+F16,factual,What was NVIDIA's revenue in the third quarter of fiscal 2024?,xbrl:NVDA:revenue:FY2024-Q3,quarterly figure
+F17,factual,What was AMD's revenue in Q2 FY2023?,xbrl:AMD:revenue:FY2023-Q2,quarterly figure
+F18,factual,How much cash and cash equivalents did Intel have at the end of fiscal 2023?,xbrl:INTC:cash:FY2023,balance sheet figure
+C01,comparative,"Which company had higher revenue in fiscal 2024, NVIDIA or AMD?","compare:revenue:FY2024:NVDA,AMD",
+C02,comparative,Did Intel or AMD spend more on research and development in fiscal 2023?,"compare:rd_expense:FY2023:INTC,AMD",
+C03,comparative,Compare the net income of Qualcomm and Broadcom in fiscal 2023.,"compare:net_income:FY2023:QCOM,AVGO",
+C04,comparative,Which had more revenue in fiscal 2023: Applied Materials or Lam Research?,"compare:revenue:FY2023:AMAT,LRCX",
+C05,comparative,"Which earned more net income in fiscal 2024, Apple or Dell?","compare:net_income:FY2024:AAPL,DELL",
+C06,comparative,Compare Texas Instruments and Analog Devices revenue in fiscal 2023.,"compare:revenue:FY2023:TXN,ADI",
+C07,comparative,"Who had higher revenue in fiscal 2024, Micron or Marvell?","compare:revenue:FY2024:MU,MRVL",
+C08,comparative,"Which company had larger research and development expenses in fiscal 2024, NVIDIA or Qualcomm?","compare:rd_expense:FY2024:NVDA,QCOM",
+T01,trend,How did NVIDIA's revenue change from fiscal 2023 to fiscal 2024?,change:NVDA:revenue:FY2023:FY2024,
+T02,trend,How did Intel's net income change between fiscal 2022 and fiscal 2023?,change:INTC:net_income:FY2022:FY2023,
+T03,trend,Did Micron's revenue grow from fiscal 2023 to fiscal 2024?,change:MU:revenue:FY2023:FY2024,
+T04,trend,How did AMD's research and development expenses change from fiscal 2022 to fiscal 2023?,change:AMD:rd_expense:FY2022:FY2023,
+T05,trend,How did Apple's net sales change from fiscal 2022 to fiscal 2023?,change:AAPL:revenue:FY2022:FY2023,
+T06,trend,How did Dell's revenue change from fiscal 2023 to fiscal 2024?,change:DELL:revenue:FY2023:FY2024,
+T07,trend,How did Qualcomm's net income change from fiscal 2022 to fiscal 2023?,change:QCOM:net_income:FY2022:FY2023,
+R01,relational,Which company did AMD acquire in 2022 to expand into adaptive computing?,text:Xilinx,completed February 2022
+R02,relational,Which company completed the acquisition of VMware?,text:Broadcom,completed November 2023
+R03,relational,Which company did Analog Devices acquire in 2021?,text:Maxim,completed August 2021
+R04,relational,Which company did Marvell acquire in 2021?,text:Inphi|Innovium,both completed in 2021
+R05,relational,Which company did NVIDIA acquire to add networking products?,text:Mellanox,completed April 2020
+R06,relational,Who is the CEO of Micron Technology?,text:Mehrotra,
+R07,relational,Who is HP's president and CEO?,text:Lores,
+R08,relational,Who is NVIDIA's chief financial officer?,text:Kress,
+R09,relational,Which foundry manufactures NVIDIA's wafers?,text:TSMC|Taiwan Semiconductor,
+R10,relational,Who is the CEO of Analog Devices?,text:Roche,
+R11,relational,Which companies does NVIDIA name as competitors?,text:AMD|Advanced Micro Devices|Intel|Broadcom|Qualcomm|Huawei,
+R12,relational,Who is the CEO of Broadcom?,text:Hock Tan,
+M01,multihop,Which foundry supplies both NVIDIA and AMD?,text:TSMC|Taiwan Semiconductor,intersection of two companies' suppliers
+M02,multihop,Which company that Broadcom acquired was previously majority-owned by Dell?,text:VMware,acquisition + ownership from another filer
+M03,multihop,Who is the CEO of the company that acquired Xilinx?,text:Lisa Su|Su,two hops: acquirer then executive
+M04,multihop,Which company acquired Inphi and who is that company's CEO?,text:Murphy,two hops: acquirer then executive
+M05,multihop,What risks does NVIDIA describe about its dependence on TSMC?,keywords:TSMC|foundr|Taiwan|supply,entity from the graph + risk passages
+E01,explanatory,What risks do U.S. export controls pose to NVIDIA?,keywords:export|China|license,
+E02,explanatory,How does Intel describe the risks of its foundry strategy?,keywords:foundry|IDM|manufactur|capacity,
+E03,explanatory,What does Micron say about the cyclicality of the memory market?,keywords:cycl|demand|pric|supply,
+E04,explanatory,What factors drove AMD's data center segment revenue growth?,keywords:data center|EPYC|Instinct|GPU|server,
+E05,explanatory,What does Apple say about its dependence on outsourcing partners in Asia?,keywords:outsourc|Asia|China|partner|manufactur,
+E06,explanatory,How does Qualcomm describe its licensing business?,keywords:licens|QTL|royalt|patent,
+E07,explanatory,What cybersecurity risks does Dell describe?,keywords:cyber|security|attack|breach,
+E08,explanatory,What supply chain risks does Texas Instruments mention?,keywords:supply|manufactur|capacity|material,
+E09,explanatory,What happened to NVIDIA's planned acquisition of Arm?,keywords:terminat|Arm|regulat,
+X01,contradiction,Did any company restate a previously reported revenue figure?,contra:xbrl_restatement:revenue,answer depends on the contradiction table
+X02,contradiction,Are there inconsistencies between NVIDIA's figures in different filings?,contra:any:NVDA,
+X03,contradiction,Do the text and the XBRL data disagree on any of Intel's reported figures?,contra:text_vs_xbrl:INTC,
+X04,contradiction,Has Intel's description of its foundry plans changed over time?,keywords:foundry|IDM|manufactur,textual evolution
+U01,unanswerable,What was NVIDIA's revenue in fiscal 2030?,abstain,period after the corpus
+U02,unanswerable,What was Samsung's net income in fiscal 2023?,abstain,company not in the corpus
+U03,unanswerable,Who will be AMD's CEO in 2030?,abstain,future
+U04,unanswerable,What was TSMC's revenue in fiscal 2024?,abstain,company not in the corpus
+U05,unanswerable,What was Apple's revenue from selling cars in fiscal 2024?,abstain,Apple sells no cars

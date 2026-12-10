@@ -1,0 +1,301 @@
+﻿qid,query,ticker,scope,period,xbrl_tag,value,value_formats,n_relevant
+S001,What was Analog Devices's research and development expenses in fiscal 2023?,ADI,annual,FY2023,ResearchAndDevelopmentExpense,1660194000.0,1.66b 1660194 1660194000,9
+S002,What was AMD's bottom-line profit in fiscal 2022?,AMD,annual,FY2022,NetIncomeLoss,1320000000.0,1.32b 1320 1320000 1320000000,41
+S003,What was Marvell's total revenue in fiscal 2025?,MRVL,annual,FY2025,RevenueFromContractWithCustomerExcludingAssessedTax,5767300000.0,5.77b 5767300 5767300000,1
+S004,How much gross margin in dollars did Texas Instruments report for fiscal year 2023?,TXN,annual,FY2023,GrossProfit,11019000000.0,11.02b 11.0b 11019 11019000 11019000000,8
+S005,How much bottom-line profit did KLA report for fiscal year 2024?,KLAC,annual,FY2024,NetIncomeLoss,2761896000.0,2.76b 2761896 2761896000,11
+S006,How much gross profit did Broadcom report for fiscal year 2022?,AVGO,annual,FY2022,GrossProfit,22095000000.0,22.09b 22.1b 22095 22095000 22095000000,14
+S007,What was Texas Instruments's gross profit in fiscal 2020?,TXN,annual,FY2020,GrossProfit,9269000000.0,9.27b 9269 9269000 9269000000,11
+S008,What was HP's net income in fiscal 2024?,HPQ,annual,FY2024,NetIncomeLoss,2775000000.0,2.77b 2775 2775000 2775000000,11
+S009,Tell me Dell's income from operations for fiscal 2024.,DELL,annual,FY2024,OperatingIncomeLoss,5211000000.0,5.21b 5211 5211000 5211000000,11
+S010,Dell R&D expense FY2024,DELL,annual,FY2024,ResearchAndDevelopmentExpense,2801000000.0,2.80b 2801 2801000 2801000000,8
+S011,Tell me HP's revenue for fiscal 2021.,HPQ,annual,FY2021,Revenues,63487000000.0,63.49b 63.5b 63487 63487000 63487000000,22
+S012,How much net income did Applied Materials report for fiscal year 2022?,AMAT,annual,FY2022,NetIncomeLoss,6525000000.0,6.53b 6525 6525000 6525000000,30
+S013,Tell me Analog Devices's revenue for fiscal 2023.,ADI,annual,FY2023,RevenueFromContractWithCustomerExcludingAssessedTax,12305539000.0,12.31b 12.3b 12305539 12305539000,24
+S014,Tell me Analog Devices's gross profit for fiscal 2021.,ADI,annual,FY2021,GrossProfit,4525012000.0,4.53b 4525012 4525012000,12
+S015,What was HP's R&D spending in fiscal 2021?,HPQ,annual,FY2021,ResearchAndDevelopmentExpense,1907000000.0,1.91b 1907 1907000 1907000000,9
+S016,What was Broadcom's diluted earnings per share in fiscal 2022?,AVGO,annual,FY2022,EarningsPerShareDiluted,26.53,26.53,10
+S017,Tell me Apple's gross margin in dollars for fiscal 2021.,AAPL,annual,FY2021,GrossProfit,152836000000.0,152.84b 152.8b 152836 152836000 152836000000,11
+S018,Tell me HP's income from operations for fiscal 2024.,HPQ,annual,FY2024,OperatingIncomeLoss,3818000000.0,3.82b 3818 3818000 3818000000,11
+S019,How much bottom-line profit did Intel report for fiscal year 2021?,INTC,annual,FY2021,NetIncomeLoss,19868000000.0,19.87b 19.9b 19868 19868000 19868000000,29
+S020,How much research and development expenses did Intel report for fiscal year 2022?,INTC,annual,FY2022,ResearchAndDevelopmentExpense,17528000000.0,17.53b 17.5b 17528 17528000 17528000000,23
+S021,Texas Instruments R&D spending FY2024,TXN,annual,FY2024,ResearchAndDevelopmentExpense,1959000000.0,1.96b 1959 1959000 1959000000,7
+S022,What was Lam Research's total revenue in fiscal 2023?,LRCX,annual,FY2023,RevenueFromContractWithCustomerExcludingAssessedTax,17428516000.0,17.43b 17.4b 17428516 17428516000,15
+S023,What was Lam Research's revenue in fiscal 2024?,LRCX,annual,FY2024,RevenueFromContractWithCustomerExcludingAssessedTax,14905386000.0,14.91b 14.9b 14905386 14905386000,7
+S024,What was Intel's net income in fiscal 2024?,INTC,annual,FY2024,NetIncomeLoss,-18756000000.0,18.76b 18.8b 18756 18756000 18756000000,9
+S025,How much net income did Applied Materials report for fiscal year 2024?,AMAT,annual,FY2024,NetIncomeLoss,7177000000.0,7.18b 7177 7177000 7177000000,11
+S026,Intel net sales FY2023,INTC,annual,FY2023,RevenueFromContractWithCustomerExcludingAssessedTax,54228000000.0,54.23b 54.2b 54228 54228000 54228000000,18
+S027,How much operating income did Marvell report for fiscal year 2022?,MRVL,annual,FY2022,OperatingIncomeLoss,-347668000.0,347668 347668000,3
+S028,How much gross margin in dollars did Intel report for fiscal year 2021?,INTC,annual,FY2021,GrossProfit,43815000000.0,43.81b 43.8b 43815 43815000 43815000000,16
+S029,Tell me Texas Instruments's bottom-line profit for fiscal 2020.,TXN,annual,FY2020,NetIncomeLoss,5595000000.0,5.59b 5595 5595000 5595000000,28
+S030,Micron revenue FY2022,MU,annual,FY2022,RevenueFromContractWithCustomerExcludingAssessedTax,30758000000.0,30.76b 30.8b 30758 30758000 30758000000,28
+S031,Tell me Intel's revenue for fiscal 2021.,INTC,annual,FY2021,RevenueFromContractWithCustomerExcludingAssessedTax,79024000000.0,79.02b 79.0b 79024 79024000 79024000000,30
+S032,Tell me Analog Devices's total revenue for fiscal 2024.,ADI,annual,FY2024,RevenueFromContractWithCustomerExcludingAssessedTax,9427157000.0,9.43b 9427157 9427157000,12
+S033,What was Texas Instruments's diluted earnings per share in fiscal 2021?,TXN,annual,FY2021,EarningsPerShareDiluted,8.26,8.26,13
+S034,What was Micron's operating income in fiscal 2021?,MU,annual,FY2021,OperatingIncomeLoss,6283000000.0,6.28b 6283 6283000 6283000000,18
+S035,Tell me Texas Instruments's income from operations for fiscal 2024.,TXN,annual,FY2024,OperatingIncomeLoss,5465000000.0,5.46b 5465 5465000 5465000000,4
+S036,What was HP's net income in fiscal 2023?,HPQ,annual,FY2023,NetIncomeLoss,3263000000.0,3.26b 3263 3263000 3263000000,22
+S037,Tell me Micron's income from operations for fiscal 2023.,MU,annual,FY2023,OperatingIncomeLoss,-5745000000.0,5.75b 5745 5745000 5745000000,14
+S038,What was Applied Materials's R&D spending in fiscal 2023?,AMAT,annual,FY2023,ResearchAndDevelopmentExpense,3102000000.0,3.10b 3102 3102000 3102000000,9
+S039,Tell me Apple's diluted EPS for fiscal 2023.,AAPL,annual,FY2023,EarningsPerShareDiluted,6.13,6.13,8
+S040,Tell me Texas Instruments's income from operations for fiscal 2021.,TXN,annual,FY2021,OperatingIncomeLoss,8960000000.0,8.96b 8960 8960000 8960000000,13
+S041,HP R&D spending FY2022,HPQ,annual,FY2022,ResearchAndDevelopmentExpense,1593000000.0,1.59b 1593 1593000 1593000000,13
+S042,What was Analog Devices's net sales in fiscal 2022?,ADI,annual,FY2022,RevenueFromContractWithCustomerExcludingAssessedTax,12013953000.0,12.01b 12.0b 12013953 12013953000,28
+S043,How much net income (loss) did Qualcomm report for fiscal year 2024?,QCOM,annual,FY2024,NetIncomeLoss,10142000000.0,10.14b 10.1b 10142 10142000 10142000000,10
+S044,Dell gross margin in dollars FY2023,DELL,annual,FY2023,GrossProfit,22686000000.0,22.69b 22.7b 22686 22686000 22686000000,18
+S045,Tell me Marvell's diluted earnings per share for fiscal 2025.,MRVL,annual,FY2025,EarningsPerShareDiluted,-1.02,1.02,7
+S046,What was Applied Materials's income from operations in fiscal 2021?,AMAT,annual,FY2021,OperatingIncomeLoss,6889000000.0,6.89b 6889 6889000 6889000000,19
+S047,How much gross margin in dollars did AMD report for fiscal year 2020?,AMD,annual,FY2020,GrossProfit,4347000000.0,4.35b 4347 4347000 4347000000,18
+S048,How much operating income did Qualcomm report for fiscal year 2024?,QCOM,annual,FY2024,OperatingIncomeLoss,10071000000.0,10.07b 10.1b 10071 10071000 10071000000,7
+S049,Tell me Analog Devices's gross margin in dollars for fiscal 2023.,ADI,annual,FY2023,GrossProfit,7877218000.0,7.88b 7877218 7877218000,10
+S050,Tell me Intel's research and development expenses for fiscal 2023.,INTC,annual,FY2023,ResearchAndDevelopmentExpense,16046000000.0,16.05b 16.0b 16046 16046000 16046000000,15
+S051,Apple research and development expenses FY2021,AAPL,annual,FY2021,ResearchAndDevelopmentExpense,21914000000.0,21.91b 21.9b 21914 21914000 21914000000,16
+S052,HP bottom-line profit FY2022,HPQ,annual,FY2022,NetIncomeLoss,3203000000.0,3.20b 3203 3203000 3203000000,14
+S053,How much gross margin in dollars did Analog Devices report for fiscal year 2024?,ADI,annual,FY2024,GrossProfit,5381343000.0,5.38b 5381343 5381343000,5
+S054,How much net revenue did NVIDIA report for fiscal year 2023?,NVDA,annual,FY2023,Revenues,26974000000.0,26.97b 26974 26974000 26974000000 27.0b,36
+S055,What was KLA's revenue in fiscal 2024?,KLAC,annual,FY2024,RevenueFromContractWithCustomerExcludingAssessedTax,9812247000.0,9.81b 9812247 9812247000,12
+S056,What was Lam Research's gross margin in dollars in fiscal 2022?,LRCX,annual,FY2022,GrossProfit,7871807000.0,7.87b 7871807 7871807000,14
+S057,How much net income (loss) did Apple report for fiscal year 2023?,AAPL,annual,FY2023,NetIncomeLoss,96995000000.0,96995 96995000 96995000000 97.00b 97.0b,17
+S058,Tell me Analog Devices's diluted EPS for fiscal 2024.,ADI,annual,FY2024,EarningsPerShareDiluted,3.28,3.28,18
+S059,Tell me Marvell's income from operations for fiscal 2023.,MRVL,annual,FY2023,OperatingIncomeLoss,238000000.0,238000 238000000,3
+S060,What was KLA's diluted EPS in fiscal 2022?,KLAC,annual,FY2022,EarningsPerShareDiluted,21.92,21.92,18
+S061,What was Broadcom's R&D spending in fiscal 2023?,AVGO,annual,FY2023,ResearchAndDevelopmentExpense,5253000000.0,5.25b 5253 5253000 5253000000,10
+S062,Tell me Marvell's diluted earnings per share for fiscal 2024.,MRVL,annual,FY2024,EarningsPerShareDiluted,-1.08,1.08,12
+S063,Tell me Lam Research's diluted earnings per share for fiscal 2021.,LRCX,annual,FY2021,EarningsPerShareDiluted,26.9,26.90,11
+S064,Marvell bottom-line profit FY2022,MRVL,annual,FY2022,NetIncomeLoss,-421034000.0,421034 421034000,8
+S065,What was HP's revenue in fiscal 2024?,HPQ,annual,FY2024,Revenues,53559000000.0,53.56b 53.6b 53559 53559000 53559000000,10
+S066,How much total revenue did HP report for fiscal year 2023?,HPQ,annual,FY2023,Revenues,53718000000.0,53.72b 53.7b 53718 53718000 53718000000,20
+S067,Tell me Intel's diluted earnings per share for fiscal 2022.,INTC,annual,FY2022,EarningsPerShareDiluted,1.94,1.94,22
+S068,How much gross margin in dollars did Marvell report for fiscal year 2025?,MRVL,annual,FY2025,GrossProfit,2382200000.0,2.38b 2382200 2382200000,1
+S069,How much income from operations did Broadcom report for fiscal year 2021?,AVGO,annual,FY2021,OperatingIncomeLoss,8519000000.0,8.52b 8519 8519000 8519000000,17
+S070,What was AMD's net sales in fiscal 2024?,AMD,annual,FY2024,RevenueFromContractWithCustomerExcludingAssessedTax,25785000000.0,25.79b 25.8b 25785 25785000 25785000000,14
+S071,Texas Instruments gross margin in dollars FY2024,TXN,annual,FY2024,GrossProfit,9094000000.0,9.09b 9094 9094000 9094000000,6
+S072,What was NVIDIA's bottom-line profit in fiscal 2024?,NVDA,annual,FY2024,NetIncomeLoss,29760000000.0,29.76b 29.8b 29760 29760000 29760000000,29
+S073,Tell me Broadcom's gross margin in dollars for fiscal 2021.,AVGO,annual,FY2021,GrossProfit,16844000000.0,16.84b 16.8b 16844 16844000 16844000000,14
+S074,Tell me Texas Instruments's diluted EPS for fiscal 2022.,TXN,annual,FY2022,EarningsPerShareDiluted,9.41,9.41,13
+S075,How much net revenue did Dell report for fiscal year 2024?,DELL,annual,FY2024,Revenues,88425000000.0,88.42b 88.4b 88425 88425000 88425000000,22
+S076,How much net income did Lam Research report for fiscal year 2021?,LRCX,annual,FY2021,NetIncomeLoss,3908458000.0,3.91b 3908458 3908458000,26
+S077,How much diluted earnings per share did Micron report for fiscal year 2021?,MU,annual,FY2021,EarningsPerShareDiluted,5.14,5.14,17
+S078,AMD operating income FY2021,AMD,annual,FY2021,OperatingIncomeLoss,3648000000.0,3.65b 3648 3648000 3648000000,25
+S079,What was Micron's R&D expense in fiscal 2023?,MU,annual,FY2023,ResearchAndDevelopmentExpense,3114000000.0,3.11b 3114 3114000 3114000000,14
+S080,Applied Materials diluted earnings per share FY2023,AMAT,annual,FY2023,EarningsPerShareDiluted,8.11,8.11,16
+S081,What was Applied Materials's gross margin in dollars in fiscal 2021?,AMAT,annual,FY2021,GrossProfit,10914000000.0,10.91b 10.9b 10914 10914000 10914000000,12
+S082,Tell me Texas Instruments's research and development expenses for fiscal 2022.,TXN,annual,FY2022,ResearchAndDevelopmentExpense,1670000000.0,1.67b 1670 1670000 1670000000,14
+S083,How much bottom-line profit did Dell report for fiscal year 2022?,DELL,annual,FY2022,NetIncomeLoss,5563000000.0,5.56b 5563 5563000 5563000000,11
+S084,Tell me NVIDIA's research and development expenses for fiscal 2021.,NVDA,annual,FY2021,ResearchAndDevelopmentExpense,3924000000.0,3.92b 3924 3924000 3924000000,10
+S085,How much gross margin in dollars did Apple report for fiscal year 2022?,AAPL,annual,FY2022,GrossProfit,170782000000.0,170.78b 170.8b 170782 170782000 170782000000,11
+S086,How much gross profit did Lam Research report for fiscal year 2023?,LRCX,annual,FY2023,GrossProfit,7776925000.0,7.78b 7776925 7776925000,10
+S087,AMD operating income FY2020,AMD,annual,FY2020,OperatingIncomeLoss,1369000000.0,1.37b 1369 1369000 1369000000,30
+S088,How much net income (loss) did Intel report for fiscal year 2020?,INTC,annual,FY2020,NetIncomeLoss,20899000000.0,20.90b 20.9b 20899 20899000 20899000000,29
+S089,Apple total revenue FY2021,AAPL,annual,FY2021,RevenueFromContractWithCustomerExcludingAssessedTax,365817000000.0,365.82b 365.8b 365817 365817000 365817000000,22
+S090,Texas Instruments diluted EPS FY2020,TXN,annual,FY2020,EarningsPerShareDiluted,5.97,5.97,14
+S091,What was AMD's gross margin in dollars in fiscal 2024?,AMD,annual,FY2024,GrossProfit,12725000000.0,12.72b 12.7b 12725 12725000 12725000000,8
+S092,Tell me Lam Research's income from operations for fiscal 2021.,LRCX,annual,FY2021,OperatingIncomeLoss,4482023000.0,4.48b 4482023 4482023000,8
+S093,How much net income did Qualcomm report for fiscal year 2021?,QCOM,annual,FY2021,NetIncomeLoss,9043000000.0,9.04b 9043 9043000 9043000000,24
+S094,What was Analog Devices's net income (loss) in fiscal 2024?,ADI,annual,FY2024,NetIncomeLoss,1635273000.0,1.64b 1635273 1635273000,10
+S095,How much diluted earnings per share did KLA report for fiscal year 2024?,KLAC,annual,FY2024,EarningsPerShareDiluted,20.28,20.28,7
+S096,Tell me Lam Research's bottom-line profit for fiscal 2023.,LRCX,annual,FY2023,NetIncomeLoss,4510931000.0,4.51b 4510931 4510931000,19
+S097,Intel diluted EPS FY2020,INTC,annual,FY2020,EarningsPerShareDiluted,4.94,4.94,25
+S098,How much research and development expenses did Dell report for fiscal year 2022?,DELL,annual,FY2022,ResearchAndDevelopmentExpense,2577000000.0,2.58b 2577 2577000 2577000000,12
+S099,NVIDIA diluted earnings per share FY2024,NVDA,annual,FY2024,EarningsPerShareDiluted,11.93,11.93,12
+S100,Micron gross margin in dollars FY2023,MU,annual,FY2023,GrossProfit,-1416000000.0,1.42b 1416 1416000 1416000000,15
+S101,How much diluted EPS did Apple report for fiscal year 2024?,AAPL,annual,FY2024,EarningsPerShareDiluted,6.08,6.08,5
+S102,What was Texas Instruments's R&D expense in fiscal 2023?,TXN,annual,FY2023,ResearchAndDevelopmentExpense,1863000000.0,1.86b 1863 1863000 1863000000,15
+S103,How much diluted earnings per share did KLA report for fiscal year 2021?,KLAC,annual,FY2021,EarningsPerShareDiluted,13.37,13.37,17
+S104,What was KLA's net income (loss) in fiscal 2022?,KLAC,annual,FY2022,NetIncomeLoss,3321807000.0,3.32b 3321807 3321807000,21
+S105,How much net revenue did Dell report for fiscal year 2023?,DELL,annual,FY2023,Revenues,102301000000.0,102.30b 102.3b 102301 102301000 102301000000,30
+S106,How much R&D expense did Intel report for fiscal year 2024?,INTC,annual,FY2024,ResearchAndDevelopmentExpense,16546000000.0,16.55b 16.5b 16546 16546000 16546000000,6
+S107,Qualcomm diluted earnings per share FY2022,QCOM,annual,FY2022,EarningsPerShareDiluted,11.37,11.37,13
+S108,What was Dell's operating income in fiscal 2025?,DELL,annual,FY2025,OperatingIncomeLoss,6237000000.0,6.24b 6237 6237000 6237000000,12
+S109,How much gross profit did Dell report for fiscal year 2021?,DELL,annual,FY2021,GrossProfit,29417000000.0,29.42b 29.4b 29417 29417000 29417000000,7
+S110,What was Qualcomm's net revenue in fiscal 2023?,QCOM,annual,FY2023,Revenues,35820000000.0,35.82b 35.8b 35820 35820000 35820000000,19
+S111,How much diluted earnings per share did Applied Materials report for fiscal year 2021?,AMAT,annual,FY2021,EarningsPerShareDiluted,6.4,6.40,19
+S112,Micron income from operations FY2022,MU,annual,FY2022,OperatingIncomeLoss,9702000000.0,9.70b 9702 9702000 9702000000,18
+S113,AMD revenue FY2021,AMD,annual,FY2021,RevenueFromContractWithCustomerExcludingAssessedTax,16434000000.0,16.43b 16.4b 16434 16434000 16434000000,34
+S114,Tell me Marvell's gross profit for fiscal 2022.,MRVL,annual,FY2022,GrossProfit,2064225000.0,2.06b 2064225 2064225000,5
+S115,What was Intel's income from operations in fiscal 2023?,INTC,annual,FY2023,OperatingIncomeLoss,93000000.0,93000 93000000,2
+S116,Tell me Texas Instruments's income from operations for fiscal 2020.,TXN,annual,FY2020,OperatingIncomeLoss,5894000000.0,5.89b 5894 5894000 5894000000,14
+S117,Apple income from operations FY2023,AAPL,annual,FY2023,OperatingIncomeLoss,114301000000.0,114.30b 114.3b 114301 114301000 114301000000,8
+S118,How much revenue did Texas Instruments report for fiscal year 2023?,TXN,annual,FY2023,RevenueFromContractWithCustomerExcludingAssessedTax,17519000000.0,17.52b 17.5b 17519 17519000 17519000000,16
+S119,What was Broadcom's research and development expenses in fiscal 2021?,AVGO,annual,FY2021,ResearchAndDevelopmentExpense,4854000000.0,4.85b 4854 4854000 4854000000,12
+S120,NVIDIA net revenue FY2024,NVDA,annual,FY2024,Revenues,60922000000.0,60.92b 60.9b 60922 60922000 60922000000,31
+S121,Broadcom gross margin in dollars FY2023,AVGO,annual,FY2023,GrossProfit,24690000000.0,24.69b 24.7b 24690 24690000 24690000000,13
+S122,Apple gross margin in dollars FY2023,AAPL,annual,FY2023,GrossProfit,169148000000.0,169.15b 169.1b 169148 169148000 169148000000,8
+S123,How much revenue did Qualcomm report for fiscal year 2022?,QCOM,annual,FY2022,Revenues,44200000000.0,44.20b 44.2b 44200 44200000 44200000000,23
+S124,What was Applied Materials's diluted EPS in fiscal 2024?,AMAT,annual,FY2024,EarningsPerShareDiluted,8.61,8.61,9
+S125,NVIDIA diluted earnings per share FY2023,NVDA,annual,FY2023,EarningsPerShareDiluted,1.74,1.74,19
+S126,Tell me Analog Devices's diluted earnings per share for fiscal 2022.,ADI,annual,FY2022,EarningsPerShareDiluted,5.25,5.25,19
+S127,What was Broadcom's operating income in fiscal 2023?,AVGO,annual,FY2023,OperatingIncomeLoss,16207000000.0,16.21b 16.2b 16207 16207000 16207000000,14
+S128,What was Applied Materials's income from operations in fiscal 2023?,AMAT,annual,FY2023,OperatingIncomeLoss,7654000000.0,7.65b 7654 7654000 7654000000,14
+S129,Marvell R&D spending FY2024,MRVL,annual,FY2024,ResearchAndDevelopmentExpense,1896200000.0,1.90b 1896200 1896200000,2
+S130,Tell me Dell's revenue for fiscal 2022.,DELL,annual,FY2022,Revenues,101197000000.0,101.20b 101.2b 101197 101197000 101197000000,28
+S131,Tell me Applied Materials's gross margin in dollars for fiscal 2024.,AMAT,annual,FY2024,GrossProfit,12897000000.0,12.90b 12.9b 12897 12897000 12897000000,4
+S132,How much gross profit did NVIDIA report for fiscal year 2022?,NVDA,annual,FY2022,GrossProfit,17475000000.0,17.48b 17.5b 17475 17475000 17475000000,34
+S133,What was HP's operating income in fiscal 2022?,HPQ,annual,FY2022,OperatingIncomeLoss,4676000000.0,4.68b 4676 4676000 4676000000,12
+S134,What was Apple's R&D spending in fiscal 2023?,AAPL,annual,FY2023,ResearchAndDevelopmentExpense,29915000000.0,29.91b 29.9b 29915 29915000 29915000000,11
+S135,Tell me Texas Instruments's operating income for fiscal 2023.,TXN,annual,FY2023,OperatingIncomeLoss,7331000000.0,7.33b 7331 7331000 7331000000,10
+S136,Tell me Dell's diluted EPS for fiscal 2021.,DELL,annual,FY2021,EarningsPerShareDiluted,4.22,4.22,11
+S137,How much operating income did NVIDIA report for fiscal year 2025?,NVDA,annual,FY2025,OperatingIncomeLoss,81453000000.0,81.45b 81.5b 81453 81453000 81453000000,10
+S138,What was Analog Devices's operating income in fiscal 2024?,ADI,annual,FY2024,OperatingIncomeLoss,2032798000.0,2.03b 2032798 2032798000,5
+S139,How much research and development expenses did Applied Materials report for fiscal year 2021?,AMAT,annual,FY2021,ResearchAndDevelopmentExpense,2485000000.0,2.48b 2485 2485000 2485000000,14
+S140,How much income from operations did Intel report for fiscal year 2020?,INTC,annual,FY2020,OperatingIncomeLoss,23678000000.0,23.68b 23.7b 23678 23678000 23678000000,23
+S141,HP income from operations FY2021,HPQ,annual,FY2021,OperatingIncomeLoss,5302000000.0,5.30b 5302 5302000 5302000000,11
+S142,Tell me Dell's research and development expenses for fiscal 2021.,DELL,annual,FY2021,ResearchAndDevelopmentExpense,5275000000.0,5.28b 5275 5275000 5275000000,10
+S143,How much R&D spending did Analog Devices report for fiscal year 2024?,ADI,annual,FY2024,ResearchAndDevelopmentExpense,1487863000.0,1.49b 1487863 1487863000,4
+S144,Tell me AMD's net income for fiscal 2021.,AMD,annual,FY2021,NetIncomeLoss,3162000000.0,3.16b 3162 3162000 3162000000,30
+S145,Tell me Apple's income from operations for fiscal 2021.,AAPL,annual,FY2021,OperatingIncomeLoss,108949000000.0,108.95b 108.9b 108949 108949000 108949000000,11
+S146,Tell me Analog Devices's net income for fiscal 2023.,ADI,annual,FY2023,NetIncomeLoss,3314579000.0,3.31b 3314579 3314579000,20
+S147,What was NVIDIA's diluted earnings per share in fiscal 2025?,NVDA,annual,FY2025,EarningsPerShareDiluted,2.94,2.94,11
+S148,Tell me Qualcomm's diluted EPS for fiscal 2024.,QCOM,annual,FY2024,EarningsPerShareDiluted,8.97,8.97,6
+S149,Intel net sales FY2020,INTC,annual,FY2020,RevenueFromContractWithCustomerExcludingAssessedTax,77867000000.0,77.87b 77.9b 77867 77867000 77867000000,30
+S150,What was NVIDIA's net income in fiscal 2025?,NVDA,annual,FY2025,NetIncomeLoss,72880000000.0,72.88b 72.9b 72880 72880000 72880000000,13
+S151,What was Lam Research's revenue in the third quarter of fiscal 2022?,LRCX,quarter,FY2022-Q3,RevenueFromContractWithCustomerExcludingAssessedTax,4060416000.0,4.06b 4060416 4060416000,21
+S152,AMD R&D spending Q1 FY2021,AMD,quarter,FY2021-Q1,ResearchAndDevelopmentExpense,610000000.0,610000 610000000,2
+S153,Analog Devices diluted EPS Q3 FY2023,ADI,quarter,FY2023-Q3,EarningsPerShareDiluted,1.74,1.74,16
+S154,How much total revenue did AMD report in Q3 of fiscal 2021?,AMD,quarter,FY2021-Q3,RevenueFromContractWithCustomerExcludingAssessedTax,4313000000.0,4.31b 4313 4313000 4313000000,34
+S155,How much net income (loss) did Lam Research report in Q2 of fiscal 2021?,LRCX,quarter,FY2021-Q2,NetIncomeLoss,869229000.0,869229 869229000,20
+S156,What was Broadcom's gross profit in the third quarter of fiscal 2023?,AVGO,quarter,FY2023-Q3,GrossProfit,6164000000.0,6.16b 6164 6164000 6164000000,14
+S157,How much income from operations did Broadcom report in Q2 of fiscal 2025?,AVGO,quarter,FY2025-Q2,OperatingIncomeLoss,5829000000.0,5.83b 5829 5829000 5829000000,7
+S158,What was Qualcomm's net income (loss) in the second quarter of fiscal 2021?,QCOM,quarter,FY2021-Q2,NetIncomeLoss,1762000000.0,1.76b 1762 1762000 1762000000,21
+S159,How much net income (loss) did Applied Materials report in Q2 of fiscal 2023?,AMAT,quarter,FY2023-Q2,NetIncomeLoss,1575000000.0,1.57b 1575 1575000 1575000000,17
+S160,Micron R&D expense Q1 FY2022,MU,quarter,FY2022-Q1,ResearchAndDevelopmentExpense,712000000.0,712000 712000000,2
+S161,What was Broadcom's gross margin in dollars in the third quarter of fiscal 2021?,AVGO,quarter,FY2021-Q3,GrossProfit,4197000000.0,4.20b 4197 4197000 4197000000,22
+S162,Texas Instruments bottom-line profit Q2 FY2023,TXN,quarter,FY2023-Q2,NetIncomeLoss,1722000000.0,1.72b 1722 1722000 1722000000,27
+S163,What was Lam Research's diluted EPS in the second quarter of fiscal 2024?,LRCX,quarter,FY2024-Q2,EarningsPerShareDiluted,7.22,7.22,14
+S164,What was Broadcom's research and development expenses in the second quarter of fiscal 2024?,AVGO,quarter,FY2024-Q2,ResearchAndDevelopmentExpense,2415000000.0,2.42b 2415 2415000 2415000000,17
+S165,Intel R&D expense Q1 FY2023,INTC,quarter,FY2023-Q1,ResearchAndDevelopmentExpense,4109000000.0,4.11b 4109 4109000 4109000000,10
+S166,What was KLA's net sales in the first quarter of fiscal 2024?,KLAC,quarter,FY2024-Q1,RevenueFromContractWithCustomerExcludingAssessedTax,2396956000.0,2.40b 2396956 2396956000,26
+S167,What was Micron's research and development expenses in the second quarter of fiscal 2023?,MU,quarter,FY2023-Q2,ResearchAndDevelopmentExpense,788000000.0,788000 788000000,2
+S168,How much net income (loss) did Qualcomm report in Q1 of fiscal 2024?,QCOM,quarter,FY2024-Q1,NetIncomeLoss,2767000000.0,2.77b 2767 2767000 2767000000,15
+S169,What was AMD's gross profit in the first quarter of fiscal 2024?,AMD,quarter,FY2024-Q1,GrossProfit,2560000000.0,2.56b 2560 2560000 2560000000,23
+S170,Lam Research gross margin in dollars Q1 FY2024,LRCX,quarter,FY2024-Q1,GrossProfit,1654702000.0,1.65b 1654702 1654702000,14
+S171,Micron operating income Q2 FY2024,MU,quarter,FY2024-Q2,OperatingIncomeLoss,191000000.0,191000 191000000,2
+S172,How much income from operations did HP report in Q3 of fiscal 2021?,HPQ,quarter,FY2021-Q3,OperatingIncomeLoss,1381000000.0,1.38b 1381 1381000 1381000000,18
+S173,What was Intel's gross margin in dollars in the first quarter of fiscal 2021?,INTC,quarter,FY2021-Q1,GrossProfit,10854000000.0,10.85b 10.9b 10854 10854000 10854000000,16
+S174,HP net income Q2 FY2022,HPQ,quarter,FY2022-Q2,NetIncomeLoss,1000000000.0,1.00b 1000 1000000 1000000000,72
+S175,What was HP's income from operations in the first quarter of fiscal 2021?,HPQ,quarter,FY2021-Q1,OperatingIncomeLoss,1321000000.0,1.32b 1321 1321000 1321000000,13
+S176,What was Analog Devices's diluted EPS in the second quarter of fiscal 2025?,ADI,quarter,FY2025-Q2,EarningsPerShareDiluted,1.14,1.14,26
+S177,What was Analog Devices's gross margin in dollars in the second quarter of fiscal 2021?,ADI,quarter,FY2021-Q2,GrossProfit,1136637000.0,1.14b 1136637 1136637000,10
+S178,How much bottom-line profit did Texas Instruments report in Q3 of fiscal 2021?,TXN,quarter,FY2021-Q3,NetIncomeLoss,1947000000.0,1.95b 1947 1947000 1947000000,25
+S179,What was HP's income from operations in the first quarter of fiscal 2022?,HPQ,quarter,FY2022-Q1,OperatingIncomeLoss,1359000000.0,1.36b 1359 1359000 1359000000,13
+S180,What was Texas Instruments's gross margin in dollars in the second quarter of fiscal 2023?,TXN,quarter,FY2023-Q2,GrossProfit,2910000000.0,2.91b 2910 2910000 2910000000,7
+S181,How much revenue did Intel report in Q3 of fiscal 2021?,INTC,quarter,FY2021-Q3,RevenueFromContractWithCustomerExcludingAssessedTax,19192000000.0,19.19b 19.2b 19192 19192000 19192000000,25
+S182,AMD revenue Q1 FY2022,AMD,quarter,FY2022-Q1,RevenueFromContractWithCustomerExcludingAssessedTax,5887000000.0,5.89b 5887 5887000 5887000000,27
+S183,Marvell total revenue Q2 FY2024,MRVL,quarter,FY2024-Q2,RevenueFromContractWithCustomerExcludingAssessedTax,1340900000.0,1.34b 1340900 1340900000,3
+S184,Qualcomm income from operations Q3 FY2023,QCOM,quarter,FY2023-Q3,OperatingIncomeLoss,1823000000.0,1.82b 1823 1823000 1823000000,8
+S185,AMD research and development expenses Q2 FY2021,AMD,quarter,FY2021-Q2,ResearchAndDevelopmentExpense,659000000.0,659000 659000000,2
+S186,What was Applied Materials's gross margin in dollars in the first quarter of fiscal 2024?,AMAT,quarter,FY2024-Q1,GrossProfit,3204000000.0,3.20b 3204 3204000 3204000000,10
+S187,What was Lam Research's diluted earnings per share in the first quarter of fiscal 2023?,LRCX,quarter,FY2023-Q1,EarningsPerShareDiluted,10.39,10.39,25
+S188,What was Apple's R&D expense in the first quarter of fiscal 2023?,AAPL,quarter,FY2023-Q1,ResearchAndDevelopmentExpense,7709000000.0,7.71b 7709 7709000 7709000000,10
+S189,How much total revenue did Broadcom report in Q2 of fiscal 2025?,AVGO,quarter,FY2025-Q2,RevenueFromContractWithCustomerExcludingAssessedTax,15004000000.0,15.00b 15.0b 15004 15004000 15004000000,11
+S190,What was NVIDIA's income from operations in the first quarter of fiscal 2022?,NVDA,quarter,FY2022-Q1,OperatingIncomeLoss,1956000000.0,1.96b 1956 1956000 1956000000,28
+S191,How much operating income did NVIDIA report in Q2 of fiscal 2024?,NVDA,quarter,FY2024-Q2,OperatingIncomeLoss,6800000000.0,6.80b 6800 6800000 6800000000,29
+S192,What was Micron's research and development expenses in the second quarter of fiscal 2025?,MU,quarter,FY2025-Q2,ResearchAndDevelopmentExpense,898000000.0,898000 898000000,1
+S193,What was Texas Instruments's diluted earnings per share in the third quarter of fiscal 2022?,TXN,quarter,FY2022-Q3,EarningsPerShareDiluted,2.47,2.47,14
+S194,What was KLA's diluted earnings per share in the first quarter of fiscal 2025?,KLAC,quarter,FY2025-Q1,EarningsPerShareDiluted,7.01,7.01,18
+S195,How much research and development expenses did Texas Instruments report in Q1 of fiscal 2025?,TXN,quarter,FY2025-Q1,ResearchAndDevelopmentExpense,517000000.0,517000 517000000,1
+S196,Apple net income (loss) Q1 FY2023,AAPL,quarter,FY2023-Q1,NetIncomeLoss,29998000000.0,29998 29998000 29998000000 30.00b 30.0b,16
+S197,NVIDIA R&D expense Q1 FY2024,NVDA,quarter,FY2024-Q1,ResearchAndDevelopmentExpense,1875000000.0,1.88b 1875 1875000 1875000000,8
+S198,How much R&D expense did Analog Devices report in Q3 of fiscal 2022?,ADI,quarter,FY2022-Q3,ResearchAndDevelopmentExpense,431829000.0,431829 431829000,8
+S199,How much revenue did HP report in Q3 of fiscal 2022?,HPQ,quarter,FY2022-Q3,Revenues,14664000000.0,14.66b 14.7b 14664 14664000 14664000000,15
+S200,What was Texas Instruments's bottom-line profit in the third quarter of fiscal 2022?,TXN,quarter,FY2022-Q3,NetIncomeLoss,2295000000.0,2.29b 2295 2295000 2295000000,24
+S201,What was AMD's operating income in the second quarter of fiscal 2022?,AMD,quarter,FY2022-Q2,OperatingIncomeLoss,526000000.0,526000 526000000,2
+S202,How much diluted EPS did Qualcomm report in Q3 of fiscal 2023?,QCOM,quarter,FY2023-Q3,EarningsPerShareDiluted,1.6,1.60,11
+S203,Lam Research gross profit Q1 FY2022,LRCX,quarter,FY2022-Q1,GrossProfit,1976754000.0,1.98b 1976754 1976754000,14
+S204,Broadcom revenue Q3 FY2022,AVGO,quarter,FY2022-Q3,RevenueFromContractWithCustomerExcludingAssessedTax,8464000000.0,8.46b 8464 8464000 8464000000,20
+S205,How much research and development expenses did Lam Research report in Q3 of fiscal 2024?,LRCX,quarter,FY2024-Q3,ResearchAndDevelopmentExpense,512274000.0,512274 512274000,8
+S206,Lam Research gross margin in dollars Q3 FY2022,LRCX,quarter,FY2022-Q3,GrossProfit,1816625000.0,1.82b 1816625 1816625000,11
+S207,What was NVIDIA's R&D spending in the first quarter of fiscal 2026?,NVDA,quarter,FY2026-Q1,ResearchAndDevelopmentExpense,3989000000.0,3.99b 3989 3989000 3989000000,7
+S208,How much gross profit did HP report in Q1 of fiscal 2025?,HPQ,quarter,FY2025-Q1,GrossProfit,2840000000.0,2.84b 2840 2840000 2840000000,7
+S209,What was NVIDIA's net revenue in the second quarter of fiscal 2023?,NVDA,quarter,FY2023-Q2,Revenues,6704000000.0,6.70b 6704 6704000 6704000000,42
+S210,Texas Instruments diluted earnings per share Q1 FY2023,TXN,quarter,FY2023-Q1,EarningsPerShareDiluted,1.85,1.85,38
+S211,How much revenue did Analog Devices report in Q2 of fiscal 2021?,ADI,quarter,FY2021-Q2,RevenueFromContractWithCustomerExcludingAssessedTax,1661407000.0,1.66b 1661407 1661407000,23
+S212,How much R&D expense did Dell report in Q2 of fiscal 2023?,DELL,quarter,FY2023-Q2,ResearchAndDevelopmentExpense,626000000.0,626000 626000000,2
+S213,What was Dell's operating income in the third quarter of fiscal 2023?,DELL,quarter,FY2023-Q3,OperatingIncomeLoss,1762000000.0,1.76b 1762 1762000 1762000000,18
+S214,Intel gross profit Q1 FY2023,INTC,quarter,FY2023-Q1,GrossProfit,4008000000.0,4.01b 4008 4008000 4008000000,12
+S215,Applied Materials diluted earnings per share Q1 FY2021,AMAT,quarter,FY2021-Q1,EarningsPerShareDiluted,1.22,1.22,19
+S216,Qualcomm R&D expense Q1 FY2023,QCOM,quarter,FY2023-Q1,ResearchAndDevelopmentExpense,2251000000.0,2.25b 2251 2251000 2251000000,9
+S217,How much gross profit did Intel report in Q3 of fiscal 2021?,INTC,quarter,FY2021-Q3,GrossProfit,10746000000.0,10.75b 10.7b 10746 10746000 10746000000,19
+S218,NVIDIA diluted earnings per share Q1 FY2022,NVDA,quarter,FY2022-Q1,EarningsPerShareDiluted,3.03,3.03,12
+S219,How much net income did AMD report in Q1 of fiscal 2021?,AMD,quarter,FY2021-Q1,NetIncomeLoss,555000000.0,555000 555000000,2
+S220,AMD gross profit Q2 FY2021,AMD,quarter,FY2021-Q2,GrossProfit,1830000000.0,1.83b 1830 1830000 1830000000,30
+S221,Apple research and development expenses Q2 FY2023,AAPL,quarter,FY2023-Q2,ResearchAndDevelopmentExpense,7457000000.0,7.46b 7457 7457000 7457000000,10
+S222,What was Lam Research's research and development expenses in the first quarter of fiscal 2023?,LRCX,quarter,FY2023-Q1,ResearchAndDevelopmentExpense,433375000.0,433375 433375000,10
+S223,What was Analog Devices's net income (loss) in the third quarter of fiscal 2023?,ADI,quarter,FY2023-Q3,NetIncomeLoss,877019000.0,877019 877019000,18
+S224,What was KLA's R&D spending in the second quarter of fiscal 2023?,KLAC,quarter,FY2023-Q2,ResearchAndDevelopmentExpense,332826000.0,332826 332826000,10
+S225,How much operating income did Texas Instruments report in Q2 of fiscal 2021?,TXN,quarter,FY2021-Q2,OperatingIncomeLoss,2213000000.0,2.21b 2213 2213000 2213000000,13
+S226,What was Dell's net income (loss) in the first quarter of fiscal 2026?,DELL,quarter,FY2026-Q1,NetIncomeLoss,965000000.0,965000 965000000,2
+S227,What was Broadcom's diluted EPS in the second quarter of fiscal 2021?,AVGO,quarter,FY2021-Q2,EarningsPerShareDiluted,3.3,3.30,15
+S228,Marvell gross profit Q3 FY2022,MRVL,quarter,FY2022-Q3,GrossProfit,587820000.0,587820 587820000,7
+S229,NVIDIA income from operations Q1 FY2024,NVDA,quarter,FY2024-Q1,OperatingIncomeLoss,2140000000.0,2.14b 2140 2140000 2140000000,24
+S230,Dell gross margin in dollars Q3 FY2024,DELL,quarter,FY2024-Q3,GrossProfit,5148000000.0,5.15b 5148 5148000 5148000000,17
+S231,What was Lam Research's net income (loss) in the third quarter of fiscal 2023?,LRCX,quarter,FY2023-Q3,NetIncomeLoss,814008000.0,814008 814008000,19
+S232,Analog Devices gross margin in dollars Q2 FY2024,ADI,quarter,FY2024-Q2,GrossProfit,1180035000.0,1.18b 1180035 1180035000,10
+S233,Analog Devices revenue Q2 FY2023,ADI,quarter,FY2023-Q2,RevenueFromContractWithCustomerExcludingAssessedTax,3262930000.0,3.26b 3262930 3262930000,23
+S234,What was Dell's gross margin in dollars in the first quarter of fiscal 2025?,DELL,quarter,FY2025-Q1,GrossProfit,4806000000.0,4.81b 4806 4806000 4806000000,9
+S235,How much gross profit did NVIDIA report in Q3 of fiscal 2024?,NVDA,quarter,FY2024-Q3,GrossProfit,13400000000.0,13.40b 13.4b 13400 13400000 13400000000,12
+S236,What was HP's net income in the third quarter of fiscal 2023?,HPQ,quarter,FY2023-Q3,NetIncomeLoss,766000000.0,766000 766000000,2
+S237,What was AMD's net income (loss) in the second quarter of fiscal 2023?,AMD,quarter,FY2023-Q2,NetIncomeLoss,27000000.0,27000 27000000,2
+S238,How much bottom-line profit did Analog Devices report in Q3 of fiscal 2021?,ADI,quarter,FY2021-Q3,NetIncomeLoss,503311000.0,503311 503311000,18
+S239,Applied Materials revenue Q2 FY2021,AMAT,quarter,FY2021-Q2,RevenueFromContractWithCustomerExcludingAssessedTax,5582000000.0,5.58b 5582 5582000 5582000000,21
+S240,How much R&D expense did Micron report in Q1 of fiscal 2021?,MU,quarter,FY2021-Q1,ResearchAndDevelopmentExpense,647000000.0,647000 647000000,2
+S241,Analog Devices R&D expense Q2 FY2025,ADI,quarter,FY2025-Q2,ResearchAndDevelopmentExpense,441837000.0,441837 441837000,4
+S242,What was Lam Research's gross margin in dollars in the first quarter of fiscal 2023?,LRCX,quarter,FY2023-Q1,GrossProfit,2336835000.0,2.34b 2336835 2336835000,14
+S243,How much net income did Texas Instruments report in Q1 of fiscal 2025?,TXN,quarter,FY2025-Q1,NetIncomeLoss,1179000000.0,1.18b 1179 1179000 1179000000,20
+S244,What was Lam Research's gross margin in dollars in the second quarter of fiscal 2024?,LRCX,quarter,FY2024-Q2,GrossProfit,1757455000.0,1.76b 1757455 1757455000,13
+S245,How much net sales did KLA report in Q1 of fiscal 2025?,KLAC,quarter,FY2025-Q1,RevenueFromContractWithCustomerExcludingAssessedTax,2841541000.0,2.84b 2841541 2841541000,15
+S246,How much revenue did Lam Research report in Q1 of fiscal 2024?,LRCX,quarter,FY2024-Q1,RevenueFromContractWithCustomerExcludingAssessedTax,3482062000.0,3.48b 3482062 3482062000,24
+S247,What was NVIDIA's income from operations in the third quarter of fiscal 2025?,NVDA,quarter,FY2025-Q3,OperatingIncomeLoss,21869000000.0,21.87b 21.9b 21869 21869000 21869000000,14
+S248,Micron net income (loss) Q3 FY2025,MU,quarter,FY2025-Q3,NetIncomeLoss,1885000000.0,1.89b 1885 1885000 1885000000,10
+S249,What was AMD's R&D spending in the third quarter of fiscal 2024?,AMD,quarter,FY2024-Q3,ResearchAndDevelopmentExpense,1636000000.0,1.64b 1636 1636000 1636000000,18
+S250,What was Applied Materials's bottom-line profit in the third quarter of fiscal 2022?,AMAT,quarter,FY2022-Q3,NetIncomeLoss,1606000000.0,1.61b 1606 1606000 1606000000,21
+S251,Marvell cash and cash equivalents at the end of FY2022,MRVL,instant,FY2022,CashAndCashEquivalentsAtCarryingValue,613533000.0,613533 613533000,6
+S252,How much inventory did HP have at the end of fiscal 2022?,HPQ,instant,FY2022,InventoryNet,7595000000.0,7.59b 7595 7595000 7595000000,14
+S253,Intel inventory at the end of FY2024,INTC,instant,FY2024,InventoryNet,12198000000.0,12.20b 12.2b 12198 12198000 12198000000,13
+S254,How much cash and cash equivalents did Apple have at the end of fiscal 2024?,AAPL,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,29943000000.0,29.94b 29.9b 29943 29943000 29943000000,19
+S255,Marvell cash and cash equivalents at the end of FY2025,MRVL,instant,FY2025,CashAndCashEquivalentsAtCarryingValue,948300000.0,948300 948300000,2
+S256,How much cash and cash equivalents did Broadcom have at the end of fiscal 2024?,AVGO,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,9348000000.0,9.35b 9348 9348000 9348000000,18
+S257,Micron cash and cash equivalents at the end of FY2024,MU,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,7041000000.0,7.04b 7041 7041000 7041000000,16
+S258,NVIDIA cash and cash equivalents at the end of FY2022,NVDA,instant,FY2022,CashAndCashEquivalentsAtCarryingValue,1990000000.0,1.99b 1990 1990000 1990000000,40
+S259,How much inventory did Apple have at the end of fiscal 2024?,AAPL,instant,FY2024,InventoryNet,7286000000.0,7.29b 7286 7286000 7286000000,11
+S260,How much inventory did AMD have at the end of fiscal 2020?,AMD,instant,FY2020,InventoryNet,1399000000.0,1.40b 1399 1399000 1399000000,24
+S261,How much inventories did Micron have at the end of fiscal 2021?,MU,instant,FY2021,InventoryNet,4487000000.0,4.49b 4487 4487000 4487000000,20
+S262,KLA inventories at the end of FY2022,KLAC,instant,FY2022,InventoryNet,2146889000.0,2.15b 2146889 2146889000,20
+S263,How much cash and cash equivalents did Lam Research have at the end of fiscal 2021?,LRCX,instant,FY2021,CashAndCashEquivalentsAtCarryingValue,4418263000.0,4.42b 4418263 4418263000,24
+S264,Micron cash and cash equivalents at the end of FY2021,MU,instant,FY2021,CashAndCashEquivalentsAtCarryingValue,7763000000.0,7.76b 7763 7763000 7763000000,20
+S265,How much cash and cash equivalents did Analog Devices have at the end of fiscal 2021?,ADI,instant,FY2021,CashAndCashEquivalentsAtCarryingValue,1977964000.0,1.98b 1977964 1977964000,37
+S266,How much inventory did Applied Materials have at the end of fiscal 2024?,AMAT,instant,FY2024,InventoryNet,5421000000.0,5.42b 5421 5421000 5421000000,13
+S267,How much inventory did Analog Devices have at the end of fiscal 2021?,ADI,instant,FY2021,InventoryNet,1200610000.0,1.20b 1200610 1200610000,25
+S268,Texas Instruments cash and cash equivalents at the end of FY2023,TXN,instant,FY2023,CashAndCashEquivalentsAtCarryingValue,2964000000.0,2.96b 2964 2964000 2964000000,29
+S269,Broadcom inventories at the end of FY2024,AVGO,instant,FY2024,InventoryNet,1760000000.0,1.76b 1760 1760000 1760000000,14
+S270,Qualcomm cash and cash equivalents at the end of FY2022,QCOM,instant,FY2022,CashAndCashEquivalentsAtCarryingValue,2773000000.0,2.77b 2773 2773000 2773000000,20
+S271,Dell cash and cash equivalents at the end of FY2024,DELL,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,7366000000.0,7.37b 7366 7366000 7366000000,25
+S272,How much inventory did Analog Devices have at the end of fiscal 2022?,ADI,instant,FY2022,InventoryNet,1399914000.0,1.40b 1399914 1399914000,25
+S273,Texas Instruments cash and cash equivalents at the end of FY2020,TXN,instant,FY2020,CashAndCashEquivalentsAtCarryingValue,3107000000.0,3.11b 3107 3107000 3107000000,34
+S274,How much inventories did Broadcom have at the end of fiscal 2023?,AVGO,instant,FY2023,InventoryNet,1898000000.0,1.90b 1898 1898000 1898000000,23
+S275,Lam Research inventories at the end of FY2022,LRCX,instant,FY2022,InventoryNet,3966294000.0,3.97b 3966294 3966294000,20
+S276,How much cash and cash equivalents did Apple have at the end of fiscal 2023?,AAPL,instant,FY2023,CashAndCashEquivalentsAtCarryingValue,29965000000.0,29.96b 29965 29965000 29965000000 30.0b,20
+S277,Dell cash and cash equivalents at the end of FY2023,DELL,instant,FY2023,CashAndCashEquivalentsAtCarryingValue,8607000000.0,8.61b 8607 8607000 8607000000,25
+S278,HP cash and cash equivalents at the end of FY2024,HPQ,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,3238000000.0,3.24b 3238 3238000 3238000000,9
+S279,How much inventory did NVIDIA have at the end of fiscal 2025?,NVDA,instant,FY2025,InventoryNet,10080000000.0,10.08b 10.1b 10080 10080000 10080000000,12
+S280,NVIDIA cash and cash equivalents at the end of FY2023,NVDA,instant,FY2023,CashAndCashEquivalentsAtCarryingValue,3389000000.0,3.39b 3389 3389000 3389000000,36
+S281,AMD cash and cash equivalents at the end of FY2021,AMD,instant,FY2021,CashAndCashEquivalentsAtCarryingValue,2535000000.0,2.54b 2535 2535000 2535000000,29
+S282,How much cash and cash equivalents did NVIDIA have at the end of fiscal 2021?,NVDA,instant,FY2021,CashAndCashEquivalentsAtCarryingValue,847000000.0,847000 847000000,5
+S283,AMD cash and cash equivalents at the end of FY2020,AMD,instant,FY2020,CashAndCashEquivalentsAtCarryingValue,1595000000.0,1.59b 1595 1595000 1595000000,27
+S284,How much cash and cash equivalents did Dell have at the end of fiscal 2022?,DELL,instant,FY2022,CashAndCashEquivalentsAtCarryingValue,9477000000.0,9.48b 9477 9477000 9477000000,26
+S285,How much cash and cash equivalents did Lam Research have at the end of fiscal 2022?,LRCX,instant,FY2022,CashAndCashEquivalentsAtCarryingValue,3522001000.0,3.52b 3522001 3522001000,24
+S286,HP inventory at the end of FY2024,HPQ,instant,FY2024,InventoryNet,7720000000.0,7.72b 7720 7720000 7720000000,12
+S287,How much inventory did Dell have at the end of fiscal 2024?,DELL,instant,FY2024,InventoryNet,3622000000.0,3.62b 3622 3622000 3622000000,21
+S288,HP inventory at the end of FY2021,HPQ,instant,FY2021,InventoryNet,7930000000.0,7.93b 7930 7930000 7930000000,27
+S289,NVIDIA inventory at the end of FY2024,NVDA,instant,FY2024,InventoryNet,5282000000.0,5.28b 5282 5282000 5282000000,20
+S290,Qualcomm cash and cash equivalents at the end of FY2024,QCOM,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,7849000000.0,7.85b 7849 7849000 7849000000,18
+S291,How much inventories did NVIDIA have at the end of fiscal 2023?,NVDA,instant,FY2023,InventoryNet,5159000000.0,5.16b 5159 5159000 5159000000,23
+S292,How much inventory did Broadcom have at the end of fiscal 2022?,AVGO,instant,FY2022,InventoryNet,1925000000.0,1.93b 1925 1925000 1925000000,33
+S293,How much inventory did Dell have at the end of fiscal 2025?,DELL,instant,FY2025,InventoryNet,6716000000.0,6.72b 6716 6716000 6716000000,8
+S294,How much inventory did AMD have at the end of fiscal 2023?,AMD,instant,FY2023,InventoryNet,4351000000.0,4.35b 4351 4351000 4351000000,23
+S295,Analog Devices cash and cash equivalents at the end of FY2024,ADI,instant,FY2024,CashAndCashEquivalentsAtCarryingValue,1991342000.0,1.99b 1991342 1991342000,16
+S296,How much inventories did Apple have at the end of fiscal 2021?,AAPL,instant,FY2021,InventoryNet,6580000000.0,6.58b 6580 6580000 6580000000,15
+S297,How much inventories did Texas Instruments have at the end of fiscal 2023?,TXN,instant,FY2023,InventoryNet,3999000000.0,3999 3999000 3999000000 4.00b,14
+S298,How much cash and cash equivalents did Broadcom have at the end of fiscal 2021?,AVGO,instant,FY2021,CashAndCashEquivalentsAtCarryingValue,12163000000.0,12.16b 12.2b 12163 12163000 12163000000,44
+S299,Broadcom cash and cash equivalents at the end of FY2023,AVGO,instant,FY2023,CashAndCashEquivalentsAtCarryingValue,14189000000.0,14.19b 14.2b 14189 14189000 14189000000,38
+S300,How much inventory did Marvell have at the end of fiscal 2024?,MRVL,instant,FY2024,InventoryNet,864400000.0,864400 864400000,5

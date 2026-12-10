@@ -1,0 +1,31 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== Sizes (MB): database 530, bm25_index_file 9, bm25_in_memory 47, embeddings_in_db 69
+
+== Stage latency (median over 100 questions)
+  bm25 search                           13.5 ms
+  query embedding                       58.7 ms
+  dense search                          24.9 ms
+  hybrid search                         28.8 ms
+  rerank 20 passages                  3835.8 ms
+  extractive QA, 4 passages           2001.1 ms
+  NLI self-check, 6 pairs             3882.0 ms
+  LLM answer (220 tokens max)        21817.8 ms
+
+== Vector compression (dense search, same company filter)
+  float32 (exact)                          138.5 MB  overlap@10 1.000  hit@10 0.360  10.6 ms
+  float16                                   69.3 MB  overlap@10 0.988  hit@10 0.360  361.0 ms
+  int8 (per-dimension scale)                34.6 MB  overlap@10 0.977  hit@10 0.350  84.4 ms
+  binary + float rescoring of top 100        4.3 MB  overlap@10 0.800  hit@10 0.340  77.7 ms
+
+== Reranker candidate pool (hybrid FULL, silver questions)
+  no reranker      hit@1 0.450  MRR@10 0.537  0 ms
+  rerank top 10    hit@1 0.333  MRR@10 0.435  1955 ms
+  rerank top 20    hit@1 0.267  MRR@10 0.386  4148 ms
+  rerank top 50    hit@1 0.217  MRR@10 0.334  10042 ms
+
+== Dynamic int8 quantisation of the reranker
+  fp32 3872 ms, int8 2691 ms (x1.44); same top-1 67%; rank correlation 0.963
+
+== Adaptive compute (full system): structured/graph path: 47 questions, median 4.94 s; search + models path: 19 questions, median 3.76 s
+
+Saved: C:\Users\nalla\Downloads\investigator-phase1\investigator\reports\results\optimisation.json

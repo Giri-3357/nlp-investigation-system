@@ -1,0 +1,116 @@
+{
+  "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "train_size": 2367,
+  "test_size": 1354,
+  "test_companies": [
+    "AAPL",
+    "INTC",
+    "KLAC",
+    "QCOM"
+  ],
+  "labels": [
+    "business",
+    "controls",
+    "financial_statements",
+    "market_risk",
+    "mdna",
+    "risk_factors"
+  ],
+  "results": {
+    "majority class": {
+      "accuracy": 0.18463810930576072,
+      "macro_f1": 0.051953449709060684,
+      "macro_f1_ci95": [
+        0.04748925093452696,
+        0.05661148579603515
+      ],
+      "per_class_f1": {
+        "business": 0.0,
+        "controls": 0.0,
+        "financial_statements": 0.0,
+        "market_risk": 0.0,
+        "mdna": 0.0,
+        "risk_factors": 0.3117206982543641
+      }
+    },
+    "TF-IDF + logistic regression": {
+      "accuracy": 0.8183161004431314,
+      "macro_f1": 0.8228300632670033,
+      "macro_f1_ci95": [
+        0.8040396117918359,
+        0.843764626674569
+      ],
+      "per_class_f1": {
+        "business": 0.8897338403041825,
+        "controls": 0.8803088803088803,
+        "financial_statements": 0.7741935483870969,
+        "market_risk": 0.8785529715762274,
+        "mdna": 0.6930232558139535,
+        "risk_factors": 0.8211678832116788
+      },
+      "seconds": 15.888078199997835
+    },
+    "frozen MiniLM + LR (probe)": {
+      "accuracy": 0.7836041358936484,
+      "macro_f1": 0.7925717310365682,
+      "macro_f1_ci95": [
+        0.7704333387799511,
+        0.81313819896093
+      ],
+      "per_class_f1": {
+        "business": 0.8409090909090909,
+        "controls": 0.8803088803088803,
+        "financial_statements": 0.6983471074380165,
+        "market_risk": 0.9056603773584906,
+        "mdna": 0.6444906444906445,
+        "risk_factors": 0.7857142857142857
+      },
+      "seconds": 210.5101569000035,
+      "trainable_params": 2304
+    },
+    "LoRA r=8 (2 epoch)": {
+      "accuracy": 0.6314623338257016,
+      "macro_f1": 0.6427788064266359,
+      "macro_f1_ci95": [
+        0.6183885160801529,
+        0.6676162261240494
+      ],
+      "per_class_f1": {
+        "business": 0.6957831325301206,
+        "controls": 0.8636363636363635,
+        "financial_statements": 0.5974576271186439,
+        "market_risk": 0.8457943925233645,
+        "mdna": 0.4419642857142857,
+        "risk_factors": 0.41203703703703703
+      },
+      "seconds": 1194.0111479999978,
+      "trainable_params": 76038,
+      "total_params": 22791564,
+      "lr": 0.0005,
+      "epochs": 2,
+      "inference_ms_per_example": 40.0690183899528
+    },
+    "full fine-tuning (2 epoch)": {
+      "accuracy": 0.7673559822747416,
+      "macro_f1": 0.7742108688549965,
+      "macro_f1_ci95": [
+        0.7537809993530531,
+        0.7940592604643042
+      ],
+      "per_class_f1": {
+        "business": 0.8461538461538461,
+        "controls": 0.8669201520912547,
+        "financial_statements": 0.6844262295081968,
+        "market_risk": 0.8872549019607844,
+        "mdna": 0.5396145610278373,
+        "risk_factors": 0.8208955223880597
+      },
+      "seconds": 1099.744952999994,
+      "trainable_params": 22715526,
+      "total_params": 22715526,
+      "lr": 5e-05,
+      "epochs": 2,
+      "inference_ms_per_example": 38.3516946085647
+    }
+  }
+}

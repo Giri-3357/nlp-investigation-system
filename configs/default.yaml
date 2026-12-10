@@ -5,7 +5,7 @@
 project:
   name: investigator
   seed: 13
-  pipeline_version: "0.4.1"
+  pipeline_version: "1.0.1"
 
 sec:
   # REQUIRED. The SEC asks automated tools to identify themselves with a name and a

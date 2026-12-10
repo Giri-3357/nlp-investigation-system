@@ -1,0 +1,117 @@
+Alias table: 7959 company names (15 ambiguous, not linked)
+Recomputing relations for 63702 chunks from stored mentions
+  5000/63702 chunks
+  10000/63702 chunks
+  15000/63702 chunks
+  20000/63702 chunks
+  25000/63702 chunks
+  30000/63702 chunks
+  35000/63702 chunks
+  40000/63702 chunks
+  45000/63702 chunks
+  50000/63702 chunks
+  55000/63702 chunks
+  60000/63702 chunks
+  63702/63702 chunks
+Processed 63702 chunks in 0.9 min (1155 chunks/s)
+
+== mentions by label
+  ORG      133709
+  PERIOD   96889
+  METRIC   68071
+  MONEY    53043
+  GPE      38172
+  PERCENT  20091
+  PERSON   12766
+  LAW      9729
+  PRODUCT  7907
+  by source: model 314724, rule 70803, model+link 44162, gazetteer 10688
+
+== entity linking: 46229/133709 ORG mentions linked to a CIK (34.6%)
+  plus 8621 mentions of known companies without a CIK (Samsung, SK hynix ...)
+  most mentioned linked companies:
+     11302  HP INC (CIK 47217)
+      4880  ADVANCED MICRO DEVICES INC (CIK 2488)
+      4836  Dell Technologies Inc. (CIK 1571996)
+      4548  INTEL CORP (CIK 50863)
+      3746  NVIDIA CORP (CIK 1045810)
+      3255  APPLIED MATERIALS INC /DE (CIK 6951)
+      1610  MICRON TECHNOLOGY INC (CIK 723125)
+      1440  Marvell Technology, Inc. (CIK 1835632)
+      1194  Apple Inc. (CIK 320193)
+      1186  Broadcom Inc. (CIK 1730168)
+      1148  QUALCOMM INC/DE (CIK 804328)
+      1007  KLA CORP (CIK 319201)
+       861  TEXAS INSTRUMENTS INC (CIK 97476)
+       466  ARM HOLDINGS PLC /UK (CIK 1973239)
+       466  Hewlett Packard Enterprise Co (CIK 1645590)
+  found only by the gazetteer (the model missed them): 7730 (16.7% of linked mentions)
+  most mentioned in OTHER companies' filings (mentions, number of filers):
+       728  INTEL CORP (10 filers)
+       466  ARM HOLDINGS PLC /UK (5 filers)
+       466  Hewlett Packard Enterprise Co (6 filers)
+       425  TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD (7 filers)
+       405  MICROSOFT CORP (7 filers)
+       403  Apple Inc. (6 filers)
+       268  AIB Group plc/ADR (2 filers)
+       242  NASDAQ, INC. (9 filers)
+       199  Broadcom Inc. (8 filers)
+       194  ORACLE CORP (5 filers)
+       184  UNITED MICROELECTRONICS CORP (4 filers)
+       158  Dell Technologies Inc. (5 filers)
+       149  PARKERVISION INC (1 filers)
+       148  ADVANCED MICRO DEVICES INC (8 filers)
+       137  TEXAS INSTRUMENTS INC (5 filers)
+  most frequent UNLINKED organisation names (add aliases or accept as non-companies):
+      1674  SEC
+       910  CSG
+       864  ISG
+       566  EC
+       564  VLSI
+       514  the Securities and Exchange Commission
+       495  AOCI
+       492  FASB
+       487  Personal Systems
+       429  PCB
+       410  QCT
+       404  Management's Discussion and Analysis of Financial Condition
+       404  CODM
+       362  Contingencies
+       354  District Court
+
+== metrics and periods
+  revenue 31081, inventory 7620, gross_margin 5611, rd_expense 4804, operating_income 4173, net_income 3659, eps_diluted 2516, operating_expenses 2369, capex 2239, free_cash_flow 1552, cash 753, operating_cash_flow 643, headcount 520, gross_profit 517, scope2_emissions 6
+  CY2021 5248, CY2022 5156, CY2023 4546, CY2020 3930, FY2023 2858, CY2024 2815, FY2022 2764, FY2024 2117, FY2021 2030, CY2019 1702, FY2025 1325, CY2025 1153, CY2018 786, FY2020 738, asof-2022-12-31 714
+
+== relations
+  REPORTS        13863
+  SUPPLIER_OF    1569
+  ACQUIRED       1325
+  PARTNERS_WITH  1309
+  EXECUTIVE_OF   879
+  COMPETES_WITH  766
+  AGREED_TO_ACQUIRE 244
+  CUSTOMER_OF    143
+  distinct company/person triples: 1043
+  REPORTS facts: 13863; period stated in the sentence: 9590 (69.2%), only from the chunk header: 1586
+  REPORTS by metric: revenue/level 3988, revenue/change 1890, operating_income/level 1588, gross_margin/level 1210, net_income/level 838, eps_diluted/level 760, inventory/level 526, operating_expenses/level 439, capex/level 399, operating_cash_flow/level 320, rd_expense/level 275, operating_income/change 255, free_cash_flow/level 238, cash/level 226, operating_expenses/change 163
+
+== knowledge graph: 801 nodes, 1042 edges (649 supported by 2+ filings)
+  SUPPLIER_OF 273, PARTNERS_WITH 302, COMPETES_WITH 163, CUSTOMER_OF 19, ACQUIRED 114, EXECUTIVE_OF 137, AGREED_TO_ACQUIRE 34
+  best-supported edges (filings / sentences):
+      39 / 125   ANALOG DEVICES INC --ACQUIRED--> Maxim Integrated Products
+      38 / 126   ADVANCED MICRO DEVICES INC --ACQUIRED--> Xilinx
+      37 / 146   Broadcom Inc. --ACQUIRED--> VMware
+      24 / 46    NVIDIA CORP --ACQUIRED--> Mellanox Technologies
+      24 / 28    Vincent Roche --EXECUTIVE_OF--> ANALOG DEVICES INC
+      23 / 29    Sanjay Mehrotra --EXECUTIVE_OF--> MICRON TECHNOLOGY INC
+      23 / 26    Enrique Lores --EXECUTIVE_OF--> HP INC
+      20 / 142   Marvell Technology, Inc. --ACQUIRED--> Inphi
+      20 / 24    Jensen Huang --EXECUTIVE_OF--> NVIDIA CORP
+      19 / 37    QUALCOMM INC/DE --PARTNERS_WITH--> Samsung Electronics
+      19 / 26    Colette Kress --EXECUTIVE_OF--> NVIDIA CORP
+      19 / 25    Pat Gelsinger --EXECUTIVE_OF--> INTEL CORP
+
+Label by hand: 90 mentions -> C:\Users\nalla\Downloads\investigator-phase1\investigator\reports\results\ner_sample_to_label.csv
+               80 relations -> C:\Users\nalla\Downloads\investigator-phase1\investigator\reports\results\relations_sample_to_label.csv
+Then run: python scripts/08_score_labels.py

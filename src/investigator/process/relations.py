@@ -28,7 +28,8 @@ NON_COMPANY = re.compile(r"\b(government|department|commission|agency|administra
                          r"gaap|irs|treasury|federal|reserve|act|item|form|note|part|exhibit|annual report|"
                          r"proxy|bis|ofac|european union|world health|ec|ftc|doj|mofcom|samr|kftc|authority|"
                          r"regulators?|customs|tax|republic)\b", re.I)
-SEGMENT_LIKE = re.compile(r"[A-Z]{2,5}")      # unknown acronyms are usually business units: CCG, CSG, ISG, DCAI
+# Unknown acronyms are usually business units or programmes: CCG, CSG, ISG, DCAI, "IDM 2.0"
+SEGMENT_LIKE = re.compile(r"[A-Z]{2,5}(?:[\s-]?\d+(?:\.\d+)?)?")
 # Acquisitions: the acquired company must follow the cue closely ("the acquisition of Xilinx").
 ACQ_CUE = re.compile(r"\b(acquisitions? of|acquired|acquire|acquiring|merger with|merged with)\b", re.I)
 ACQ_PENDING = re.compile(r"\b(agreement to acquire|agreed to acquire|pending|proposed|intends? to acquire|"

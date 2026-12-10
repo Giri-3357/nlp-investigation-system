@@ -16,13 +16,12 @@ spacy>=3.8
 en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 networkx>=3.2
 
-# Later phases: uncomment when you reach them
-# faiss-cpu>=1.8             # Step 3 dense index
-# sentence-transformers>=3.0 # Step 3 embeddings, cross-encoders
-# transformers>=4.44         # Step 4 fine-tuning
-# torch>=2.3
-# peft>=0.12                 # Step 4 LoRA
-# datasets>=2.20
-# psutil>=5.9                # Step 8 memory measurement
-# matplotlib>=3.8            # Step 8-9 plots
-# streamlit>=1.36            # demo
+# Phase 3 (Step 3): retrieval
+scipy>=1.11
+torch>=2.6                    # CPU build on Windows from PyPI (about 200 MB)
+sentence-transformers>=5.0
+
+# Steps 4-8: transformer tasks, contradictions, answers, optimisation
+transformers>=4.50
+peft>=0.12                    # LoRA fine-tuning
+psutil>=5.9                   # memory measurement

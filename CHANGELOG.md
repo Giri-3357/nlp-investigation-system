@@ -4,6 +4,74 @@ Each entry says what changed in the pipeline and why. Bump `project.pipeline_ver
 in `configs/default.yaml` to match, so every document in the database records which
 version processed it (column `documents.pipeline_version`).
 
+## 1.0.1 (2026-12-10)
+
+Fixes found by the first full run (FULL 0.394 accuracy, but 0.939 without the self-check: the check
+rejected correct answers).
+
+- **Table figures in the number check.** 10-K tables print `$60,922` (unit in the heading). A `$` figure
+  without a scale word was taken as exact dollars, so "$60.9 billion" never matched it and 12 of 17
+  factual answers were declined. Evidence figures without a scale word may now be in thousands or millions.
+- **Long premises in the NLI check.** NLI models are trained on short premises and say "neutral" for a
+  whole 300-word passage, even when it contains the claim. A claim quoted word for word from its passage
+  is now supported directly; other claims are checked against the two best-matching two-sentence
+  windows (as in SummaC). Explanatory answers scored 0 because of this.
+- **Contradiction answers** declare the computed percentage difference, so the number check accepts it.
+- **Stock splits.** Per-share figures that fall to exactly 1/N are labelled `stock_split` (NVIDIA,
+  Broadcom and Lam Research split 10-for-1 in 2024): explained, not contradictory.
+- **Reranker off by default.** Measured on this corpus: it lowered silver hit@1 from 0.450 to 0.333 and
+  answer accuracy, and cost about 4 s per question on a laptop CPU. The evaluation now reports
+  "FULL + reranker" as the ablation; `14_ask.py --rerank` turns it on.
+- Tests: 145 -> 147, reproducing both bugs.
+
+## 1.0.0 (2026-12-10)
+
+Final version: Steps 3-8, requirements B-G, with one command (`scripts/run_all.py`).
+
+- **Router** (rules, measured against labelled question types), **XBRL fact book** (corpus filings only,
+  derived Q4, gross margin), **graph retrieval** (one hop, intersection, chained questions, co-mention
+  ranking), **multi-step retrieval** (sub-searches per company or year, sufficiency check and retry).
+- **Transformer components**, all optional with fallbacks: cross-encoder reranker, NLI, extractive QA
+  with no-answer detection, Qwen2.5-0.5B-Instruct generator; **fine-tuning** of MiniLM for section
+  classification (full and LoRA, against majority, TF-IDF and a frozen probe) on unseen companies.
+- **Contradictions**: XBRL restatements, text-vs-XBRL disagreements (also an automatic precision estimate
+  of REPORTS extraction), textual contradictions by NLI over similar passages, labelled conflict or
+  change over time.
+- **Answer engine** with citations, scope checks and abstention, sentence-level self-check (numbers, NLI,
+  citations), fallback from a failed generation to the verified draft, confidence score, known
+  contradictions in the answer.
+- **Evaluation**: 68 hand-written questions over 8 types with automatically checkable answers;
+  baselines, full system, 6 ablations, generation; per-question file for failure analysis.
+- **Optimisation**: stage latency, memory, vector compression (float16, int8, binary + rescoring),
+  reranker pool size, dynamic int8 quantisation, adaptive compute.
+- `17_make_report.py` writes `reports/RESULTS.md` with every table; `run_all.py` runs everything.
+- `07_extract_entities.py --relations-only` re-runs the relation patterns in about a minute.
+- Tests: 116 -> 145, including tiny local transformer models, so the model code is tested without downloads.
+
+## 0.5.0 (2026-12-10)
+
+Phase 3a: retrieval (Step 3, requirement B).
+
+- **BM25 from scratch** (`retrieve/bm25.py`) on a sparse term-frequency matrix; the weighted
+  matrix for any (k1, b) is derived on demand, so a parameter sweep needs no re-tokenising.
+  Tested against the textbook formula. Cached on disk until the chunks change.
+- **Tokeniser** with canonical period tokens ("fiscal 2024", "FY24", "FY2024" -> `fy2024`;
+  "fourth quarter" -> `q4`), numbers without thousands separators, stop words, plural folding.
+- **Dense retrieval** with `BAAI/bge-small-en-v1.5` (configurable), L2-normalised float16
+  vectors in the database, exact cosine search; incremental and resumable like Steps 2.4-2.5.
+- **Hybrid** search with Reciprocal Rank Fusion (k = 60).
+- **Filters**: company (hard) from names, short names and tickers in the question; period
+  soft (+20 places) or hard. Annual questions prefer annual reports. Earnings-release 8-Ks
+  inherit the fiscal label of the next 10-Q/10-K. Section hints ("risks" -> Item 1A).
+- **Duplicate collapse** with the Step 2.4 groups, showing how many copies were folded.
+- **Evaluation**: about 300 silver questions from XBRL facts (annual, quarterly, balance
+  sheet) with relevance by figure matching; hit@k, MRR, nDCG, recall from scratch with 95%
+  bootstrap intervals; paired differences; BM25 tokenisation ablations; k1/b grid; latency;
+  a per-query file for failure analysis.
+- Scripts `09_build_indexes.py`, `10_search.py`, `11_eval_retrieval.py`.
+- Fix from the 0.4.1 run: programme names such as Intel's "IDM 2.0" are not counterparties.
+- Tests: 101 -> 116.
+
 ## 0.4.1 (2026-12-10)
 
 Found by the first full Step 2.5 run on the real corpus (148,002 ORG mentions, 29.3% linked).

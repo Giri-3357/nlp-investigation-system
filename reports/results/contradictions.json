@@ -1,0 +1,283 @@
+{
+  "xbrl_restatements": 135,
+  "stock_splits": 21,
+  "text_vs_xbrl": {
+    "compared": 4552,
+    "consistent": 845,
+    "mismatch": 3187,
+    "basis_difference": 520,
+    "by_metric": {
+      "revenue": {
+        "unit_mismatch": 784,
+        "mismatch": 1259,
+        "consistent": 292,
+        "basis_difference": 107
+      },
+      "rd_expense": {
+        "mismatch": 144,
+        "basis_difference": 3,
+        "unit_mismatch": 63,
+        "consistent": 19
+      },
+      "net_income": {
+        "consistent": 116,
+        "mismatch": 248,
+        "basis_difference": 76,
+        "unit_mismatch": 9
+      },
+      "cash": {
+        "mismatch": 153,
+        "unit_mismatch": 5,
+        "consistent": 22
+      },
+      "operating_income": {
+        "mismatch": 604,
+        "consistent": 59,
+        "basis_difference": 39,
+        "unit_mismatch": 183
+      },
+      "capex": {
+        "unit_mismatch": 13,
+        "mismatch": 94,
+        "consistent": 56,
+        "basis_difference": 12
+      },
+      "inventory": {
+        "mismatch": 332,
+        "unit_mismatch": 8,
+        "consistent": 34
+      },
+      "gross_margin": {
+        "unit_mismatch": 203,
+        "mismatch": 138,
+        "consistent": 128,
+        "basis_difference": 187
+      },
+      "operating_cash_flow": {
+        "consistent": 66,
+        "mismatch": 37,
+        "basis_difference": 6
+      },
+      "eps_diluted": {
+        "mismatch": 105,
+        "basis_difference": 88,
+        "consistent": 29,
+        "unit_mismatch": 1
+      },
+      "gross_profit": {
+        "basis_difference": 2,
+        "mismatch": 14,
+        "consistent": 19,
+        "unit_mismatch": 26
+      },
+      "operating_expenses": {
+        "mismatch": 59,
+        "consistent": 5,
+        "unit_mismatch": 1
+      }
+    }
+  },
+  "textual": {
+    "found": 491,
+    "by_label": {
+      "conflict": 0,
+      "change_over_time": 491
+    }
+  },
+  "examples": {
+    "restatements": [
+      {
+        "kind": "xbrl_restatement",
+        "label": "stock_split",
+        "ticker": "AVGO",
+        "metric": "eps_diluted",
+        "period_a": "2021-11-01 to 2022-10-30 (FY2022 FY)",
+        "period_b": "2021-11-01 to 2022-10-30 (FY2024 FY)",
+        "value_a": 26.53,
+        "value_b": 2.65,
+        "rel_diff": 0.9001130795326047,
+        "source_a": "10-K filed 2022-12-16",
+        "source_b": "10-K filed 2024-12-20",
+        "chunk_a": "AVGO_10-K_2022-12-16_000173016822000118::0242",
+        "chunk_b": "AVGO_10-K_2024-12-20_000173016824000139::0233",
+        "sentence_a": null,
+        "sentence_b": null,
+        "score": 1.0,
+        "explanation": "eps_diluted for 2021-11-01 to 2022-10-30 was $26.53 in the 10-K filed 2022-12-16 and $2.65 in the 10-K filed 2024-12-20 (90.0% apart): consistent with a 10-for-1 stock split (per-share figures are restated after a split)."
+      },
+      {
+        "kind": "xbrl_restatement",
+        "label": "stock_split",
+        "ticker": "AVGO",
+        "metric": "eps_diluted",
+        "period_a": "2022-10-31 to 2023-07-30 (FY2023 Q3)",
+        "period_b": "2022-10-31 to 2023-07-30 (FY2024 Q3)",
+        "value_a": 24.73,
+        "value_b": 2.47,
+        "rel_diff": 0.9001213101496159,
+        "source_a": "10-Q filed 2023-09-06",
+        "source_b": "10-Q filed 2024-09-11",
+        "chunk_a": "AVGO_10-Q_2023-09-06_000173016823000077::0014",
+        "chunk_b": "AVGO_10-Q_2024-09-11_000173016824000099::0015",
+        "sentence_a": null,
+        "sentence_b": null,
+        "score": 1.0,
+        "explanation": "eps_diluted for 2022-10-31 to 2023-07-30 was $24.73 in the 10-Q filed 2023-09-06 and $2.47 in the 10-Q filed 2024-09-11 (90.0% apart): consistent with a 10-for-1 stock split (per-share figures are restated after a split)."
+      },
+      {
+        "kind": "xbrl_restatement",
+        "label": "stock_split",
+        "ticker": "AVGO",
+        "metric": "eps_diluted",
+        "period_a": "2023-05-01 to 2023-07-30 (FY2023 Q3)",
+        "period_b": "2023-05-01 to 2023-07-30 (FY2024 Q3)",
+        "value_a": 7.74,
+        "value_b": 0.77,
+        "rel_diff": 0.9005167958656332,
+        "source_a": "10-Q filed 2023-09-06",
+        "source_b": "10-Q filed 2024-09-11",
+        "chunk_a": "AVGO_10-Q_2023-09-06_000173016823000077::0014",
+        "chunk_b": null,
+        "sentence_a": null,
+        "sentence_b": null,
+        "score": 1.0,
+        "explanation": "eps_diluted for 2023-05-01 to 2023-07-30 was $7.74 in the 10-Q filed 2023-09-06 and $0.77 in the 10-Q filed 2024-09-11 (90.1% apart): consistent with a 10-for-1 stock split (per-share figures are restated after a split)."
+      },
+      {
+        "kind": "xbrl_restatement",
+        "label": "stock_split",
+        "ticker": "AVGO",
+        "metric": "eps_diluted",
+        "period_a": "2022-10-31 to 2023-10-29 (FY2023 FY)",
+        "period_b": "2022-10-31 to 2023-10-29 (FY2024 FY)",
+        "value_a": 32.98,
+        "value_b": 3.3,
+        "rel_diff": 0.8999393571861735,
+        "source_a": "10-K filed 2023-12-14",
+        "source_b": "10-K filed 2024-12-20",
+        "chunk_a": "AVGO_10-K_2023-12-14_000173016823000096::0248",
+        "chunk_b": "AVGO_10-K_2024-12-20_000173016824000139::0233",
+        "sentence_a": null,
+        "sentence_b": null,
+        "score": 1.0,
+        "explanation": "eps_diluted for 2022-10-31 to 2023-10-29 was $32.98 in the 10-K filed 2023-12-14 and $3.30 in the 10-K filed 2024-12-20 (90.0% apart): consistent with a 10-for-1 stock split (per-share figures are restated after a split)."
+      },
+      {
+        "kind": "xbrl_restatement",
+        "label": "stock_split",
+        "ticker": "AVGO",
+        "metric": "eps_diluted",
+        "period_a": "2023-10-30 to 2024-02-04 (FY2024 Q1)",
+        "period_b": "2023-10-30 to 2024-02-04 (FY2025 Q1)",
+        "value_a": 2.84,
+        "value_b": 0.28,
+        "rel_diff": 0.9014084507042253,
+        "source_a": "10-Q filed 2024-03-14",
+        "source_b": "10-Q filed 2025-03-12",
+        "chunk_a": "AVGO_10-Q_2024-03-14_000173016824000023::0014",
+        "chunk_b": null,
+        "sentence_a": null,
+        "sentence_b": null,
+        "score": 1.0,
+        "explanation": "eps_diluted for 2023-10-30 to 2024-02-04 was $2.84 in the 10-Q filed 2024-03-14 and $0.28 in the 10-Q filed 2025-03-12 (90.1% apart): consistent with a 10-for-1 stock split (per-share figures are restated after a split)."
+      }
+    ],
+    "textual": [
+      {
+        "kind": "textual",
+        "label": "change_over_time",
+        "ticker": "LRCX",
+        "metric": null,
+        "period_a": "FY2023 Q3",
+        "period_b": "FY2024 Q4",
+        "value_a": null,
+        "value_b": null,
+        "rel_diff": null,
+        "source_a": "LRCX_8-K_2023-04-19_000070754923000077_ex-99-1",
+        "source_b": "LRCX_8-K_2024-07-31_000070754924000099_ex-99-1",
+        "chunk_a": "LRCX_8-K_2023-04-19_000070754923000077_ex-99-1::0033",
+        "chunk_b": "LRCX_8-K_2024-07-31_000070754924000099_ex-99-1::0034",
+        "sentence_a": "Lam Research Corporation Contacts: Tina Correia, Investor Relations, phone: 510-572-1615, e-mail: investor.relations@lamresearch.com",
+        "sentence_b": "Lam Research Corporation Contact: Ram Ganesh, Investor Relations, phone: 510-572-1615, e-mail: investor.relations@lamresearch.com",
+        "score": 0.998,
+        "explanation": "The statement changed between FY2023 Q3 and FY2024 Q4."
+      },
+      {
+        "kind": "textual",
+        "label": "change_over_time",
+        "ticker": "AVGO",
+        "metric": null,
+        "period_a": "FY2023 Q1",
+        "period_b": "FY2022 Q1",
+        "value_a": null,
+        "value_b": null,
+        "rel_diff": null,
+        "source_a": "AVGO_10-Q_2023-03-08_000173016823000008",
+        "source_b": "AVGO_10-Q_2022-03-10_000173016822000029",
+        "chunk_a": "AVGO_10-Q_2023-03-08_000173016823000008::0110",
+        "chunk_b": "AVGO_10-Q_2022-03-10_000173016822000029::0107",
+        "sentence_a": "Net revenue from our infrastructure software segment decreased primarily due to lower demand for our FC SAN products, partially offset by higher demand for our mainframe solutions products.",
+        "sentence_b": "Net revenue from our infrastructure software segment increased primarily due to higher demand for our mainframe solutions.",
+        "score": 0.998,
+        "explanation": "The statement changed between FY2023 Q1 and FY2022 Q1."
+      },
+      {
+        "kind": "textual",
+        "label": "change_over_time",
+        "ticker": "AVGO",
+        "metric": null,
+        "period_a": "FY2022 Q1",
+        "period_b": "FY2023 Q1",
+        "value_a": null,
+        "value_b": null,
+        "rel_diff": null,
+        "source_a": "AVGO_10-Q_2022-03-10_000173016822000029",
+        "source_b": "AVGO_10-Q_2023-03-08_000173016823000008",
+        "chunk_a": "AVGO_10-Q_2022-03-10_000173016822000029::0107",
+        "chunk_b": "AVGO_10-Q_2023-03-08_000173016823000008::0110",
+        "sentence_a": "Net revenue from our infrastructure software segment increased primarily due to higher demand for our mainframe solutions.",
+        "sentence_b": "Net revenue from our infrastructure software segment decreased primarily due to lower demand for our FC SAN products, partially offset by higher demand for our mainframe solutions products.",
+        "score": 0.998,
+        "explanation": "The statement changed between FY2022 Q1 and FY2023 Q1."
+      },
+      {
+        "kind": "textual",
+        "label": "change_over_time",
+        "ticker": "NVDA",
+        "metric": null,
+        "period_a": "FY2025 Q1",
+        "period_b": "FY2024 Q2",
+        "value_a": null,
+        "value_b": null,
+        "rel_diff": null,
+        "source_a": "NVDA_10-Q_2024-05-29_000104581024000124",
+        "source_b": "NVDA_10-Q_2023-08-28_000104581023000175",
+        "chunk_a": "NVDA_10-Q_2024-05-29_000104581024000124::0085",
+        "chunk_b": "NVDA_10-Q_2023-08-28_000104581023000175::0085",
+        "sentence_a": "We did not repurchase any shares during the first quarter of fiscal year 2024.",
+        "sentence_b": "During the second quarter and first half of fiscal year 2023, we repurchased 19 million and 28 million shares for $3.35 billion and $5.34 billion, respectively.",
+        "score": 0.998,
+        "explanation": "The statement changed between FY2025 Q1 and FY2024 Q2."
+      },
+      {
+        "kind": "textual",
+        "label": "change_over_time",
+        "ticker": "MRVL",
+        "metric": null,
+        "period_a": "FY2022 Q3",
+        "period_b": "FY2022 Q1",
+        "value_a": null,
+        "value_b": null,
+        "rel_diff": null,
+        "source_a": "MRVL_10-Q_2021-12-03_000183563221000032",
+        "source_b": "MRVL_10-Q_2021-06-09_000183563221000010",
+        "chunk_a": "MRVL_10-Q_2021-12-03_000183563221000032::0195",
+        "chunk_b": "MRVL_10-Q_2021-06-09_000183563221000010::0174",
+        "sentence_a": "The following table summarizes our contractual obligation as of October 30, 2021 and the effect that such obligations are expected to have on our liquidity and cash flow in future periods (in thousands):",
+        "sentence_b": "The following table summarizes our contractual obligations as of May 1, 2021 and the effect that such obligations are expected to have on our liquidity and cash flow in future periods (in thousands):",
+        "score": 0.997,
+        "explanation": "The statement changed between FY2022 Q3 and FY2022 Q1."
+      }
+    ]
+  }
+}

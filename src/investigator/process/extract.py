@@ -84,6 +84,40 @@ def extract_corpus(store, nlp, aliases, matchers, force=False, limit=None, batch
     return {"processed": done, "seconds": time.perf_counter() - t0}
 
 
+def recompute_relations(store, aliases, batch=5000, log=print):
+    """Re-run only the relation patterns on the stored mentions (after a change in relations.py):
+    about a minute, instead of running spaCy again over every chunk."""
+    rows = store.query("SELECT c.chunk_id, c.body, c.header, d.company, d.cik, d.ticker FROM chunks c "
+                       "JOIN documents d ON d.doc_id = c.doc_id JOIN entity_runs e ON e.chunk_id = c.chunk_id "
+                       "WHERE c.kind = 'text' ORDER BY c.chunk_id")
+    log(f"Recomputing relations for {len(rows)} chunks from stored mentions")
+    t0, done = time.perf_counter(), 0
+    for start in range(0, len(rows), batch):
+        part = rows[start:start + batch]
+        ids = [r["chunk_id"] for r in part]
+        ments = {}
+        for m in store.query(f"SELECT * FROM mentions WHERE chunk_id IN ({','.join('?' * len(ids))}) "
+                             f"ORDER BY chunk_id, start_char", tuple(ids)):
+            ments.setdefault(m["chunk_id"], []).append(
+                {"start": m["start_char"], "end": m["end_char"], "label": m["label"], "text": m["text"],
+                 "norm": m["norm"], "cik": m["cik"], "source": m["source"]})
+        out = []
+        for r in part:
+            filer_cik = r["cik"] or aliases.ticker_to_cik.get((r["ticker"] or "").upper())
+            out.append((r, None, extract_relations(r["body"], ments.get(r["chunk_id"], []), r["company"], filer_cik,
+                                                   r["header"])))
+        with store.conn:
+            store.conn.executemany("DELETE FROM relations WHERE chunk_id = ?", [(r["chunk_id"],) for r in part])
+            store.conn.executemany(
+                "INSERT INTO relations VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                [(x["subject"], x["subject_cik"], x["predicate"], x["object"], x["object_cik"], x["value"], x["unit"],
+                  x["value_kind"], x["period"], x["context_period"], x["basis"], x["qualifier"], r["chunk_id"],
+                  x["sentence"], x["method"]) for r, _, rels in out for x in rels])
+        done += len(part)
+        log(f"  {done}/{len(rows)} chunks")
+    return {"processed": done, "seconds": time.perf_counter() - t0}
+
+
 # ------------------------------------------------------------------ statistics
 def entity_report(store, top=15):
     q = store.query

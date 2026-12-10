@@ -1,0 +1,28 @@
+34833 labelled passages; train 2367 (11 companies), test 1354 (companies AAPL, INTC, KLAC, QCOM)
+  classes (train): business 400, controls 400, financial_statements 400, market_risk 367, mdna 400, risk_factors 400
+
+== Results on unseen companies
+  majority class               accuracy 0.185  macro-F1 0.052 [0.05, 0.06]
+  TF-IDF + logistic regression accuracy 0.818  macro-F1 0.823 [0.80, 0.84]
+  frozen MiniLM + LR (probe)   accuracy 0.784  macro-F1 0.793 [0.77, 0.81]  trainable 2,304  3.5 min
+    lora epoch 1/2 step 50/296 loss 1.771 (4.64 s/step)
+    lora epoch 1/2 step 100/296 loss 1.467 (4.43 s/step)
+    lora epoch 2/2 step 150/296 loss 1.292 (4.39 s/step)
+    lora epoch 2/2 step 200/296 loss 0.986 (4.37 s/step)
+    lora epoch 2/2 step 250/296 loss 0.911 (4.16 s/step)
+  LoRA r=8 (2 epoch)           accuracy 0.631  macro-F1 0.643 [0.62, 0.67]  trainable 76,038  19.9 min
+    full epoch 1/2 step 50/296 loss 1.628 (3.73 s/step)
+    full epoch 1/2 step 100/296 loss 0.953 (3.71 s/step)
+    full epoch 2/2 step 150/296 loss 0.725 (3.71 s/step)
+    full epoch 2/2 step 200/296 loss 0.510 (3.71 s/step)
+    full epoch 2/2 step 250/296 loss 0.459 (3.71 s/step)
+  full fine-tuning (2 epoch)   accuracy 0.767  macro-F1 0.774 [0.75, 0.79]  trainable 22,715,526  18.3 min
+
+Best: TF-IDF + logistic regression. Per-class F1:
+  business               0.890
+  controls               0.880
+  financial_statements   0.774
+  market_risk            0.879
+  mdna                   0.693
+  risk_factors           0.821
+Saved: C:\Users\nalla\Downloads\investigator-phase1\investigator\reports\results\section_classifier.json

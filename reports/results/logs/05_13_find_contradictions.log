@@ -1,0 +1,49 @@
+== 1. XBRL restatements (same metric and period, different values in two filings)
+  135 found
+    INTC  operating_income for 2021-12-26 to 2022-07-02 was $3.64 billion in the 10-Q filed 2022-07-29 and -$2.48 billion in the 10-Q filed 2024-08-02 (168.2% a
+    NVDA  eps_diluted for 2022-01-31 to 2023-01-29 was $1.74 in the 10-K filed 2023-02-24 and $0.17 in the 10-K filed 2025-02-26 (90.2% apart): a later filing r
+    AVGO  eps_diluted for 2023-10-30 to 2024-02-04 was $2.84 in the 10-Q filed 2024-03-14 and $0.28 in the 10-Q filed 2025-03-12 (90.1% apart): a later filing r
+    LRCX  eps_diluted for 2023-12-25 to 2024-03-31 was $7.34 in the 10-Q filed 2024-04-29 and $0.73 in the 10-Q filed 2025-04-25 (90.1% apart): a later filing r
+    AVGO  eps_diluted for 2023-05-01 to 2023-07-30 was $7.74 in the 10-Q filed 2023-09-06 and $0.77 in the 10-Q filed 2024-09-11 (90.1% apart): a later filing r
+    AVGO  eps_diluted for 2024-02-05 to 2024-05-05 was $4.42 in the 10-Q filed 2024-06-13 and $0.44 in the 10-Q filed 2025-06-11 (90.0% apart): a later filing r
+    LRCX  eps_diluted for 2023-09-25 to 2023-12-24 was $7.22 in the 10-Q filed 2024-01-29 and $0.72 in the 10-Q filed 2025-01-31 (90.0% apart): a later filing r
+    NVDA  eps_diluted for 2023-07-31 to 2023-10-29 was $3.71 in the 10-Q filed 2023-11-21 and $0.37 in the 10-Q filed 2024-11-20 (90.0% apart): a later filing r
+
+== 2. Text versus XBRL (figures extracted in Step 2.5)
+  4552 text figures had an XBRL value for the same company, metric and period: 845 agree (18.6%), 3187 disagree, 520 are non-GAAP
+    revenue              unit_mismatch 784, mismatch 1259, consistent 292, basis_difference 107
+    operating_income     mismatch 604, consistent 59, basis_difference 39, unit_mismatch 183
+    gross_margin         unit_mismatch 203, mismatch 138, consistent 128, basis_difference 187
+    net_income           consistent 116, mismatch 248, basis_difference 76, unit_mismatch 9
+    inventory            mismatch 332, unit_mismatch 8, consistent 34
+    rd_expense           mismatch 144, basis_difference 3, unit_mismatch 63, consistent 19
+    eps_diluted          mismatch 105, basis_difference 88, consistent 29, unit_mismatch 1
+    cash                 mismatch 153, unit_mismatch 5, consistent 22
+    capex                unit_mismatch 13, mismatch 94, consistent 56, basis_difference 12
+    operating_cash_flow  consistent 66, mismatch 37, basis_difference 6
+    operating_expenses   mismatch 59, consistent 5, unit_mismatch 1
+    gross_profit         basis_difference 2, mismatch 14, consistent 19, unit_mismatch 26
+
+== 3. Textual contradictions (similar passages, NLI on sentence pairs)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Models loaded: nli
+  4493 similar passage pairs (same company, different filing, similarity 0.8-0.97)
+  1500 sentence pairs checked with NLI (both directions)
+  491 contradictory pairs: change_over_time 491
+    LRCX FY2023 Q3 vs FY2024 Q4 (change_over_time, 1.00)
+      A: Lam Research Corporation Contacts: Tina Correia, Investor Relations, phone: 510-572-1615, e-mail: investor.relations@lamresearch.com
+      B: Lam Research Corporation Contact: Ram Ganesh, Investor Relations, phone: 510-572-1615, e-mail: investor.relations@lamresearch.com
+    AVGO FY2023 Q1 vs FY2022 Q1 (change_over_time, 1.00)
+      A: Net revenue from our infrastructure software segment decreased primarily due to lower demand for our FC SAN products, partially offset by hi
+      B: Net revenue from our infrastructure software segment increased primarily due to higher demand for our mainframe solutions.
+    AVGO FY2022 Q1 vs FY2023 Q1 (change_over_time, 1.00)
+      A: Net revenue from our infrastructure software segment increased primarily due to higher demand for our mainframe solutions.
+      B: Net revenue from our infrastructure software segment decreased primarily due to lower demand for our FC SAN products, partially offset by hi
+    NVDA FY2025 Q1 vs FY2024 Q2 (change_over_time, 1.00)
+      A: We did not repurchase any shares during the first quarter of fiscal year 2024.
+      B: During the second quarter and first half of fiscal year 2023, we repurchased 19 million and 28 million shares for $3.35 billion and $5.34 bi
+    MRVL FY2022 Q3 vs FY2022 Q1 (change_over_time, 1.00)
+      A: The following table summarizes our contractual obligation as of October 30, 2021 and the effect that such obligations are expected to have o
+      B: The following table summarizes our contractual obligations as of May 1, 2021 and the effect that such obligations are expected to have on ou
+
+Saved: contradictions table, C:\Users\nalla\Downloads\investigator-phase1\investigator\reports\results\contradictions.json, contradictions_to_label.csv

@@ -232,6 +232,8 @@ def test_acquisitions():
 def test_business_units_and_cue_windows():
     text = "CCG relies on third-party foundries for wafers."
     assert extract_relations(text, _mentions(text, [("CCG", "ORG", "ccg", None)]), *NV) == []
+    text = "Under IDM 2.0 we use external foundries for some wafers."
+    assert extract_relations(text, _mentions(text, [("IDM 2.0", "ORG", "idm 2 0", None)]), *NV) == []
     far = ("We work with partners in many industries, and our products are used by enterprises, governments and "
            "consumers in every region, including customers of Microsoft.")
     ms = _mentions(far, [("Microsoft", "ORG", "MICROSOFT CORP", 789019)])

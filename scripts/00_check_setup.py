@@ -11,7 +11,8 @@ import sys
 import _bootstrap  # noqa: F401
 
 REQUIRED = ["requests", "bs4", "lxml", "pdfplumber", "yaml", "pandas", "pytest"]
-PHASE2 = ["numpy", "sklearn", "spacy", "networkx"]       # Phase 2 (Steps 2.3-2.5)
+LATER = [("numpy", 2), ("sklearn", 2), ("spacy", 2), ("networkx", 2), ("scipy", 3), ("torch", 3),
+         ("sentence_transformers", 3), ("transformers", 4), ("peft", 4), ("psutil", 7)]                    # (module, phase that needs it)
 
 
 def main():
@@ -34,12 +35,12 @@ def main():
             print(f"  [fail] {name} missing: pip install -r requirements.txt")
             ok = False
 
-    for name in PHASE2:
+    for name, phase in LATER:
         try:
             importlib.import_module(name)
             print(f"  [ok] {name}")
         except ImportError:
-            print(f"  [warn] {name} missing (needed from Phase 2): pip install -r requirements.txt")
+            print(f"  [warn] {name} missing (needed from Phase {phase}): pip install -r requirements.txt")
     try:
         import spacy
         spacy.load("en_core_web_sm", exclude=["tok2vec", "tagger", "parser", "attribute_ruler", "lemmatizer"])

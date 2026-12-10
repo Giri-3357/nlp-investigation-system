@@ -377,15 +377,15 @@
   ],
   "relations_by_predicate": {
     "REPORTS": 13863,
-    "SUPPLIER_OF": 1602,
+    "SUPPLIER_OF": 1569,
     "ACQUIRED": 1325,
-    "PARTNERS_WITH": 1310,
+    "PARTNERS_WITH": 1309,
     "EXECUTIVE_OF": 879,
     "COMPETES_WITH": 766,
     "AGREED_TO_ACQUIRE": 244,
     "CUSTOMER_OF": 143
   },
-  "distinct_company_triples": 1048,
+  "distinct_company_triples": 1043,
   "reports_total": 13863,
   "reports_with_period": 9590,
   "reports_with_header_period_only": 1586,
@@ -468,30 +468,30 @@
   ],
   "org_link_rate": 0.34574336806048955,
   "graph": {
-    "nodes": 806,
-    "edges": 1047,
+    "nodes": 801,
+    "edges": 1042,
     "edges_by_predicate": {
-      "SUPPLIER_OF": 276,
-      "PARTNERS_WITH": 303,
+      "SUPPLIER_OF": 273,
+      "PARTNERS_WITH": 302,
       "COMPETES_WITH": 163,
       "CUSTOMER_OF": 19,
-      "ACQUIRED": 115,
+      "ACQUIRED": 114,
       "EXECUTIVE_OF": 137,
       "AGREED_TO_ACQUIRE": 34
     },
-    "edges_seen_in_2plus_filings": 651,
+    "edges_seen_in_2plus_filings": 649,
     "top_nodes_by_degree": [
       [
         "NVIDIA CORP",
-        204
+        203
       ],
       [
         "INTEL CORP",
-        176
+        174
       ],
       [
         "ADVANCED MICRO DEVICES INC",
-        120
+        119
       ],
       [
         "Broadcom Inc.",
@@ -602,18 +602,18 @@
         "sentences": 37
       },
       {
-        "subject": "idm 2 0",
-        "predicate": "SUPPLIER_OF",
-        "object": "INTEL CORP",
-        "filings": 19,
-        "sentences": 30
-      },
-      {
         "subject": "Colette Kress",
         "predicate": "EXECUTIVE_OF",
         "object": "NVIDIA CORP",
         "filings": 19,
         "sentences": 26
+      },
+      {
+        "subject": "Pat Gelsinger",
+        "predicate": "EXECUTIVE_OF",
+        "object": "INTEL CORP",
+        "filings": 19,
+        "sentences": 25
       }
     ]
   }

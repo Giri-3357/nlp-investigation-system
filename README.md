@@ -222,10 +222,27 @@ scripts/05_classify_documents.py  Step 2.3: document classifier with baselines a
 scripts/06_find_duplicates.py     Step 2.4: MinHash + LSH duplicates, planted evaluation
 scripts/07_extract_entities.py    Step 2.5: NER, entity linking, relations, knowledge graph
 scripts/08_score_labels.py        precision with confidence intervals from your hand labels
+scripts/09_build_indexes.py       Step 3: BM25 index and chunk embeddings (incremental)
+scripts/10_search.py              Step 3: search from the command line
+scripts/11_eval_retrieval.py      Step 3: evaluation with baselines, ablations, failure analysis
+scripts/12_train_section_classifier.py  Step 4: fine-tuning (full, LoRA) against baselines
+scripts/13_find_contradictions.py Step 5: restatements, text vs XBRL, textual contradictions
+scripts/14_ask.py                 the demo: ask questions, see citations and the self-check
+scripts/15_eval_system.py         Step 8: 68 questions, baselines, ablations, generation
+scripts/16_optimise.py            Step 7: latency, memory, compression, quantisation
+scripts/17_make_report.py         all results into reports/RESULTS.md
+scripts/run_all.py                every remaining step in order, with logs
+eval/gold_queries.csv             the hand-written evaluation questions and their answer specifications
 src/investigator/acquire/         edgar.py (polite SEC client), manifest.py, pipeline.py
 src/investigator/ingest/          parsers.py, normalise.py, chunker.py, store.py, pipeline.py, inspect.py
 src/investigator/process/         classify.py (2.3), dedup.py (2.4), entities.py, relations.py, extract.py (2.5),
                                   labels.py (scoring hand labels)
+src/investigator/retrieve/        text.py, bm25.py, dense.py, meta.py (filters), search.py, load.py,
+                                  xbrl.py (fact book), router.py, graph.py, multistep.py, numbers.py
+src/investigator/models/          pairs.py (reranker, NLI), qa.py, llm.py, finetune.py, load.py
+src/investigator/answer/          engine.py (the question-answering pipeline), selfcheck.py
+src/investigator/contradict.py    Step 5 detectors
+src/investigator/evaluate/        silver.py (questions from XBRL), metrics.py, retrieval.py, gold.py, system.py
 tests/                            offline tests with a fake SEC server and sample files
 reports/DATASHEET.md              dataset documentation to complete
 ```
@@ -243,6 +260,8 @@ reports/DATASHEET.md              dataset documentation to complete
 | `spaCy model 'en_core_web_sm' is not installed` | `pip install -r requirements.txt` again, or `python -m spacy download en_core_web_sm`. |
 | `07_extract_entities.py` is slow | Try `--processes 2`. If it fails on Windows, go back to 1 and let the full run finish; it can be resumed. |
 | `08_score_labels.py` says no rows are labelled | Write only `y` or `n` in the last column, and save as CSV, not as .xlsx. |
+| Warning about symlinks from `huggingface_hub` | Harmless on Windows: the model is stored without symlinks and uses a little more disk space. |
+| `10_search.py` says "using BM25 only" | The embeddings are missing or incomplete: run `python scripts/09_build_indexes.py`. |
 
 ## Phase 2b: entities, relations and the knowledge graph (Step 2.5)
 
@@ -332,6 +351,169 @@ Then `python scripts/07_extract_entities.py --force` processes everything again.
 2. **Read 20 REPORTS facts** for one company and compare them with its XBRL facts (`SELECT * FROM facts WHERE ticker = 'NVDA' AND tag = 'Revenues'`). Do the numbers agree? Disagreements are the first test cases for Step 6.
 3. **Graph question:** in Python, load `knowledge_graph.graphml` with `networkx.read_graphml` and list everyone who appears as a supplier of two or more of your companies.
 
-## Phase 3 (next)
+## Phase 3a: retrieval (Step 3, requirement B)
 
-Retrieval (guide section 3): BM25 written from scratch, dense retrieval with embeddings, graph retrieval over the knowledge graph, temporal filters, and a router that picks the strategy per query.
+New libraries: PyTorch (CPU version, about 200 MB) and sentence-transformers. Install, then run the tests:
+
+```bash
+pip install -r requirements.txt
+pytest -q
+```
+
+Expected: `116 passed`.
+
+### Step 3.1–3.2: build the indexes
+
+```bash
+python scripts/09_build_indexes.py --limit 1000
+python scripts/09_build_indexes.py
+```
+
+The first command builds the BM25 index (under a minute) and embeds a trial of 1,000 chunks. It prints the speed and how long the rest will take. The first run also downloads the embedding model (about 130 MB). The second command embeds all remaining chunks, which takes 20 to 60 minutes on a laptop CPU, saving every 1,024 chunks. If it is interrupted, run it again: it continues where it stopped.
+
+If the embedding speed is below about 25 chunks per second, switch to a model that is twice as fast (and somewhat less accurate) by adding this to `configs/default.yaml`, then run the command again:
+
+```yaml
+retrieval:
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+```
+
+### Search
+
+```bash
+python scripts/10_search.py "What was NVIDIA's revenue in fiscal 2024?"
+python scripts/10_search.py "export control risks" --compare
+```
+
+The output first shows how the question was understood (companies and periods), then the chunks with their citation header. `*` marks a chunk from the asked period; "+N copies" means near-duplicates of that chunk in other filings were collapsed. `--compare` runs BM25, dense and hybrid one after another, which is a good way to see how they differ.
+
+### How it works
+
+| Part | Method | Why |
+| --- | --- | --- |
+| BM25 | written from scratch on a sparse term matrix (`retrieve/bm25.py`), tested against the textbook formula | exact words: tickers, metric names, numbers |
+| Tokeniser | "fiscal 2024", "FY24" and the header's "FY2024" all become `fy2024`; "fourth quarter" becomes `q4`; plurals folded | a question and a chunk must use the same period words |
+| Dense | `BAAI/bge-small-en-v1.5` embeddings of header + chunk, exact cosine search | paraphrases: "sales" vs "revenue", "chip shortage" vs "supply constraints" |
+| Hybrid | Reciprocal Rank Fusion: score = Σ 1 / (60 + rank) | combines both without calibrating their scores |
+| Company filter | names, short names and tickers in the question; only those companies are searched | "NVIDIA's revenue" must not return AMD's |
+| Period filter | soft by default: chunks from the asked period move 20 places up; `--period hard` keeps only them | a fiscal 2024 figure is also printed in the fiscal 2025 10-K |
+| Earnings releases | an 8-K takes the fiscal label of the company's next 10-Q or 10-K (filed within 75 days) | releases have no XBRL labels of their own |
+| Duplicate collapse | near-duplicates from Step 2.4 shown once | risk factors repeat every year |
+
+### Step 3 evaluation
+
+```bash
+python scripts/11_eval_retrieval.py
+python scripts/11_eval_retrieval.py --ablations --grid
+```
+
+**The questions** are generated from your XBRL facts, about 300 of them, for example "What was AMD's net income in fiscal 2023?". A chunk counts as relevant if it comes from that company and contains the reported figure in a format filings use ("60,922", "$60.9 billion"). The question never contains the number, so a method only scores by finding the text that states it. The set is saved in `reports/results/silver_queries.csv` for your appendix.
+
+**Read the output:**
+
+- [ ] **Raw baselines:** BM25, dense and hybrid with no filters. Which one finds the figure more often?
+- [ ] **One change at a time:** + company filter, + period (soft or hard), + duplicate collapse. Each line shows what that design decision is worth.
+- [ ] **Paired differences:** an interval that excludes 0 means a real difference on these questions, not chance.
+- [ ] **By question type:** annual, quarterly and balance-sheet ("at the end of fiscal 2024") questions.
+- [ ] **Ablations** (`--ablations`): BM25 without the period tokens, without plural folding, with stop words, and without the context header. This tests the Step 2.2 claim that chunks need the header.
+- [ ] **k1/b grid** (`--grid`): is the textbook default (1.2, 0.75) near the best? Report it as a sensitivity analysis. Choosing parameters on the same questions you report would overstate the result.
+- [ ] **Failure analysis:** open `reports/results/retrieval_per_query.csv`, filter on `hit@10 = 0`, and read 10 failures. Typical causes: the figure is only in a table chunk, the question uses a word the filing does not, or the period was parsed wrongly.
+
+**Limits of this test set (write them in the report):** the questions are factual look-ups of headline numbers. They say nothing about multi-hop, comparison or "why" questions. A chunk that states the figure in an unusual format counts as irrelevant. Hand-written questions with labelled answers come in Step 8.
+
+## Final phase: everything else in one command (Steps 3–8, requirements B–G)
+
+This version completes the project. After installing, one command runs every remaining step in order:
+
+```bash
+pip install -r requirements.txt
+pytest -q
+python scripts/run_all.py
+```
+
+Expected from `pytest -q`: `147 passed`. `run_all.py` takes 2 to 3 hours on a laptop, mostly unattended. The first run downloads about 2 GB of models. Each step prints its progress and saves a log in `reports/results/logs/`. A failed step does not stop the others, and the summary at the end says what to re-run. `python scripts/run_all.py --quick` (about an hour, no language model) is a good first pass if time is short.
+
+| Step | Script | Requirement | Output in `reports/results/` |
+| --- | --- | --- | --- |
+| 1 | `07_extract_entities.py --relations-only` | A (fixes from Step 2.5) | relations table |
+| 2 | `09_build_indexes.py` | B | BM25 index, embeddings |
+| 3 | `11_eval_retrieval.py --ablations --grid` | B | `retrieval_eval.json` |
+| 4 | `12_train_section_classifier.py` | C | `section_classifier.json` |
+| 5 | `13_find_contradictions.py` | E | `contradictions.json`, `contradictions_to_label.csv` |
+| 6 | `15_eval_system.py` | D, F, evaluation | `system_eval.json`, `system_per_query.csv` |
+| 7 | `16_optimise.py` | G | `optimisation.json` |
+| 8 | `17_make_report.py` | report | `reports/RESULTS.md` |
+
+At the end, **`reports/RESULTS.md` contains every table for your written report**, filled with your numbers.
+
+### Ask questions (the demo)
+
+```bash
+python scripts/14_ask.py "What was NVIDIA's revenue in fiscal 2024?"
+python scripts/14_ask.py "Who is the CEO of the company that acquired Xilinx?" --explain
+python scripts/14_ask.py --generate "What risks do export controls pose to NVIDIA?"
+python scripts/14_ask.py
+```
+
+You get the answer with numbered citations, the self-check verdict ("supported", "partial", or "abstained"), a confidence score, and the cited passages. `--explain` also shows how the question was routed, every search step, and the check of each sentence. With no question, it asks interactively.
+
+### How a question is answered
+
+1. **Router** (`retrieve/router.py`). It decides the question type: factual, comparative, trend, relational, contradiction or explanatory. It also finds the companies, periods, metric and relation in the question.
+2. **Scope check.** A period after the corpus, or a figure question about a company that is not in the corpus, gets an abstention instead of a guess.
+3. **Evidence.** (The cross-encoder reranker is off by default: on this corpus it lowered accuracy and cost about 4 s per question on a laptop CPU. `--rerank` turns it on; the evaluation reports it as an ablation.)
+   - *XBRL look-up* (`retrieve/xbrl.py`): the company's own reported figure. It is cited to a passage that states it, and fourth quarters are derived as the year minus Q1–Q3.
+   - *Knowledge graph* (`retrieve/graph.py`): one hop, the intersection of two companies' neighbours, chained questions ("the CEO of the company that acquired Xilinx"), and ranking by co-mention.
+   - *Multi-step search* (`retrieve/multistep.py`): one search per company or year, reranked by a cross-encoder. If no figure comes back, it retries with the metric's other names.
+4. **Draft.** Templates from verified structured data, or the most relevant sentences (cross-encoder) for open questions, or a short span (QA model) for "who/which" questions. With `--generate`, the small language model writes the answer from numbered evidence.
+5. **Self-check** (`answer/selfcheck.py`). Every sentence must have its numbers found in the cited passages (rounding allowed) and be entailed by them (NLI model). Unsupported sentences are dropped. A generated answer that fails falls back to the verified draft, and if nothing survives, the system abstains.
+6. **Contradictions.** If the filings disagree on the figure asked about (a restatement), the answer says so.
+
+### The transformer models (requirement C)
+
+| Model | Use | Size |
+| --- | --- | --- |
+| `BAAI/bge-small-en-v1.5` | dense retrieval (bi-encoder) | 33M |
+| `cross-encoder/ms-marco-MiniLM-L6-v2` | reranking, sentence selection | 22M |
+| `cross-encoder/nli-distilroberta-base` | self-check, textual contradictions | 82M |
+| `deepset/tinyroberta-squad2` | extractive answers, "no answer" detection | 82M |
+| `Qwen/Qwen2.5-0.5B-Instruct` | answer generation | 494M |
+| `sentence-transformers/all-MiniLM-L6-v2` | fine-tuned for section classification: full fine-tuning vs LoRA vs frozen probe | 22M |
+
+All of them can be changed in `configs/default.yaml` (see `models/__init__.py` for the names):
+
+```yaml
+models:
+  generator: Qwen/Qwen2.5-1.5B-Instruct    # better answers, about 3 times slower
+```
+
+### Evaluation (68 hand-written questions)
+
+`eval/gold_queries.csv` covers 8 types: factual, comparative, trend, relational, multi-hop, explanatory, contradiction, and unanswerable. Expected figures are read from your XBRL facts at scoring time, so they are the companies' own numbers. `15_eval_system.py` compares:
+
+- **baselines:** BM25 + QA; hybrid + reranker + QA
+- **the full system**
+- **six ablations:** each removes one part (router, multi-step, XBRL look-up, graph, reranker, self-check)
+- **the full system with generation**
+
+For each, you get accuracy by type with confidence intervals, faithfulness (the share of answer sentences supported by evidence), abstention precision and recall, router accuracy, evidence recall, latency, and whether higher confidence means more accurate answers.
+
+**Failure analysis:** open `system_per_query.csv`, filter on `config = FULL (extractive)` and `correct = 0`, and read the `steps` column. It shows where each failure started (routing, search, extraction, or the check). Group 10–15 failures by cause for the report.
+
+### What to write in the report (checklist)
+
+- [ ] Corpus and datasheet: Section 1 of RESULTS.md and `reports/DATASHEET.md`
+- [ ] Each requirement A–G: method, the baseline it beats, and the ablation that shows what each part is worth
+- [ ] Confidence intervals, and the paired differences (intervals that exclude 0)
+- [ ] Hand-labelled precision (entities, relations, duplicates, contradictions): label the sheets and run `08_score_labels.py`, then `17_make_report.py` again
+- [ ] Failure analysis with examples, and the known limitations listed in each phase section above
+- [ ] Resource use: Section 7 of RESULTS.md (what each optimisation costs in accuracy)
+
+### If something fails
+
+| Problem | What to do |
+| --- | --- |
+| A model cannot be downloaded | Check the internet connection and re-run the step. The system keeps working without that model and says so (`[note] could not load ...`). |
+| `run_all.py` stopped or a step failed | `python scripts/run_all.py --from N` with the step number from the summary. Send the log from `reports/results/logs/`. |
+| Out of memory | Close other programs. Use `--skip-llm`, or set a smaller generator in the config. |
+| Fine-tuning is too slow | `python scripts/12_train_section_classifier.py --quick` or `--skip-full`. |

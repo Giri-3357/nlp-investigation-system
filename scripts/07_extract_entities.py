@@ -4,6 +4,7 @@
   python scripts/07_extract_entities.py        # all text chunks not processed yet (5-15 minutes)
   python scripts/07_extract_entities.py --limit 2000    # quick trial run
   python scripts/07_extract_entities.py --force         # re-process everything
+  python scripts/07_extract_entities.py --relations-only  # only re-run the relation patterns (about a minute)
 
 Writes the mentions and relations tables, data/processed/knowledge_graph.graphml,
 reports/results/entities.json, and two sheets to label by hand:
@@ -17,7 +18,8 @@ from investigator.acquire.pipeline import make_client
 from investigator.config import load_config
 from investigator.ingest.store import Store
 from investigator.process.entities import build_alias_table, build_metric_matcher, load_nlp
-from investigator.process.extract import entity_report, export_mention_sample, export_relation_sample, extract_corpus
+from investigator.process.extract import (entity_report, export_mention_sample, export_relation_sample,
+                                         extract_corpus, recompute_relations)
 from investigator.process.relations import build_graph, graph_summary, save_graph
 
 
@@ -42,6 +44,8 @@ def main():
     ap.add_argument("--limit", type=int, help="process at most this many chunks (trial runs)")
     ap.add_argument("--processes", type=int, default=1, help="spaCy worker processes (1 is safest on Windows)")
     ap.add_argument("--refresh-aliases", action="store_true", help="download the SEC ticker file again")
+    ap.add_argument("--relations-only", action="store_true",
+                    help="recompute relations from the stored mentions (after a change in relations.py)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
@@ -49,10 +53,13 @@ def main():
     aliases = build_alias_table(store, sec_ticker_file(cfg, args.refresh_aliases),
                                 cfg.get("entities", {}).get("extra_aliases"))
     print(f"Alias table: {len(aliases)} company names ({len(aliases.ambiguous)} ambiguous, not linked)")
-    nlp = load_nlp(cfg.get("entities", {}).get("spacy_model", "en_core_web_sm"))
-    matchers = build_metric_matcher(nlp, aliases)
-
-    run = extract_corpus(store, nlp, aliases, matchers, force=args.force, limit=args.limit, n_process=args.processes)
+    if args.relations_only:
+        run = recompute_relations(store, aliases)
+    else:
+        nlp = load_nlp(cfg.get("entities", {}).get("spacy_model", "en_core_web_sm"))
+        matchers = build_metric_matcher(nlp, aliases)
+        run = extract_corpus(store, nlp, aliases, matchers, force=args.force, limit=args.limit,
+                             n_process=args.processes)
     if run["processed"]:
         print(f"Processed {run['processed']} chunks in {run['seconds'] / 60:.1f} min "
               f"({run['processed'] / max(run['seconds'], 1e-9):.0f} chunks/s)")

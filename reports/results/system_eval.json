@@ -1,0 +1,463 @@
+{
+  "n_questions": 68,
+  "configs": {
+    "B1 baseline: BM25 + QA": {
+      "options": {
+        "router": false,
+        "multistep": false,
+        "structured": false,
+        "graph": false,
+        "selfcheck": false,
+        "rerank": false,
+        "generate": false,
+        "method": "bm25",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.4393939393939394,
+          0.3181818181818182,
+          0.5606060606060606
+        ],
+        "by_type": {
+          "comparative": 0.14285714285714285,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 0.35294117647058826,
+          "multihop": 0.2,
+          "relational": 0.5,
+          "trend": 0.2857142857142857,
+          "unanswerable": 0.4
+        },
+        "answered": 51,
+        "faithfulness": 1.0,
+        "abstain_precision": 0.13333333333333333,
+        "abstain_recall": 0.4,
+        "evidence_recall": 0.8431372549019608,
+        "router_accuracy": 0.22950819672131148,
+        "accuracy_when_confident": 0.5294117647058824,
+        "accuracy_when_unsure": null,
+        "median_seconds": 0.011857649995363317,
+        "p95_seconds": 0.9937028500025917
+      }
+    },
+    "B2 hybrid + reranker + QA": {
+      "options": {
+        "router": false,
+        "multistep": false,
+        "structured": false,
+        "graph": false,
+        "selfcheck": false,
+        "rerank": true,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.4696969696969697,
+          0.3484848484848485,
+          0.5909090909090909
+        ],
+        "by_type": {
+          "comparative": 0.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 0.17647058823529413,
+          "multihop": 0.4,
+          "relational": 0.6666666666666666,
+          "trend": 0.7142857142857143,
+          "unanswerable": 0.4
+        },
+        "answered": 54,
+        "faithfulness": 1.0,
+        "abstain_precision": 0.16666666666666666,
+        "abstain_recall": 0.4,
+        "evidence_recall": 0.7450980392156863,
+        "router_accuracy": 0.22950819672131148,
+        "accuracy_when_confident": 0.5370370370370371,
+        "accuracy_when_unsure": null,
+        "median_seconds": 1.7728910500009079,
+        "p95_seconds": 2.76443452499916
+      }
+    },
+    "FULL (extractive)": {
+      "options": {
+        "router": true,
+        "multistep": true,
+        "structured": true,
+        "graph": true,
+        "selfcheck": true,
+        "rerank": false,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.9242424242424242,
+          0.8636363636363636,
+          0.9848484848484849
+        ],
+        "by_type": {
+          "comparative": 1.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 1.0,
+          "multihop": 0.8,
+          "relational": 0.8333333333333334,
+          "trend": 1.0,
+          "unanswerable": 1.0
+        },
+        "answered": 60,
+        "faithfulness": 0.9888888888888889,
+        "abstain_precision": 0.8333333333333334,
+        "abstain_recall": 1.0,
+        "evidence_recall": 0.9411764705882353,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.9322033898305084,
+        "accuracy_when_unsure": 1.0,
+        "median_seconds": 0.02317370000309893,
+        "p95_seconds": 0.4663145999984408
+      }
+    },
+    "FULL - router": {
+      "options": {
+        "router": false,
+        "multistep": true,
+        "structured": true,
+        "graph": true,
+        "selfcheck": true,
+        "rerank": false,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.48484848484848486,
+          0.36363636363636365,
+          0.6060606060606061
+        ],
+        "by_type": {
+          "comparative": 0.14285714285714285,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 0.47058823529411764,
+          "multihop": 0.2,
+          "relational": 0.5,
+          "trend": 0.42857142857142855,
+          "unanswerable": 0.4
+        },
+        "answered": 53,
+        "faithfulness": 1.0,
+        "abstain_precision": 0.15384615384615385,
+        "abstain_recall": 0.4,
+        "evidence_recall": 0.8627450980392157,
+        "router_accuracy": 0.22950819672131148,
+        "accuracy_when_confident": 0.5660377358490566,
+        "accuracy_when_unsure": null,
+        "median_seconds": 0.0321665000046778,
+        "p95_seconds": 0.9911903499960317
+      }
+    },
+    "FULL - multi-step": {
+      "options": {
+        "router": true,
+        "multistep": false,
+        "structured": true,
+        "graph": true,
+        "selfcheck": true,
+        "rerank": false,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.9242424242424242,
+          0.8636363636363636,
+          0.9848484848484849
+        ],
+        "by_type": {
+          "comparative": 1.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 1.0,
+          "multihop": 0.8,
+          "relational": 0.8333333333333334,
+          "trend": 1.0,
+          "unanswerable": 1.0
+        },
+        "answered": 60,
+        "faithfulness": 0.9888888888888889,
+        "abstain_precision": 0.8333333333333334,
+        "abstain_recall": 1.0,
+        "evidence_recall": 0.9411764705882353,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.9322033898305084,
+        "accuracy_when_unsure": 1.0,
+        "median_seconds": 0.024169149997760542,
+        "p95_seconds": 0.032944349999525
+      }
+    },
+    "FULL - XBRL look-up": {
+      "options": {
+        "router": true,
+        "multistep": true,
+        "structured": false,
+        "graph": true,
+        "selfcheck": true,
+        "rerank": false,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.5757575757575758,
+          0.45454545454545453,
+          0.696969696969697
+        ],
+        "by_type": {
+          "comparative": 0.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 0.4117647058823529,
+          "multihop": 0.8,
+          "relational": 0.8333333333333334,
+          "trend": 0.14285714285714285,
+          "unanswerable": 1.0
+        },
+        "answered": 58,
+        "faithfulness": 0.9885057471264368,
+        "abstain_precision": 0.625,
+        "abstain_recall": 1.0,
+        "evidence_recall": 0.8823529411764706,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.5614035087719298,
+        "accuracy_when_unsure": 1.0,
+        "median_seconds": 0.023388749999867287,
+        "p95_seconds": 1.050431674999345
+      }
+    },
+    "FULL - graph": {
+      "options": {
+        "router": true,
+        "multistep": true,
+        "structured": true,
+        "graph": false,
+        "selfcheck": true,
+        "rerank": false,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.8181818181818182,
+          0.7272727272727273,
+          0.8943181818181815
+        ],
+        "by_type": {
+          "comparative": 1.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 1.0,
+          "multihop": 0.2,
+          "relational": 0.5,
+          "trend": 1.0,
+          "unanswerable": 1.0
+        },
+        "answered": 51,
+        "faithfulness": 0.9869281045751634,
+        "abstain_precision": 0.3333333333333333,
+        "abstain_recall": 1.0,
+        "evidence_recall": 0.9411764705882353,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.96,
+        "accuracy_when_unsure": 1.0,
+        "median_seconds": 0.047687650003354065,
+        "p95_seconds": 0.8283808750020398
+      }
+    },
+    "FULL + reranker": {
+      "options": {
+        "router": true,
+        "multistep": true,
+        "structured": true,
+        "graph": true,
+        "selfcheck": true,
+        "rerank": true,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.9242424242424242,
+          0.8636363636363636,
+          0.9848484848484849
+        ],
+        "by_type": {
+          "comparative": 1.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 1.0,
+          "multihop": 0.8,
+          "relational": 0.8333333333333334,
+          "trend": 1.0,
+          "unanswerable": 1.0
+        },
+        "answered": 60,
+        "faithfulness": 0.9888888888888889,
+        "abstain_precision": 0.8333333333333334,
+        "abstain_recall": 1.0,
+        "evidence_recall": 0.9411764705882353,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.9322033898305084,
+        "accuracy_when_unsure": 1.0,
+        "median_seconds": 1.3334980000072392,
+        "p95_seconds": 6.331420425000033
+      }
+    },
+    "FULL - self-check": {
+      "options": {
+        "router": true,
+        "multistep": true,
+        "structured": true,
+        "graph": true,
+        "selfcheck": false,
+        "rerank": false,
+        "generate": false,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.9393939393939394,
+          0.8787878787878788,
+          0.9848484848484849
+        ],
+        "by_type": {
+          "comparative": 1.0,
+          "contradiction": 1.0,
+          "explanatory": 0.8888888888888888,
+          "factual": 1.0,
+          "multihop": 0.8,
+          "relational": 0.8333333333333334,
+          "trend": 1.0,
+          "unanswerable": 1.0
+        },
+        "answered": 61,
+        "faithfulness": 1.0,
+        "abstain_precision": 1.0,
+        "abstain_recall": 1.0,
+        "evidence_recall": 0.9411764705882353,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.9344262295081968,
+        "accuracy_when_unsure": null,
+        "median_seconds": 0.02350030000525294,
+        "p95_seconds": 0.07635482499972568
+      }
+    },
+    "FULL + generation (LLM)": {
+      "options": {
+        "router": true,
+        "multistep": true,
+        "structured": true,
+        "graph": true,
+        "selfcheck": true,
+        "rerank": false,
+        "generate": true,
+        "method": "hybrid",
+        "k": 6
+      },
+      "summary": {
+        "n": 66,
+        "accuracy": [
+          0.8636363636363636,
+          0.7875,
+          0.9393939393939394
+        ],
+        "by_type": {
+          "comparative": 1.0,
+          "contradiction": 0.75,
+          "explanatory": 0.8888888888888888,
+          "factual": 0.8823529411764706,
+          "multihop": 0.8,
+          "relational": 0.75,
+          "trend": 1.0,
+          "unanswerable": 0.8
+        },
+        "answered": 61,
+        "faithfulness": 0.9890710382513661,
+        "abstain_precision": 0.8,
+        "abstain_recall": 0.8,
+        "evidence_recall": 0.9411764705882353,
+        "router_accuracy": 0.9836065573770492,
+        "accuracy_when_confident": 0.8666666666666667,
+        "accuracy_when_unsure": 1.0,
+        "median_seconds": 13.302328650002892,
+        "p95_seconds": 50.03203032499732
+      }
+    }
+  },
+  "paired_vs_full": {
+    "FULL vs B1 baseline: BM25 + QA": [
+      0.48484848484848486,
+      0.34810606060606064,
+      0.6363636363636364
+    ],
+    "FULL vs B2 hybrid + reranker + QA": [
+      0.45454545454545453,
+      0.3181818181818182,
+      0.5909090909090909
+    ],
+    "FULL vs FULL - router": [
+      0.4393939393939394,
+      0.30303030303030304,
+      0.5757575757575758
+    ],
+    "FULL vs FULL - multi-step": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "FULL vs FULL - XBRL look-up": [
+      0.3484848484848485,
+      0.24242424242424243,
+      0.4696969696969697
+    ],
+    "FULL vs FULL - graph": [
+      0.10606060606060606,
+      0.015151515151515152,
+      0.19696969696969696
+    ],
+    "FULL vs FULL + reranker": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "FULL vs FULL - self-check": [
+      -0.015151515151515152,
+      -0.045454545454545456,
+      0.0
+    ],
+    "FULL vs FULL + generation (LLM)": [
+      0.06060606060606061,
+      0.015151515151515152,
+      0.12121212121212122
+    ]
+  },
+  "notes": []
+}

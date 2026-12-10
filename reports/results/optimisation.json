@@ -1,0 +1,88 @@
+{
+  "sizes_mb": {
+    "database": 529.752064,
+    "bm25_index_file": 9.280172,
+    "bm25_in_memory": 46.68928,
+    "embeddings_in_db": 69.271296
+  },
+  "memory_mb": {
+    "python + indexes + embedding model": 849.215488,
+    "transformer models": 2831.9006719999998
+  },
+  "latency_ms": {
+    "bm25 search": 13.513849997252692,
+    "query embedding": 58.658760000253096,
+    "dense search": 24.887499999749707,
+    "hybrid search": 28.759400003764313,
+    "rerank 20 passages": 3835.8262999997046,
+    "extractive QA, 4 passages": 2001.0668000007474,
+    "NLI self-check, 6 pairs": 3881.9986666664286,
+    "LLM answer (220 tokens max)": 21817.76009999885
+  },
+  "vectors": {
+    "float32 (exact)": {
+      "memory_mb": 138.5,
+      "overlap@10": 1.0,
+      "hit@10": 0.36,
+      "ms": 10.62130000354955
+    },
+    "float16": {
+      "memory_mb": 69.3,
+      "overlap@10": 0.9880000000000002,
+      "hit@10": 0.36,
+      "ms": 360.99874999854364
+    },
+    "int8 (per-dimension scale)": {
+      "memory_mb": 34.6,
+      "overlap@10": 0.9769999999999999,
+      "hit@10": 0.35,
+      "ms": 84.44610000151442
+    },
+    "binary + float rescoring of top 100": {
+      "memory_mb": 4.3,
+      "overlap@10": 0.8,
+      "hit@10": 0.34,
+      "ms": 77.69389999884879
+    }
+  },
+  "rerank_pool": {
+    "no reranker": {
+      "hit@1": 0.45,
+      "mrr@10": 0.536547619047619,
+      "ms": 0.0
+    },
+    "rerank top 10": {
+      "hit@1": 0.3333333333333333,
+      "mrr@10": 0.4349867724867725,
+      "ms": 1955.3660499987018
+    },
+    "rerank top 20": {
+      "hit@1": 0.26666666666666666,
+      "mrr@10": 0.3855753968253968,
+      "ms": 4148.293100002775
+    },
+    "rerank top 50": {
+      "hit@1": 0.21666666666666667,
+      "mrr@10": 0.3342526455026455,
+      "ms": 10041.988700002548
+    }
+  },
+  "quantised_reranker": {
+    "fp32_ms_per_20_passages": 3871.904050000012,
+    "int8_ms_per_20_passages": 2691.2902500007476,
+    "speed_up": 1.4386794772503397,
+    "same_top1": 0.6666666666666666,
+    "rank_correlation": 0.9632080200501254,
+    "fp32_mb": 90.854404
+  },
+  "adaptive_compute": {
+    "structured/graph path": {
+      "questions": 47,
+      "median_seconds": 4.935886100000062
+    },
+    "search + models path": {
+      "questions": 19,
+      "median_seconds": 3.759058700001333
+    }
+  }
+}

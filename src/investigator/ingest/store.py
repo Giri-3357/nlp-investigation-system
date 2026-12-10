@@ -66,6 +66,20 @@ CREATE INDEX IF NOT EXISTS idx_relations_predicate ON relations(predicate);
 CREATE INDEX IF NOT EXISTS idx_relations_subject ON relations(subject_cik);
 CREATE INDEX IF NOT EXISTS idx_relations_chunk ON relations(chunk_id);
 CREATE TABLE IF NOT EXISTS entity_runs (chunk_id TEXT PRIMARY KEY, version TEXT, content_crc INTEGER);
+
+-- Phase 3, Step 3.2: chunk embeddings (float16, L2-normalised), one row per chunk and model
+CREATE TABLE IF NOT EXISTS embeddings (
+    chunk_id TEXT NOT NULL, model TEXT NOT NULL, content_crc INTEGER NOT NULL, vec BLOB NOT NULL,
+    PRIMARY KEY (chunk_id, model)
+);
+
+-- Step 5: contradictions between documents (numeric and textual)
+CREATE TABLE IF NOT EXISTS contradictions (
+    kind TEXT, label TEXT, ticker TEXT, metric TEXT, period_a TEXT, period_b TEXT,
+    value_a REAL, value_b REAL, rel_diff REAL, source_a TEXT, source_b TEXT,
+    chunk_a TEXT, chunk_b TEXT, sentence_a TEXT, sentence_b TEXT, score REAL, explanation TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_contradictions_ticker ON contradictions(ticker, metric);
 """
 
 # Columns added after Phase 1. Existing databases get them through _migrate().
