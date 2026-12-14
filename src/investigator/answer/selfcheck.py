@@ -122,6 +122,28 @@ def windows(passage, claim, n=2, size=2):
     return sorted(wins, key=lambda w: -len(cw & content_words(w)))[:n]
 
 
+ORDINAL = {"1": "first", "2": "second", "3": "third", "4": "fourth"}
+
+
+def source_context(header):
+    """A short lead-in naming the source of a passage, from its citation header:
+    '[NVIDIA CORP | 10-K | FY2024 | Part II Item 7]' -> "In Nvidia Corp's 10-K for fiscal 2024:".
+    A filing sentence such as "Revenue for fiscal 2024 was $60.9 billion" does not name the company;
+    without this lead-in an NLI model cannot tell that it supports "NVIDIA's revenue was ..."."""
+    parts = [p.strip() for p in (header or "").strip().strip("[]").split("|")]
+    if not parts or not parts[0]:
+        return ""
+    company = " ".join(w.title() if len(w) > 3 or w in ("INC", "CO") else w for w in parts[0].split())
+    form = parts[1] if len(parts) > 1 else ""
+    period = parts[2] if len(parts) > 2 else ""
+    m = re.match(r"(?:Q([1-4]) )?FY(\d{4})$", period)
+    if m:
+        period = f"the {ORDINAL[m.group(1)]} quarter of fiscal {m.group(2)}" if m.group(1) else f"fiscal {m.group(2)}"
+    elif not re.search(r"\d{4}", period):
+        period = ""
+    return f"In {company}'s {form}" + (f" for {period}" if period else "") + ":"
+
+
 def content_words(text):
     return {w for w in re.findall(r"[a-z0-9][a-z0-9&.-]*", text.lower()) if w not in STOPWORDS and len(w) > 2}
 
@@ -131,8 +153,9 @@ def lexical_support(claim, passage, threshold=0.6):
     return bool(words) and len(words & content_words(passage)) / len(words) >= threshold
 
 
-def check(claims, passages, nli=None, entail=0.5):
-    """Fill claim.checks / claim.supported; returns (verdict, support_rate)."""
+def check(claims, passages, nli=None, entail=0.5, context=False):
+    """Fill claim.checks / claim.supported; returns (verdict, support_rate).
+    context=True puts the passage's source (company, form, period) in front of each NLI premise."""
     texts = {i + 1: p.header + "\n" + p.body for i, p in enumerate(passages)}
     todo = []
     for c in claims:
@@ -163,7 +186,13 @@ def check(claims, passages, nli=None, entail=0.5):
         pairs, owners = [], []
         for c, cited in todo:
             for t in cited[:3]:
-                for w in windows(t, c.text):
+                if context:
+                    header, _, body = t.partition("\n")
+                    lead = source_context(header)
+                    premises = [(lead + " " + w).strip() for w in windows(body, c.text)]
+                else:
+                    premises = windows(t, c.text)
+                for w in premises:
                     pairs.append((w, c.text))
                     owners.append(c)
         probs = nli.probabilities(pairs)

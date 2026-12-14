@@ -11,7 +11,8 @@
         "rerank": false,
         "generate": false,
         "method": "bm25",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -38,8 +39,8 @@
         "router_accuracy": 0.22950819672131148,
         "accuracy_when_confident": 0.5294117647058824,
         "accuracy_when_unsure": null,
-        "median_seconds": 0.011857649995363317,
-        "p95_seconds": 0.9937028500025917
+        "median_seconds": 0.010579800000414252,
+        "p95_seconds": 1.808624500001315
       }
     },
     "B2 hybrid + reranker + QA": {
@@ -52,7 +53,8 @@
         "rerank": true,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -79,8 +81,8 @@
         "router_accuracy": 0.22950819672131148,
         "accuracy_when_confident": 0.5370370370370371,
         "accuracy_when_unsure": null,
-        "median_seconds": 1.7728910500009079,
-        "p95_seconds": 2.76443452499916
+        "median_seconds": 1.8963315500004683,
+        "p95_seconds": 4.890996750003978
       }
     },
     "FULL (extractive)": {
@@ -93,7 +95,8 @@
         "rerank": false,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -120,8 +123,8 @@
         "router_accuracy": 0.9836065573770492,
         "accuracy_when_confident": 0.9322033898305084,
         "accuracy_when_unsure": 1.0,
-        "median_seconds": 0.02317370000309893,
-        "p95_seconds": 0.4663145999984408
+        "median_seconds": 0.032111749991599936,
+        "p95_seconds": 0.5526705499978561
       }
     },
     "FULL - router": {
@@ -134,7 +137,8 @@
         "rerank": false,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -161,8 +165,8 @@
         "router_accuracy": 0.22950819672131148,
         "accuracy_when_confident": 0.5660377358490566,
         "accuracy_when_unsure": null,
-        "median_seconds": 0.0321665000046778,
-        "p95_seconds": 0.9911903499960317
+        "median_seconds": 0.04410115000064252,
+        "p95_seconds": 1.3340212999937648
       }
     },
     "FULL - multi-step": {
@@ -175,7 +179,8 @@
         "rerank": false,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -202,8 +207,8 @@
         "router_accuracy": 0.9836065573770492,
         "accuracy_when_confident": 0.9322033898305084,
         "accuracy_when_unsure": 1.0,
-        "median_seconds": 0.024169149997760542,
-        "p95_seconds": 0.032944349999525
+        "median_seconds": 0.02603965000162134,
+        "p95_seconds": 0.03700662500705221
       }
     },
     "FULL - XBRL look-up": {
@@ -216,7 +221,8 @@
         "rerank": false,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -243,8 +249,8 @@
         "router_accuracy": 0.9836065573770492,
         "accuracy_when_confident": 0.5614035087719298,
         "accuracy_when_unsure": 1.0,
-        "median_seconds": 0.023388749999867287,
-        "p95_seconds": 1.050431674999345
+        "median_seconds": 0.028558199999679346,
+        "p95_seconds": 1.1426533250014472
       }
     },
     "FULL - graph": {
@@ -257,7 +263,8 @@
         "rerank": false,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -284,8 +291,8 @@
         "router_accuracy": 0.9836065573770492,
         "accuracy_when_confident": 0.96,
         "accuracy_when_unsure": 1.0,
-        "median_seconds": 0.047687650003354065,
-        "p95_seconds": 0.8283808750020398
+        "median_seconds": 0.05395994999707909,
+        "p95_seconds": 0.8605628249933943
       }
     },
     "FULL + reranker": {
@@ -298,7 +305,8 @@
         "rerank": true,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -325,8 +333,8 @@
         "router_accuracy": 0.9836065573770492,
         "accuracy_when_confident": 0.9322033898305084,
         "accuracy_when_unsure": 1.0,
-        "median_seconds": 1.3334980000072392,
-        "p95_seconds": 6.331420425000033
+        "median_seconds": 1.5123340000063763,
+        "p95_seconds": 7.085213849997672
       }
     },
     "FULL - self-check": {
@@ -339,7 +347,8 @@
         "rerank": false,
         "generate": false,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
@@ -366,8 +375,8 @@
         "router_accuracy": 0.9836065573770492,
         "accuracy_when_confident": 0.9344262295081968,
         "accuracy_when_unsure": null,
-        "median_seconds": 0.02350030000525294,
-        "p95_seconds": 0.07635482499972568
+        "median_seconds": 0.027451750000182074,
+        "p95_seconds": 0.10298245000012685
       }
     },
     "FULL + generation (LLM)": {
@@ -380,20 +389,21 @@
         "rerank": false,
         "generate": true,
         "method": "hybrid",
-        "k": 6
+        "k": 6,
+        "nli_context": true
       },
       "summary": {
         "n": 66,
         "accuracy": [
-          0.8636363636363636,
-          0.7875,
-          0.9393939393939394
+          0.8484848484848485,
+          0.7575757575757576,
+          0.9246212121212117
         ],
         "by_type": {
           "comparative": 1.0,
           "contradiction": 0.75,
           "explanatory": 0.8888888888888888,
-          "factual": 0.8823529411764706,
+          "factual": 0.8235294117647058,
           "multihop": 0.8,
           "relational": 0.75,
           "trend": 1.0,
@@ -405,10 +415,10 @@
         "abstain_recall": 0.8,
         "evidence_recall": 0.9411764705882353,
         "router_accuracy": 0.9836065573770492,
-        "accuracy_when_confident": 0.8666666666666667,
+        "accuracy_when_confident": 0.85,
         "accuracy_when_unsure": 1.0,
-        "median_seconds": 13.302328650002892,
-        "p95_seconds": 50.03203032499732
+        "median_seconds": 9.560644550001598,
+        "p95_seconds": 50.40363232500022
       }
     }
   },
@@ -454,9 +464,9 @@
       0.0
     ],
     "FULL vs FULL + generation (LLM)": [
-      0.06060606060606061,
+      0.07575757575757576,
       0.015151515151515152,
-      0.12121212121212122
+      0.13636363636363635
     ]
   },
   "notes": []

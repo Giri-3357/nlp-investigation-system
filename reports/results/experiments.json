@@ -1,0 +1,297 @@
+{
+  "chunk_size": {
+    "0.5x stored size": {
+      "units": 172116,
+      "mean_words": 68.84440726021985,
+      "questions": 183,
+      "build_seconds": 27.347388000000137,
+      "index_mb": 45.771204,
+      "median_ms": 2.4643000015203143,
+      "hit@1": [
+        0.0546,
+        0.0219,
+        0.0929
+      ],
+      "hit@10": [
+        0.1749,
+        0.1202,
+        0.235
+      ],
+      "mrr@10": [
+        0.0817,
+        0.0492,
+        0.1189
+      ],
+      "found within 500 words": 0.14754098360655737,
+      "found within 1000 words": 0.23497267759562843,
+      "found within 2000 words": 0.2677595628415301,
+      "median words read to the answer": 641.0
+    },
+    "1x stored size": {
+      "units": 88789,
+      "mean_words": 133.45373863879536,
+      "questions": 183,
+      "build_seconds": 12.354424299999664,
+      "index_mb": 40.80568,
+      "median_ms": 1.4341999994940124,
+      "hit@1": [
+        0.0874,
+        0.049,
+        0.1311
+      ],
+      "hit@10": [
+        0.2186,
+        0.1639,
+        0.2787
+      ],
+      "mrr@10": [
+        0.1229,
+        0.0793,
+        0.1668
+      ],
+      "found within 500 words": 0.16393442622950818,
+      "found within 1000 words": 0.18579234972677597,
+      "found within 2000 words": 0.26229508196721313,
+      "median words read to the answer": 1127.0
+    },
+    "2x stored size": {
+      "units": 59096,
+      "mean_words": 200.5080546906728,
+      "questions": 183,
+      "build_seconds": 12.036923999999999,
+      "index_mb": 35.43542,
+      "median_ms": 1.13479999890842,
+      "hit@1": [
+        0.0984,
+        0.0601,
+        0.1421
+      ],
+      "hit@10": [
+        0.2623,
+        0.2022,
+        0.3279
+      ],
+      "mrr@10": [
+        0.1385,
+        0.0954,
+        0.1843
+      ],
+      "found within 500 words": 0.14754098360655737,
+      "found within 1000 words": 0.1912568306010929,
+      "found within 2000 words": 0.26229508196721313,
+      "median words read to the answer": 1377.0
+    },
+    "4x stored size": {
+      "units": 45968,
+      "mean_words": 257.7711451444483,
+      "questions": 183,
+      "build_seconds": 11.880531400000109,
+      "index_mb": 31.70754,
+      "median_ms": 0.926499998968211,
+      "hit@1": [
+        0.1148,
+        0.071,
+        0.1639
+      ],
+      "hit@10": [
+        0.306,
+        0.2403,
+        0.3716
+      ],
+      "mrr@10": [
+        0.1623,
+        0.1175,
+        0.2132
+      ],
+      "found within 500 words": 0.15300546448087432,
+      "found within 1000 words": 0.21311475409836064,
+      "found within 2000 words": 0.24043715846994534,
+      "median words read to the answer": 2109.0
+    }
+  },
+  "seconds": 737.0318453999989,
+  "embedding_model": {
+    "pools": {
+      "questions": 100,
+      "distinct_chunks": 3034,
+      "candidates": "relevant chunks (up to 5) + BM25 top 35, same company"
+    },
+    "models": {
+      "BAAI/bge-small-en-v1.5 (in use)": {
+        "hit@1": [
+          0.32,
+          0.23,
+          0.41
+        ],
+        "hit@10": [
+          0.7,
+          0.61,
+          0.78
+        ],
+        "mrr@10": [
+          0.4163,
+          0.3306,
+          0.4954
+        ],
+        "chunks_per_second": 13.957164198209414,
+        "dimensions": 384,
+        "parameters": 33360000,
+        "note": "stored vectors; query instruction prefix",
+        "hours to embed the corpus": 1.7951155310930949,
+        "vector MB for the corpus (float16)": 69.271296
+      },
+      "sentence-transformers/all-MiniLM-L6-v2": {
+        "hit@1": [
+          0.22,
+          0.14,
+          0.3002
+        ],
+        "hit@10": [
+          0.63,
+          0.54,
+          0.72
+        ],
+        "mrr@10": [
+          0.3139,
+          0.2408,
+          0.394
+        ],
+        "chunks_per_second": 29.71539677182349,
+        "dimensions": 384,
+        "parameters": 22713216,
+        "note": "embedded here, no prefix",
+        "hours to embed the corpus": 0.8431562403359669,
+        "vector MB for the corpus (float16)": 69.271296
+      },
+      "sentence-transformers/static-retrieval-mrl-en-v1": {
+        "hit@1": [
+          0.07,
+          0.03,
+          0.12
+        ],
+        "hit@10": [
+          0.25,
+          0.17,
+          0.34
+        ],
+        "mrr@10": [
+          0.1127,
+          0.0675,
+          0.1676
+        ],
+        "chunks_per_second": 1472.781002270793,
+        "dimensions": 1024,
+        "parameters": 31254528,
+        "note": "embedded here, no prefix",
+        "hours to embed the corpus": 0.017011845062906056,
+        "vector MB for the corpus (float16)": 184.723456
+      }
+    }
+  },
+  "context_length": {
+    "qa": {
+      "1 passages": {
+        "answer correct": 0.175,
+        "evidence in context": 0.425,
+        "median_ms": 210.34319999944273,
+        "questions": 40
+      },
+      "2 passages": {
+        "answer correct": 0.175,
+        "evidence in context": 0.5,
+        "median_ms": 432.4109999997745,
+        "questions": 40
+      },
+      "4 passages": {
+        "answer correct": 0.125,
+        "evidence in context": 0.625,
+        "median_ms": 965.389949999917,
+        "questions": 40
+      },
+      "8 passages": {
+        "answer correct": 0.125,
+        "evidence in context": 0.725,
+        "median_ms": 1946.324900000036,
+        "questions": 40
+      }
+    },
+    "generator": {
+      "1 passages": {
+        "answer correct": 0.0,
+        "prompt tokens": 319.6,
+        "median_seconds": 7.154871099999582,
+        "questions": 5
+      },
+      "3 passages": {
+        "answer correct": 0.0,
+        "prompt tokens": 776.6,
+        "median_seconds": 8.598855999998705,
+        "questions": 5
+      },
+      "6 passages": {
+        "answer correct": 0.0,
+        "prompt tokens": 1516.8,
+        "median_seconds": 13.847974500000419,
+        "questions": 5
+      }
+    }
+  },
+  "model_size": {
+    "no reranker (hybrid order)": {
+      "hit@1": [
+        0.425,
+        0.275,
+        0.575
+      ],
+      "mrr@10": [
+        0.5204,
+        0.39,
+        0.6532
+      ],
+      "median_ms": 0.0,
+      "parameters": 0
+    },
+    "cross-encoder/ms-marco-TinyBERT-L2-v2": {
+      "hit@1": [
+        0.2,
+        0.075,
+        0.325
+      ],
+      "mrr@10": [
+        0.3238,
+        0.2124,
+        0.4465
+      ],
+      "median_ms": 119.74370000007184,
+      "parameters": 4386049
+    },
+    "cross-encoder/ms-marco-MiniLM-L6-v2": {
+      "hit@1": [
+        0.225,
+        0.1,
+        0.375
+      ],
+      "mrr@10": [
+        0.3623,
+        0.2542,
+        0.4856
+      ],
+      "median_ms": 1607.3753999999099,
+      "parameters": 22713601
+    },
+    "cross-encoder/ms-marco-MiniLM-L12-v2": {
+      "hit@1": [
+        0.25,
+        0.125,
+        0.4
+      ],
+      "mrr@10": [
+        0.4028,
+        0.2952,
+        0.5316
+      ],
+      "median_ms": 3191.7005499999505,
+      "parameters": 33360385
+    }
+  }
+}

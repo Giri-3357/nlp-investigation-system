@@ -7,8 +7,11 @@ Three detectors, from most to least certain:
    Per-share figures that fall to exactly 1/N are labelled stock_split: they are explained,
    not contradictory (NVIDIA, Broadcom and Lam Research split 10-for-1 in 2024).
 2. Text versus XBRL. A figure extracted from text (REPORTS, Step 2.5) that disagrees with the
-   XBRL value for the same company, metric and period. Usually an extraction error, a
-   different basis (non-GAAP) or scope (one segment); occasionally a real inconsistency. The
+   XBRL value for the same company, metric and period. Each disagreement is explained if it can be
+   (explain_difference): a different basis (non-GAAP), scope (a segment, product line, region or
+   customer), reporting period (a quarter or year-to-date figure against the full year), unit
+   (thousands against millions) or entity (the sentence is about another company). What remains is
+   labelled mismatch: unexplained, either an extraction error or a genuine inconsistency. The
    agreement rate is also an automatic precision estimate for the REPORTS extraction.
 3. Textual. Similar passages of the same company in different filings (embedding similarity
    0.80-0.97: same topic, not a copy) are compared sentence by sentence with an NLI model.
@@ -32,6 +35,41 @@ from .retrieve.xbrl import METRIC_TAGS, format_value
 POLARITY = re.compile(r"\b(increas\w*|decreas\w*|higher|lower|grew|declin\w*|expect\w*|not|no|never|will|may|"
                       r"improv\w*|worsen\w*|exceed\w*|below|above|more|less)\b|\d", re.I)
 WORD = re.compile(r"[a-z]{3,}")
+SEGMENT = re.compile(r"\b(segments?|divisions?|business units?|reportable|data ?cent(?:er|re)|gaming|client|server|automotive|"
+                     r"embedded|networking|wireless|handsets?|iPhone|iPad|Mac|wearables|services|visualization|"
+                     r"infrastructure software|semiconductor solutions|graphics|foundry|DCAI|CCG|NEX|IFS|QCT|QTL|PCs?|"
+                     r"enterprise|consumer|cloud|storage|DRAM|NAND|mobile|IoT|product lines?|regions?|Americas|China|"
+                     r"Taiwan|Europe|Japan|international|customers?)\b", re.I)
+PART_PERIOD = re.compile(r"\b(quarter|three months|six months|nine months|first half|second half|Q[1-4]|month)\b", re.I)
+EXPLAINED = {
+    "basis_difference": "a different basis (non-GAAP), not a contradiction",
+    "unit_difference": "the same figure in a different unit (thousands against millions), not a contradiction",
+    "entity_difference": "the sentence is about another company, not the filer",
+    "period_difference": "the text covers part of the year (a quarter or year-to-date), XBRL the full fiscal year",
+    "scope_difference": "the text covers part of the company (a segment, product line, region or customer), "
+                        "XBRL the whole company",
+    "mismatch": "unexplained: an extraction error or a genuine inconsistency",
+}
+
+
+def explain_difference(sentence, value, fact_value, period, basis=None, other_names=()):
+    """Why a text figure differs from the XBRL figure for the same company, metric and period (a label)."""
+    sentence = sentence or ""
+    if basis == "non-GAAP":
+        return "basis_difference"
+    if value and fact_value:
+        ratio = abs(value / fact_value)
+        if any(abs(ratio * s - 1) <= 0.02 for s in (1e3, 1e-3, 1e6, 1e-6)):
+            return "unit_difference"
+    for name in other_names:
+        if re.search(r"\b" + re.escape(name) + r"\b", sentence):
+            return "entity_difference"
+    smaller = value is not None and fact_value is not None and abs(value) < abs(fact_value)
+    if smaller and "-Q" not in (period or "") and PART_PERIOD.search(sentence):
+        return "period_difference"
+    if smaller and SEGMENT.search(sentence):
+        return "scope_difference"
+    return "mismatch"
 
 
 def _sig_tolerance(value, floor=0.006):
@@ -95,9 +133,12 @@ def xbrl_restatements(store, numbers=None, min_rel=0.005):
     return out
 
 
-def text_vs_xbrl(store, factbook):
+def text_vs_xbrl(store, factbook, aliases=None):
     """(contradictions, stats). Compares REPORTS facts with an explicit or header period to XBRL."""
+    from .process.entities import DEFAULT_ALIASES
+    aliases = aliases or DEFAULT_ALIASES
     tickers = {r["cik"]: r["ticker"] for r in store.query("SELECT DISTINCT cik, ticker FROM documents WHERE cik IS NOT NULL")}
+    others = {t: [n for o, ns in aliases.items() if o != t for n in ns if len(n) >= 3] for t in set(tickers.values())}
     rows = store.query("SELECT subject_cik, object AS metric, value, unit, period, context_period, basis, chunk_id, "
                        "sentence FROM relations WHERE predicate = 'REPORTS' AND value_kind = 'level'")
     stats = defaultdict(lambda: defaultdict(int))
@@ -119,14 +160,14 @@ def text_vs_xbrl(store, factbook):
         if rel <= _sig_tolerance(r["value"]):
             stats[metric]["consistent"] += 1
             continue
-        label = "basis_difference" if r["basis"] == "non-GAAP" else "mismatch"
+        label = explain_difference(r["sentence"], r["value"], fact["val"], period, r["basis"], others.get(ticker, ()))
         stats[metric][label] += 1
         out.append({"kind": "text_vs_xbrl", "label": label, "ticker": ticker, "metric": metric, "period_a": period,
                     "period_b": period, "value_a": r["value"], "value_b": fact["val"], "rel_diff": rel,
                     "source_a": "text", "source_b": f"XBRL {fact['form']} filed {fact['filed']}",
                     "chunk_a": r["chunk_id"], "chunk_b": None, "sentence_a": r["sentence"], "sentence_b": None,
                     "score": min(1.0, rel), "explanation": f"The text states {format_value(r['value'], metric)} for "
-                    f"{metric} ({period}); XBRL reports {format_value(fact['val'], metric)}."})
+                    f"{metric} ({period}); XBRL reports {format_value(fact['val'], metric)}: {EXPLAINED[label]}."})
     return out, {m: dict(v) for m, v in stats.items()}
 
 
@@ -194,9 +235,13 @@ COLUMNS = ["kind", "label", "ticker", "metric", "period_a", "period_b", "value_a
            "source_b", "chunk_a", "chunk_b", "sentence_a", "sentence_b", "score", "explanation"]
 
 
-def save(store, items):
+def save(store, items, kinds=None):
+    """Replace the stored contradictions (only those of `kinds`, if given)."""
     with store.conn:
-        store.conn.execute("DELETE FROM contradictions")
+        if kinds:
+            store.conn.execute(f"DELETE FROM contradictions WHERE kind IN ({','.join('?' * len(kinds))})", tuple(kinds))
+        else:
+            store.conn.execute("DELETE FROM contradictions")
         store.conn.executemany(f"INSERT INTO contradictions VALUES ({','.join('?' * len(COLUMNS))})",
                                [tuple(c.get(k) for k in COLUMNS) for c in items])
 

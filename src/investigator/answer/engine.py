@@ -71,7 +71,8 @@ class AnswerEngine:
         self.store, self.retriever = store, retriever
         self.reranker, self.qa, self.nli, self.llm = reranker, qa, nli, llm
         self.opt = {"router": True, "multistep": True, "structured": True, "graph": True, "selfcheck": True,
-                    "rerank": False, "generate": llm is not None, "method": "hybrid", "k": 6}
+                    "rerank": False, "generate": llm is not None, "method": "hybrid", "k": 6,
+                    "nli_context": True}      # NLI premises start with the passage's source (measured in 19_eval_selfcheck.py)
         self.opt.update(options or {})
         self.lexicon = CompanyLexicon(store)
         self.facts = FactBook(store)
@@ -101,7 +102,7 @@ class AnswerEngine:
         if not claims:
             return self._abstain(ans, "the evidence found does not answer the question", t0)
         if self.opt["selfcheck"]:
-            ans.verdict, ans.support_rate = check(claims, passages, self.nli)
+            ans.verdict, ans.support_rate = check(claims, passages, self.nli, context=self.opt.get("nli_context", True))
             kept = [c for c in claims if c.supported]
             dropped = len(claims) - len(kept)
             if dropped:
@@ -434,7 +435,7 @@ class AnswerEngine:
         claims = split_claims(text)
         if not self.opt["selfcheck"]:
             return claims
-        verdict, rate = check(claims, passages, self.nli)
+        verdict, rate = check(claims, passages, self.nli, context=self.opt.get("nli_context", True))
         ans.steps.append(f"self-check of generated answer: {verdict} ({rate:.0%} of sentences supported)")
         if verdict == "supported":
             return claims

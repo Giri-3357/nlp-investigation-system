@@ -1,6 +1,6 @@
 # Results: Intelligent Multi-Document Investigation System
 
-Generated 2026-12-10 by `scripts/17_make_report.py` from `reports/results/`. Numbers come from your own runs.
+Generated 2026-12-13 by `scripts/17_make_report.py` from `reports/results/`. Numbers come from your own runs.
 
 ## 1. Corpus (Step 1, requirement A)
 
@@ -77,7 +77,7 @@ Section classification, base model `sentence-transformers/all-MiniLM-L6-v2`; 236
 ## 5. Contradictions (Step 5, requirement E)
 
 - XBRL restatements: 135 (of which 21 are explained by stock splits)
-- Text vs XBRL: 4552 comparable figures, 845 agree, 3187 disagree, 520 non-GAAP
+- Text vs XBRL: 4552 comparable figures, 845 agree; differences explained by basis (non-GAAP) 520, unit 3, another company 14, part of the year 363, part of the company 792; unexplained 2015
 - Textual (NLI): 491 pairs {'conflict': 0, 'change_over_time': 491}
 
 ## 6. End-to-end question answering (Steps 6 and 8, requirements D and F)
@@ -87,15 +87,15 @@ Section classification, base model `sentence-transformers/all-MiniLM-L6-v2`; 236
 | configuration | accuracy [95% CI] | comparative | contradiction | explanatory | factual | multihop | relational | trend | unanswerable | faithfulness | abstain P/R | s/question |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | B1 baseline: BM25 + QA | 0.439 [0.32, 0.56] | 0.14 | 0.75 | 0.89 | 0.35 | 0.20 | 0.50 | 0.29 | 0.40 | 1.00 | 0.13/0.40 | 0.01 |
-| B2 hybrid + reranker + QA | 0.470 [0.35, 0.59] | 0.00 | 0.75 | 0.89 | 0.18 | 0.40 | 0.67 | 0.71 | 0.40 | 1.00 | 0.17/0.40 | 1.77 |
+| B2 hybrid + reranker + QA | 0.470 [0.35, 0.59] | 0.00 | 0.75 | 0.89 | 0.18 | 0.40 | 0.67 | 0.71 | 0.40 | 1.00 | 0.17/0.40 | 1.79 |
 | FULL (extractive) | 0.924 [0.86, 0.98] | 1.00 | 0.75 | 0.89 | 1.00 | 0.80 | 0.83 | 1.00 | 1.00 | 0.99 | 0.83/1.00 | 0.02 |
 | FULL - router | 0.485 [0.36, 0.61] | 0.14 | 0.75 | 0.89 | 0.47 | 0.20 | 0.50 | 0.43 | 0.40 | 1.00 | 0.15/0.40 | 0.03 |
-| FULL - multi-step | 0.924 [0.86, 0.98] | 1.00 | 0.75 | 0.89 | 1.00 | 0.80 | 0.83 | 1.00 | 1.00 | 0.99 | 0.83/1.00 | 0.02 |
+| FULL - multi-step | 0.924 [0.86, 0.98] | 1.00 | 0.75 | 0.89 | 1.00 | 0.80 | 0.83 | 1.00 | 1.00 | 0.99 | 0.83/1.00 | 0.03 |
 | FULL - XBRL look-up | 0.576 [0.45, 0.70] | 0.00 | 0.75 | 0.89 | 0.41 | 0.80 | 0.83 | 0.14 | 1.00 | 0.99 | 0.62/1.00 | 0.02 |
 | FULL - graph | 0.818 [0.73, 0.89] | 1.00 | 0.75 | 0.89 | 1.00 | 0.20 | 0.50 | 1.00 | 1.00 | 0.99 | 0.33/1.00 | 0.05 |
-| FULL + reranker | 0.924 [0.86, 0.98] | 1.00 | 0.75 | 0.89 | 1.00 | 0.80 | 0.83 | 1.00 | 1.00 | 0.99 | 0.83/1.00 | 1.33 |
+| FULL + reranker | 0.924 [0.86, 0.98] | 1.00 | 0.75 | 0.89 | 1.00 | 0.80 | 0.83 | 1.00 | 1.00 | 0.99 | 0.83/1.00 | 1.34 |
 | FULL - self-check | 0.939 [0.88, 0.98] | 1.00 | 1.00 | 0.89 | 1.00 | 0.80 | 0.83 | 1.00 | 1.00 | 1.00 | 1.00/1.00 | 0.02 |
-| FULL + generation (LLM) | 0.864 [0.79, 0.94] | 1.00 | 0.75 | 0.89 | 0.88 | 0.80 | 0.75 | 1.00 | 0.80 | 0.99 | 0.80/0.80 | 13.30 |
+| FULL + generation (LLM) | 0.848 [0.76, 0.92] | 1.00 | 0.75 | 0.89 | 0.82 | 0.80 | 0.75 | 1.00 | 0.80 | 0.99 | 0.80/0.80 | 8.44 |
 
 Full system: router accuracy 0.9836065573770492, evidence recall 0.9411764705882353, accuracy when confidence >= 0.6: 0.9322033898305084, below 0.6: 1.0.
 
@@ -109,7 +109,7 @@ Full system: router accuracy 0.9836065573770492, evidence recall 0.9411764705882
 | FULL vs FULL - graph | +0.106 [+0.015, +0.197] |
 | FULL vs FULL + reranker | +0.000 [+0.000, +0.000] |
 | FULL vs FULL - self-check | -0.015 [-0.045, +0.000] |
-| FULL vs FULL + generation (LLM) | +0.061 [+0.015, +0.121] |
+| FULL vs FULL + generation (LLM) | +0.076 [+0.015, +0.136] |
 
 Failure analysis: `reports/results/system_per_query.csv` (filter `correct = 0`).
 
@@ -143,4 +143,63 @@ Failure analysis: `reports/results/system_per_query.csv` (filter `correct = 0`).
 Dynamic int8 quantisation of the reranker: x1.44 faster, same top-1 for 67% of questions, rank correlation 0.963.
 
 Sizes (MB): database 530, bm25_index_file 9, bm25_in_memory 47, embeddings_in_db 69
+
+## 8. Design choices measured (Step 7b, requirement G)
+
+Chunk size (BM25 with company filter; silver questions):
+
+| unit size | units | words each | hit@1 | hit@10 | MRR@10 | found within 500 / 1000 / 2000 words | index MB |
+|---|---|---|---|---|---|---|---|
+| 0.5x stored size | 172116 | 69 | 0.055 [0.02, 0.09] | 0.175 [0.12, 0.23] | 0.082 [0.05, 0.12] | 0.148 / 0.235 / 0.268 | 46 |
+| 1x stored size | 88789 | 133 | 0.087 [0.05, 0.13] | 0.219 [0.16, 0.28] | 0.123 [0.08, 0.17] | 0.164 / 0.186 / 0.262 | 41 |
+| 2x stored size | 59096 | 201 | 0.098 [0.06, 0.14] | 0.262 [0.20, 0.33] | 0.139 [0.10, 0.18] | 0.148 / 0.191 / 0.262 | 35 |
+| 4x stored size | 45968 | 258 | 0.115 [0.07, 0.16] | 0.306 [0.24, 0.37] | 0.162 [0.12, 0.21] | 0.153 / 0.213 / 0.240 | 32 |
+
+Embedding model (ranking the same candidate pools):
+
+| model | hit@1 | MRR@10 | chunks/s | dimensions | hours for the corpus |
+|---|---|---|---|---|---|
+| BAAI/bge-small-en-v1.5 (in use) | 0.320 [0.23, 0.41] | 0.416 [0.33, 0.50] | 14.0 | 384 | 1.80 |
+| sentence-transformers/all-MiniLM-L6-v2 | 0.220 [0.14, 0.30] | 0.314 [0.24, 0.39] | 29.7 | 384 | 0.84 |
+| sentence-transformers/static-retrieval-mrl-en-v1 | 0.070 [0.03, 0.12] | 0.113 [0.07, 0.17] | 1472.8 | 1024 | 0.02 |
+
+Context length, extractive QA:
+
+| passages read | answer correct | figure in the context | median ms |
+|---|---|---|---|
+| 1 passages | 0.175 | 0.425 | 210 |
+| 2 passages | 0.175 | 0.500 | 432 |
+| 4 passages | 0.125 | 0.625 | 965 |
+| 8 passages | 0.125 | 0.725 | 1946 |
+
+Context length, generator:
+
+| passages given | answer correct | prompt tokens | median seconds |
+|---|---|---|---|
+| 1 passages | 0.000 | 320 | 7.2 |
+| 3 passages | 0.000 | 777 | 8.6 |
+| 6 passages | 0.000 | 1517 | 13.8 |
+
+Model size, rerankers of one family:
+
+| reranker | parameters | hit@1 | MRR@10 | median ms |
+|---|---|---|---|---|
+| no reranker (hybrid order) | 0.0M | 0.425 [0.28, 0.57] | 0.520 [0.39, 0.65] | 0 |
+| cross-encoder/ms-marco-TinyBERT-L2-v2 | 4.4M | 0.200 [0.07, 0.33] | 0.324 [0.21, 0.45] | 120 |
+| cross-encoder/ms-marco-MiniLM-L6-v2 | 22.7M | 0.225 [0.10, 0.38] | 0.362 [0.25, 0.49] | 1607 |
+| cross-encoder/ms-marco-MiniLM-L12-v2 | 33.4M | 0.250 [0.12, 0.40] | 0.403 [0.30, 0.53] | 3192 |
+
+## 9. Independent test of the self-check (requirement F)
+
+360 claims built from XBRL facts and the filing sentences that state them: 60 true, the rest broken in one known way.
+
+| verifier | parameters | true claims accepted | wrong claims rejected (recall) [95% CI] | precision | F1 | wrong_number | wrong_company | wrong_period | negated | added_detail | ms/claim |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| lexical overlap (no model) | - | 0.88 | 0.560 [0.50, 0.62] | 0.96 | 0.71 | 1.00 | 0.75 | 0.12 | 0.12 | 0.82 | 0 |
+| cross-encoder/nli-distilroberta-base (in use) | 82M | 0.02 | 1.000 [1.00, 1.00] | 0.84 | 0.91 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 101 |
+| cross-encoder/nli-distilroberta-base (in use) + source header | 82M | 0.92 | 0.903 [0.87, 0.93] | 0.98 | 0.94 | 1.00 | 0.93 | 0.60 | 0.98 | 1.00 | 101 |
+| cross-encoder/nli-deberta-v3-xsmall | 71M | 0.03 | 0.990 [0.98, 1.00] | 0.84 | 0.91 | 1.00 | 1.00 | 0.98 | 0.97 | 1.00 | 76 |
+| cross-encoder/nli-deberta-v3-xsmall + source header | 71M | 0.90 | 0.917 [0.88, 0.95] | 0.98 | 0.95 | 1.00 | 0.85 | 0.80 | 0.93 | 1.00 | 84 |
+| cross-encoder/nli-deberta-v3-base | 184M | 0.02 | 1.000 [1.00, 1.00] | 0.84 | 0.91 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 226 |
+| cross-encoder/nli-deberta-v3-base + source header | 184M | 0.90 | 0.967 [0.95, 0.99] | 0.98 | 0.97 | 1.00 | 1.00 | 0.83 | 1.00 | 1.00 | 258 |
 

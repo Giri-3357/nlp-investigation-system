@@ -25,3 +25,7 @@ sentence-transformers>=5.0
 transformers>=4.50
 peft>=0.12                    # LoRA fine-tuning
 psutil>=5.9                   # memory measurement
+
+# Dashboard (app.py)
+streamlit>=1.40
+plotly>=5.20

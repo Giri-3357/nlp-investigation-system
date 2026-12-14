@@ -32,8 +32,9 @@ def run(engine, gold, factbook, store, configs, log=print):
         log(f"  {len(unavailable)} question(s) skipped, expected answer not available: {', '.join(unavailable)}")
     gold = [g for g in gold if expected[g["qid"]].available]
     results = {}
+    base = dict(engine.opt)   # the engine's own settings (e.g. nli_context) stay unless a configuration changes them
     for name, opts in configs:
-        engine.opt = dict(DEFAULTS, **opts)
+        engine.opt = {**base, **DEFAULTS, **opts}
         if opts.get("generate") and engine.llm is None:
             log(f"  skip {name}: no generator model")
             continue
@@ -52,7 +53,7 @@ def run(engine, gold, factbook, store, configs, log=print):
         log(f"  {name:<30} accuracy {s['accuracy'][0]:.3f} [{s['accuracy'][1]:.2f}, {s['accuracy'][2]:.2f}]  "
             f"faithful {s['faithfulness']:.2f}  abstain P/R {s['abstain_precision']:.2f}/{s['abstain_recall']:.2f}  "
             f"{s['median_seconds']:.2f} s/question")
-    engine.opt = dict(DEFAULTS)
+    engine.opt = {**base, **DEFAULTS}
     return results
 
 

@@ -4,26 +4,39 @@
   "text_vs_xbrl": {
     "compared": 4552,
     "consistent": 845,
-    "mismatch": 3187,
     "basis_difference": 520,
+    "unit_difference": 3,
+    "entity_difference": 14,
+    "period_difference": 363,
+    "scope_difference": 792,
+    "mismatch": 2015,
     "by_metric": {
       "revenue": {
         "unit_mismatch": 784,
-        "mismatch": 1259,
+        "mismatch": 513,
         "consistent": 292,
-        "basis_difference": 107
+        "scope_difference": 571,
+        "period_difference": 170,
+        "basis_difference": 107,
+        "entity_difference": 5
       },
       "rd_expense": {
-        "mismatch": 144,
+        "mismatch": 113,
         "basis_difference": 3,
         "unit_mismatch": 63,
-        "consistent": 19
+        "scope_difference": 29,
+        "consistent": 19,
+        "period_difference": 2
       },
       "net_income": {
         "consistent": 116,
-        "mismatch": 248,
+        "mismatch": 209,
         "basis_difference": 76,
-        "unit_mismatch": 9
+        "unit_difference": 1,
+        "unit_mismatch": 9,
+        "scope_difference": 1,
+        "period_difference": 32,
+        "entity_difference": 5
       },
       "cash": {
         "mismatch": 153,
@@ -31,38 +44,50 @@
         "consistent": 22
       },
       "operating_income": {
-        "mismatch": 604,
+        "mismatch": 473,
+        "period_difference": 18,
         "consistent": 59,
+        "scope_difference": 111,
         "basis_difference": 39,
-        "unit_mismatch": 183
+        "unit_difference": 1,
+        "unit_mismatch": 183,
+        "entity_difference": 1
       },
       "capex": {
         "unit_mismatch": 13,
-        "mismatch": 94,
+        "mismatch": 87,
         "consistent": 56,
-        "basis_difference": 12
+        "basis_difference": 12,
+        "period_difference": 7
       },
       "inventory": {
-        "mismatch": 332,
+        "mismatch": 192,
         "unit_mismatch": 8,
-        "consistent": 34
+        "consistent": 34,
+        "scope_difference": 44,
+        "period_difference": 95,
+        "unit_difference": 1
       },
       "gross_margin": {
         "unit_mismatch": 203,
-        "mismatch": 138,
+        "scope_difference": 16,
         "consistent": 128,
-        "basis_difference": 187
+        "mismatch": 87,
+        "basis_difference": 187,
+        "period_difference": 35
       },
       "operating_cash_flow": {
         "consistent": 66,
-        "mismatch": 37,
-        "basis_difference": 6
+        "mismatch": 35,
+        "basis_difference": 6,
+        "scope_difference": 2
       },
       "eps_diluted": {
-        "mismatch": 105,
+        "mismatch": 104,
         "basis_difference": 88,
         "consistent": 29,
-        "unit_mismatch": 1
+        "unit_mismatch": 1,
+        "period_difference": 1
       },
       "gross_profit": {
         "basis_difference": 2,
@@ -71,8 +96,11 @@
         "unit_mismatch": 26
       },
       "operating_expenses": {
-        "mismatch": 59,
+        "mismatch": 35,
+        "scope_difference": 18,
         "consistent": 5,
+        "entity_difference": 3,
+        "period_difference": 3,
         "unit_mismatch": 1
       }
     }

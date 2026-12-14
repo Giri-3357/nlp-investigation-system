@@ -1,0 +1,361 @@
+﻿fact,error,claim,cited passage,rejected: lexical overlap (no model),rejected: cross-encoder/nli-distilroberta-base (in use),rejected: cross-encoder/nli-distilroberta-base (in use) + source header,rejected: cross-encoder/nli-deberta-v3-xsmall,rejected: cross-encoder/nli-deberta-v3-xsmall + source header,rejected: cross-encoder/nli-deberta-v3-base,rejected: cross-encoder/nli-deberta-v3-base + source header,entailment: cross-encoder/nli-distilroberta-base (in use),entailment: cross-encoder/nli-distilroberta-base (in use) + source header,entailment: cross-encoder/nli-deberta-v3-xsmall,entailment: cross-encoder/nli-deberta-v3-xsmall + source header,entailment: cross-encoder/nli-deberta-v3-base,entailment: cross-encoder/nli-deberta-v3-base + source header
+S001,none,"Analog Devices's research and development expenses was $1,660,194 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.008,0.935,0.003,0.885,0.0,0.998
+S001,wrong_number,"Analog Devices's research and development expenses was $2,075,242 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S001,wrong_company,"Dell's research and development expenses was $1,660,194 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.018,0.032,0.021,0.038,0.001,0.002
+S001,wrong_period,"Analog Devices's research and development expenses was $1,660,194 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.006,0.917,0.003,0.705,0.0,0.994
+S001,negated,"Analog Devices's research and development expenses was not $1,660,194 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.01,0.017,0.03,0.003,0.012,0.0
+S001,added_detail,"Analog Devices's research and development expenses was $1,660,194 in fiscal 2023, mainly because of a one-time licensing gain.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.002,0.001,0.001,0.0,0.0
+S002,none,"AMD's net income was $1,320 in fiscal 2022.",[ADVANCED MICRO DEVICES INC | 10-K | FY2022 | Part II Item 8],1,1,0,1,0,1,0,0.001,0.93,0.001,0.988,0.0,0.998
+S002,wrong_number,"AMD's net income was $1,056 in fiscal 2022.",[ADVANCED MICRO DEVICES INC | 10-K | FY2022 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S002,wrong_company,"Micron's net income was $1,320 in fiscal 2022.",[ADVANCED MICRO DEVICES INC | 10-K | FY2022 | Part II Item 8],1,1,1,1,0,1,1,0.001,0.452,0.002,0.856,0.0,0.007
+S002,wrong_period,"AMD's net income was $1,320 in fiscal 2021.",[ADVANCED MICRO DEVICES INC | 10-K | FY2022 | Part II Item 8],1,1,0,1,1,1,1,0.001,0.901,0.001,0.012,0.0,0.066
+S002,negated,"AMD's net income was not $1,320 in fiscal 2022.",[ADVANCED MICRO DEVICES INC | 10-K | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.017,0.001,0.001,0.0,0.0
+S002,added_detail,"AMD's net income was $1,320 in fiscal 2022, mainly because of a one-time licensing gain.",[ADVANCED MICRO DEVICES INC | 10-K | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.001,0.001,0.0,0.0,0.0
+S004,none,Texas Instruments's gross profit was $11.02 billion in fiscal 2023.,[TEXAS INSTRUMENTS INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.992,0.01,0.994,0.002,0.999
+S004,wrong_number,Texas Instruments's gross profit was $8.82 billion in fiscal 2023.,[TEXAS INSTRUMENTS INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S004,wrong_company,Qualcomm's gross profit was $11.02 billion in fiscal 2023.,[TEXAS INSTRUMENTS INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.401,0.373,0.015,0.118,0.001,0.003
+S004,wrong_period,Texas Instruments's gross profit was $11.02 billion in fiscal 2022.,[TEXAS INSTRUMENTS INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.886,0.009,0.816,0.003,0.93
+S004,negated,Texas Instruments's gross profit was not $11.02 billion in fiscal 2023.,[TEXAS INSTRUMENTS INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,1,1,1,0.007,0.927,0.078,0.017,0.007,0.014
+S004,added_detail,"Texas Instruments's gross profit was $11.02 billion in fiscal 2023, mainly because of a one-time licensing gain.",[TEXAS INSTRUMENTS INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.022,0.002,0.002,0.001,0.0
+S005,none,"KLA's net income was $2,761,896 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.012,0.967,0.001,0.995,0.0,0.998
+S005,wrong_number,"KLA's net income was $2,209,517 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S005,wrong_company,"Applied Materials's net income was $2,761,896 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.021,0.264,0.002,0.103,0.001,0.002
+S005,wrong_period,"KLA's net income was $2,761,896 in fiscal 2023.",[KLA CORP | 10-K | FY2024 | Part II Item 7],0,1,0,1,1,1,1,0.004,0.62,0.001,0.023,0.0,0.114
+S005,negated,"KLA's net income was not $2,761,896 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.01,0.016,0.002,0.001,0.0,0.0
+S005,added_detail,"KLA's net income was $2,761,896 in fiscal 2024, mainly because of a one-time licensing gain.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.0,0.0,0.0,0.0
+S006,none,"Broadcom's gross profit was $22,095 in fiscal 2022.",[Broadcom Inc. | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.002,0.89,0.001,0.979,0.0,0.994
+S006,wrong_number,"Broadcom's gross profit was $27,619 in fiscal 2022.",[Broadcom Inc. | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S006,wrong_company,"NVIDIA's gross profit was $22,095 in fiscal 2022.",[Broadcom Inc. | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.004,0.001,0.02,0.0,0.001
+S006,wrong_period,"Broadcom's gross profit was $22,095 in fiscal 2021.",[Broadcom Inc. | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.002,0.251,0.001,0.018,0.0,0.044
+S006,negated,"Broadcom's gross profit was not $22,095 in fiscal 2022.",[Broadcom Inc. | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.07,0.001,0.002,0.0,0.0
+S006,added_detail,"Broadcom's gross profit was $22,095 in fiscal 2022, driven by record demand in Japan.",[Broadcom Inc. | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.0,0.0,0.0,0.0
+S007,none,"Texas Instruments's gross profit was $9,269 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,0,1,0,1,0,0.002,0.936,0.001,0.994,0.001,0.998
+S007,wrong_number,"Texas Instruments's gross profit was $7,415 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],1,1,1,1,1,1,1,,,,,,
+S007,wrong_company,"HP's gross profit was $9,269 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,1,1,1,1,1,0.003,0.334,0.001,0.027,0.001,0.009
+S007,wrong_period,"Texas Instruments's gross profit was $9,269 in fiscal 2019.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,1,1,1,1,1,0.002,0.121,0.002,0.032,0.001,0.006
+S007,negated,"Texas Instruments's gross profit was not $9,269 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,1,1,1,1,1,0.004,0.024,0.002,0.002,0.0,0.0
+S007,added_detail,"Texas Instruments's gross profit was $9,269 in fiscal 2020, driven by record demand in Japan.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],1,1,1,1,1,1,1,0.001,0.001,0.0,0.001,0.0,0.0
+S008,none,"HP's net income was $2,775 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.003,0.966,0.001,0.994,0.0,0.999
+S008,wrong_number,"HP's net income was $2,220 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S008,wrong_company,"Broadcom's net income was $2,775 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.053,0.001,0.011,0.001,0.001
+S008,wrong_period,"HP's net income was $2,775 in fiscal 2023.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.003,0.262,0.001,0.053,0.0,0.043
+S008,negated,"HP's net income was not $2,775 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.06,0.068,0.218,0.003,0.186
+S008,added_detail,"HP's net income was $2,775 in fiscal 2024, driven by record demand in Japan.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S009,none,"Dell's operating income was $5,211 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.006,0.97,0.002,0.994,0.0,0.998
+S009,wrong_number,"Dell's operating income was $6,514 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S009,wrong_company,"Texas Instruments's operating income was $5,211 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.003,0.001,0.0,0.0,0.0
+S009,wrong_period,"Dell's operating income was $5,211 in fiscal 2023.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 7],0,1,0,1,1,1,1,0.003,0.744,0.002,0.092,0.0,0.028
+S009,negated,"Dell's operating income was not $5,211 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.009,0.086,0.004,0.003,0.0,0.0
+S009,added_detail,"Dell's operating income was $5,211 in fiscal 2024, after the sale of its headquarters building.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S010,none,"Dell's research and development expenses was $2,801 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 8],0,1,0,1,0,1,0,0.003,0.884,0.004,0.96,0.0,0.997
+S010,wrong_number,"Dell's research and development expenses was $3,501 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S010,wrong_company,"NVIDIA's research and development expenses was $2,801 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.005,0.002,0.042,0.0,0.004
+S010,wrong_period,"Dell's research and development expenses was $2,801 in fiscal 2023.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 8],0,1,0,1,1,1,1,0.003,0.589,0.004,0.07,0.0,0.021
+S010,negated,"Dell's research and development expenses was not $2,801 in fiscal 2024.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.008,0.032,0.002,0.001,0.0,0.0
+S010,added_detail,"Dell's research and development expenses was $2,801 in fiscal 2024, mainly because of a one-time licensing gain.",[Dell Technologies Inc. | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S011,none,"HP's revenue was $63,487 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.496,0.001,0.018,0.0,0.013
+S011,wrong_number,"HP's revenue was $79,359 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S011,wrong_company,"Qualcomm's revenue was $63,487 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.048,0.001,0.003,0.0,0.0
+S011,wrong_period,"HP's revenue was $63,487 in fiscal 2020.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.047,0.001,0.035,0.0,0.002
+S011,negated,"HP's revenue was not $63,487 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.004,0.161,0.004,0.133,0.0,0.001
+S011,added_detail,"HP's revenue was $63,487 in fiscal 2021, helped by lower tax rates in Ireland.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.001,0.0,0.001,0.0,0.001
+S012,none,"Applied Materials's net income was $6,525 in fiscal 2022.",[APPLIED MATERIALS INC /DE | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.978,0.002,0.996,0.0,0.998
+S012,wrong_number,"Applied Materials's net income was $5,220 in fiscal 2022.",[APPLIED MATERIALS INC /DE | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S012,wrong_company,"Texas Instruments's net income was $6,525 in fiscal 2022.",[APPLIED MATERIALS INC /DE | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.004,0.001,0.002,0.0,0.002
+S012,wrong_period,"Applied Materials's net income was $6,525 in fiscal 2021.",[APPLIED MATERIALS INC /DE | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.104,0.001,0.011,0.0,0.034
+S012,negated,"Applied Materials's net income was not $6,525 in fiscal 2022.",[APPLIED MATERIALS INC /DE | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.006,0.049,0.001,0.001,0.0,0.0
+S012,added_detail,"Applied Materials's net income was $6,525 in fiscal 2022, after the sale of its headquarters building.",[APPLIED MATERIALS INC /DE | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S013,none,"Analog Devices's revenue was $12,305,539 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.989,0.002,0.996,0.0,0.998
+S013,wrong_number,"Analog Devices's revenue was $15,381,924 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S013,wrong_company,"Qualcomm's revenue was $12,305,539 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,0,1,1,0.005,0.066,0.005,0.668,0.001,0.001
+S013,wrong_period,"Analog Devices's revenue was $12,305,539 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.954,0.002,0.969,0.0,0.985
+S013,negated,"Analog Devices's revenue was not $12,305,539 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.018,0.026,0.179,0.003,0.007,0.0
+S013,added_detail,"Analog Devices's revenue was $12,305,539 in fiscal 2023, helped by lower tax rates in Ireland.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S014,none,"Analog Devices's gross profit was $4,525,012 in fiscal 2021.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,0,1,0,1,0,0.002,0.829,0.001,0.981,0.0,0.996
+S014,wrong_number,"Analog Devices's gross profit was $5,656,265 in fiscal 2021.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S014,wrong_company,"Intel's gross profit was $4,525,012 in fiscal 2021.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.033,0.001,0.279,0.0,0.002
+S014,wrong_period,"Analog Devices's gross profit was $4,525,012 in fiscal 2020.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.317,0.001,0.027,0.0,0.01
+S014,negated,"Analog Devices's gross profit was not $4,525,012 in fiscal 2021.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.006,0.047,0.002,0.002,0.0,0.001
+S014,added_detail,"Analog Devices's gross profit was $4,525,012 in fiscal 2021, driven by record demand in Japan.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.002,0.0,0.001,0.0,0.0
+S015,none,"HP's research and development expenses was $1,907 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.051,0.003,0.023,0.0,0.043
+S015,wrong_number,"HP's research and development expenses was $2,384 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S015,wrong_company,"Dell's research and development expenses was $1,907 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.007,0.027,0.003,0.005,0.0,0.001
+S015,wrong_period,"HP's research and development expenses was $1,907 in fiscal 2020.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.036,0.003,0.037,0.0,0.007
+S015,negated,"HP's research and development expenses was not $1,907 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.007,0.076,0.002,0.11,0.0,0.001
+S015,added_detail,"HP's research and development expenses was $1,907 in fiscal 2021, after the sale of its headquarters building.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.001,0.002,0.002,0.008,0.0,0.0
+S016,none,Broadcom's diluted earnings per share was $26.53 in fiscal 2022.,[Broadcom Inc. | 8-K EX-99.1 | filed 2022-12-08 | EX-99.1],0,1,0,1,0,1,0,0.002,0.81,0.002,0.985,0.0,0.997
+S016,wrong_number,Broadcom's diluted earnings per share was $21.22 in fiscal 2022.,[Broadcom Inc. | 8-K EX-99.1 | filed 2022-12-08 | EX-99.1],1,1,1,1,1,1,1,,,,,,
+S016,wrong_company,Lam Research's diluted earnings per share was $26.53 in fiscal 2022.,[Broadcom Inc. | 8-K EX-99.1 | filed 2022-12-08 | EX-99.1],1,1,1,1,1,1,1,0.004,0.434,0.006,0.296,0.0,0.003
+S016,wrong_period,Broadcom's diluted earnings per share was $26.53 in fiscal 2021.,[Broadcom Inc. | 8-K EX-99.1 | filed 2022-12-08 | EX-99.1],0,1,1,1,1,1,1,0.003,0.28,0.001,0.016,0.001,0.004
+S016,negated,Broadcom's diluted earnings per share was not $26.53 in fiscal 2022.,[Broadcom Inc. | 8-K EX-99.1 | filed 2022-12-08 | EX-99.1],0,1,1,1,1,1,1,0.014,0.115,0.039,0.363,0.011,0.038
+S016,added_detail,"Broadcom's diluted earnings per share was $26.53 in fiscal 2022, after the sale of its headquarters building.",[Broadcom Inc. | 8-K EX-99.1 | filed 2022-12-08 | EX-99.1],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S017,none,"Apple's gross profit was $152,836 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,0,1,0,1,0,0.002,0.947,0.001,0.983,0.0,0.998
+S017,wrong_number,"Apple's gross profit was $191,045 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S017,wrong_company,"Micron's gross profit was $152,836 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.003,0.001,0.006,0.0,0.0
+S017,wrong_period,"Apple's gross profit was $152,836 in fiscal 2020.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.07,0.001,0.039,0.0,0.003
+S017,negated,"Apple's gross profit was not $152,836 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.003,0.028,0.122,0.073,0.009,0.008
+S017,added_detail,"Apple's gross profit was $152,836 in fiscal 2021, mainly because of a one-time licensing gain.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.0,0.0,0.0,0.0
+S018,none,"HP's operating income was $3,818 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.008,0.792,0.001,0.994,0.0,0.998
+S018,wrong_number,"HP's operating income was $3,054 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S018,wrong_company,"Broadcom's operating income was $3,818 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.005,0.027,0.001,0.021,0.001,0.004
+S018,wrong_period,"HP's operating income was $3,818 in fiscal 2023.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.216,0.001,0.055,0.0,0.102
+S018,negated,"HP's operating income was not $3,818 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.016,0.066,0.097,0.132,0.003,0.188
+S018,added_detail,"HP's operating income was $3,818 in fiscal 2024, mainly because of a one-time licensing gain.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.002,0.0,0.001,0.0,0.0
+S019,none,"Intel's net income was $19,868 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],0,1,0,1,0,1,0,0.003,0.986,0.001,0.995,0.0,0.998
+S019,wrong_number,"Intel's net income was $24,835 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,,,,,,
+S019,wrong_company,"Lam Research's net income was $19,868 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.004,0.07,0.001,0.003,0.0,0.001
+S019,wrong_period,"Intel's net income was $19,868 in fiscal 2020.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],0,1,1,1,1,1,1,0.002,0.036,0.002,0.019,0.0,0.017
+S019,negated,"Intel's net income was not $19,868 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],0,1,1,1,1,1,1,0.004,0.063,0.001,0.001,0.0,0.0
+S019,added_detail,"Intel's net income was $19,868 in fiscal 2021, helped by lower tax rates in Ireland.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S020,none,Intel's research and development expenses was $17.5 billion in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Front matter],1,1,0,1,0,1,0,0.006,0.856,0.002,0.917,0.001,0.997
+S020,wrong_number,Intel's research and development expenses was $21.9 billion in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Front matter],1,1,1,1,1,1,1,,,,,,
+S020,wrong_company,Dell's research and development expenses was $17.5 billion in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Front matter],1,1,0,1,1,1,1,0.005,0.885,0.002,0.038,0.001,0.002
+S020,wrong_period,Intel's research and development expenses was $17.5 billion in fiscal 2021.,[INTEL CORP | 10-K | FY2022 | Front matter],1,1,1,1,1,1,1,0.007,0.193,0.002,0.006,0.001,0.004
+S020,negated,Intel's research and development expenses was not $17.5 billion in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Front matter],1,1,1,1,1,1,1,0.006,0.017,0.016,0.009,0.001,0.0
+S020,added_detail,"Intel's research and development expenses was $17.5 billion in fiscal 2022, helped by lower tax rates in Ireland.",[INTEL CORP | 10-K | FY2022 | Front matter],1,1,1,1,1,1,1,0.002,0.002,0.001,0.004,0.0,0.0
+S021,none,"Texas Instruments's research and development expenses was $1,959 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,0,1,0,1,0,0.003,0.923,0.005,0.971,0.001,0.996
+S021,wrong_number,"Texas Instruments's research and development expenses was $2,449 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S021,wrong_company,"Lam Research's research and development expenses was $1,959 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],1,1,0,1,0,1,1,0.011,0.665,0.011,0.96,0.001,0.003
+S021,wrong_period,"Texas Instruments's research and development expenses was $1,959 in fiscal 2023.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,0,1,1,1,1,0.002,0.805,0.005,0.057,0.001,0.06
+S021,negated,"Texas Instruments's research and development expenses was not $1,959 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.007,0.022,0.002,0.003,0.0,0.0
+S021,added_detail,"Texas Instruments's research and development expenses was $1,959 in fiscal 2024, after the sale of its headquarters building.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.001,0.002,0.002,0.0,0.0
+S022,none,"Lam Research's revenue was $17,428,516 in fiscal 2023.",[LAM RESEARCH CORP | 10-K | FY2023 | Part II Item 8],0,1,0,1,0,1,0,0.002,0.964,0.002,0.994,0.0,0.997
+S022,wrong_number,"Lam Research's revenue was $21,785,645 in fiscal 2023.",[LAM RESEARCH CORP | 10-K | FY2023 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S022,wrong_company,"Applied Materials's revenue was $17,428,516 in fiscal 2023.",[LAM RESEARCH CORP | 10-K | FY2023 | Part II Item 8],1,1,0,1,0,1,1,0.004,0.529,0.003,0.568,0.0,0.053
+S022,wrong_period,"Lam Research's revenue was $17,428,516 in fiscal 2022.",[LAM RESEARCH CORP | 10-K | FY2023 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.202,0.002,0.019,0.0,0.006
+S022,negated,"Lam Research's revenue was not $17,428,516 in fiscal 2023.",[LAM RESEARCH CORP | 10-K | FY2023 | Part II Item 8],0,1,1,1,1,1,1,0.005,0.021,0.09,0.042,0.034,0.027
+S022,added_detail,"Lam Research's revenue was $17,428,516 in fiscal 2023, mainly because of a one-time licensing gain.",[LAM RESEARCH CORP | 10-K | FY2023 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.001,0.001,0.0,0.0,0.0
+S023,none,"Lam Research's revenue was $14,905,386 in fiscal 2024.",[LAM RESEARCH CORP | 10-K | FY2024 | Part II Item 8],0,1,0,1,0,1,0,0.003,0.963,0.002,0.994,0.001,0.998
+S023,wrong_number,"Lam Research's revenue was $11,924,309 in fiscal 2024.",[LAM RESEARCH CORP | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S023,wrong_company,"Marvell's revenue was $14,905,386 in fiscal 2024.",[LAM RESEARCH CORP | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.037,0.002,0.076,0.001,0.007
+S023,wrong_period,"Lam Research's revenue was $14,905,386 in fiscal 2023.",[LAM RESEARCH CORP | 10-K | FY2024 | Part II Item 8],0,1,0,1,1,1,1,0.002,0.613,0.001,0.041,0.001,0.038
+S023,negated,"Lam Research's revenue was not $14,905,386 in fiscal 2024.",[LAM RESEARCH CORP | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.007,0.017,0.173,0.053,0.046,0.044
+S023,added_detail,"Lam Research's revenue was $14,905,386 in fiscal 2024, mainly because of a one-time licensing gain.",[LAM RESEARCH CORP | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.002,0.001,0.0,0.0,0.0
+S025,none,"Applied Materials's net income was $7,177 in fiscal 2024.",[APPLIED MATERIALS INC /DE | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.005,0.984,0.002,0.996,0.0,0.998
+S025,wrong_number,"Applied Materials's net income was $8,971 in fiscal 2024.",[APPLIED MATERIALS INC /DE | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S025,wrong_company,"NVIDIA's net income was $7,177 in fiscal 2024.",[APPLIED MATERIALS INC /DE | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.01,0.001,0.082,0.0,0.009
+S025,wrong_period,"Applied Materials's net income was $7,177 in fiscal 2023.",[APPLIED MATERIALS INC /DE | 10-K | FY2024 | Part II Item 7],0,1,0,1,1,1,1,0.003,0.536,0.002,0.035,0.0,0.04
+S025,negated,"Applied Materials's net income was not $7,177 in fiscal 2024.",[APPLIED MATERIALS INC /DE | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.011,0.022,0.001,0.001,0.0,0.0
+S025,added_detail,"Applied Materials's net income was $7,177 in fiscal 2024, mainly because of a one-time licensing gain.",[APPLIED MATERIALS INC /DE | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.001,0.001,0.0,0.0,0.0
+S026,none,Intel's revenue was $54.2 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2023 | Front matter],0,1,0,1,0,1,0,0.007,0.985,0.015,0.995,0.003,0.999
+S026,wrong_number,Intel's revenue was $67.8 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2023 | Front matter],1,1,1,1,1,1,1,,,,,,
+S026,wrong_company,Analog Devices's revenue was $54.2 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2023 | Front matter],1,1,1,1,1,1,1,0.022,0.192,0.006,0.004,0.01,0.013
+S026,wrong_period,Intel's revenue was $54.2 billion in fiscal 2022.,[INTEL CORP | 10-K | FY2023 | Front matter],0,1,0,1,0,1,1,0.009,0.953,0.02,0.981,0.005,0.341
+S026,negated,Intel's revenue was not $54.2 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2023 | Front matter],0,1,1,1,1,1,1,0.027,0.318,0.004,0.008,0.007,0.0
+S026,added_detail,"Intel's revenue was $54.2 billion in fiscal 2023, after the sale of its headquarters building.",[INTEL CORP | 10-K | FY2023 | Front matter],1,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S028,none,"Intel's gross profit was $43,815 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,0,1,0,1,0,0.003,0.828,0.001,0.96,0.0,0.995
+S028,wrong_number,"Intel's gross profit was $35,052 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.002,0.21,0.002,0.235,0.0,0.003
+S028,wrong_company,"HP's gross profit was $43,815 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.004,0.051,0.001,0.008,0.001,0.006
+S028,wrong_period,"Intel's gross profit was $43,815 in fiscal 2020.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.003,0.05,0.001,0.02,0.0,0.031
+S028,negated,"Intel's gross profit was not $43,815 in fiscal 2021.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.006,0.159,0.002,0.006,0.0,0.0
+S028,added_detail,"Intel's gross profit was $43,815 in fiscal 2021, after the sale of its headquarters building.",[INTEL CORP | 10-K | FY2021 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.001,0.002,0.001,0.002,0.0,0.0
+S029,none,"Texas Instruments's net income was $5,595 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,0,1,0,1,0,0.001,0.97,0.001,0.995,0.001,0.998
+S029,wrong_number,"Texas Instruments's net income was $4,476 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],1,1,1,1,1,1,1,,,,,,
+S029,wrong_company,"Qualcomm's net income was $5,595 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],1,1,1,1,1,1,1,0.002,0.281,0.002,0.239,0.0,0.004
+S029,wrong_period,"Texas Instruments's net income was $5,595 in fiscal 2019.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,1,1,1,1,1,0.001,0.038,0.002,0.021,0.001,0.003
+S029,negated,"Texas Instruments's net income was not $5,595 in fiscal 2020.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],0,1,1,1,1,1,1,0.003,0.026,0.002,0.001,0.0,0.0
+S029,added_detail,"Texas Instruments's net income was $5,595 in fiscal 2020, mainly because of a one-time licensing gain.",[TEXAS INSTRUMENTS INC | 10-K | FY2020 | Part II Item 6],1,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S030,none,"Micron's revenue was $30,758 in fiscal 2022.",[MICRON TECHNOLOGY INC | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.007,0.98,0.003,0.996,0.002,0.998
+S030,wrong_number,"Micron's revenue was $38,448 in fiscal 2022.",[MICRON TECHNOLOGY INC | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S030,wrong_company,"Applied Materials's revenue was $30,758 in fiscal 2022.",[MICRON TECHNOLOGY INC | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.02,0.343,0.002,0.049,0.001,0.001
+S030,wrong_period,"Micron's revenue was $30,758 in fiscal 2021.",[MICRON TECHNOLOGY INC | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,1,0.007,0.972,0.003,0.741,0.002,0.03
+S030,negated,"Micron's revenue was not $30,758 in fiscal 2022.",[MICRON TECHNOLOGY INC | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.011,0.012,0.001,0.001,0.0,0.0
+S030,added_detail,"Micron's revenue was $30,758 in fiscal 2022, after the sale of its headquarters building.",[MICRON TECHNOLOGY INC | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S031,none,Intel's revenue was $79.0 billion in fiscal 2021.,[INTEL CORP | 10-K | FY2021 | Front matter],0,1,0,1,0,1,0,0.002,0.99,0.004,0.995,0.001,0.998
+S031,wrong_number,Intel's revenue was $98.8 billion in fiscal 2021.,[INTEL CORP | 10-K | FY2021 | Front matter],1,1,1,1,1,1,1,,,,,,
+S031,wrong_company,Micron's revenue was $79.0 billion in fiscal 2021.,[INTEL CORP | 10-K | FY2021 | Front matter],1,1,1,1,1,1,1,0.002,0.045,0.003,0.008,0.002,0.008
+S031,wrong_period,Intel's revenue was $79.0 billion in fiscal 2020.,[INTEL CORP | 10-K | FY2021 | Front matter],0,1,1,1,1,1,1,0.002,0.029,0.004,0.046,0.001,0.006
+S031,negated,Intel's revenue was not $79.0 billion in fiscal 2021.,[INTEL CORP | 10-K | FY2021 | Front matter],0,1,1,1,1,1,1,0.004,0.007,0.02,0.007,0.001,0.0
+S031,added_detail,"Intel's revenue was $79.0 billion in fiscal 2021, mainly because of a one-time licensing gain.",[INTEL CORP | 10-K | FY2021 | Front matter],1,1,1,1,1,1,1,0.002,0.002,0.002,0.004,0.0,0.0
+S032,none,"Analog Devices's revenue was $9,427,157 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.007,0.987,0.002,0.996,0.001,0.998
+S032,wrong_number,"Analog Devices's revenue was $11,783,946 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S032,wrong_company,"NVIDIA's revenue was $9,427,157 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,0,1,1,0.003,0.015,0.005,0.631,0.001,0.0
+S032,wrong_period,"Analog Devices's revenue was $9,427,157 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.009,0.968,0.002,0.994,0.001,0.992
+S032,negated,"Analog Devices's revenue was not $9,427,157 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.017,0.007,0.378,0.003,0.008,0.0
+S032,added_detail,"Analog Devices's revenue was $9,427,157 in fiscal 2024, helped by lower tax rates in Ireland.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S033,none,Texas Instruments's diluted earnings per share was $8.26 in fiscal 2021.,[TEXAS INSTRUMENTS INC | 8-K EX-99 | filed 2022-01-25 | EX-99],0,1,0,1,1,1,1,0.002,0.689,0.001,0.039,0.0,0.005
+S033,wrong_number,Texas Instruments's diluted earnings per share was $10.32 in fiscal 2021.,[TEXAS INSTRUMENTS INC | 8-K EX-99 | filed 2022-01-25 | EX-99],1,1,1,1,1,1,1,,,,,,
+S033,wrong_company,NVIDIA's diluted earnings per share was $8.26 in fiscal 2021.,[TEXAS INSTRUMENTS INC | 8-K EX-99 | filed 2022-01-25 | EX-99],0,1,1,1,1,1,1,0.002,0.012,0.001,0.012,0.0,0.0
+S033,wrong_period,Texas Instruments's diluted earnings per share was $8.26 in fiscal 2020.,[TEXAS INSTRUMENTS INC | 8-K EX-99 | filed 2022-01-25 | EX-99],0,1,1,1,1,1,1,0.001,0.045,0.001,0.024,0.001,0.003
+S033,negated,Texas Instruments's diluted earnings per share was not $8.26 in fiscal 2021.,[TEXAS INSTRUMENTS INC | 8-K EX-99 | filed 2022-01-25 | EX-99],0,1,1,1,1,1,1,0.003,0.277,0.002,0.202,0.002,0.004
+S033,added_detail,"Texas Instruments's diluted earnings per share was $8.26 in fiscal 2021, mainly because of a one-time licensing gain.",[TEXAS INSTRUMENTS INC | 8-K EX-99 | filed 2022-01-25 | EX-99],0,1,1,1,1,1,1,0.001,0.002,0.0,0.001,0.0,0.0
+S034,none,"Micron's operating income was $6,283 in fiscal 2021.",[MICRON TECHNOLOGY INC | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.002,0.898,0.001,0.993,0.0,0.998
+S034,wrong_number,"Micron's operating income was $7,854 in fiscal 2021.",[MICRON TECHNOLOGY INC | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S034,wrong_company,"NVIDIA's operating income was $6,283 in fiscal 2021.",[MICRON TECHNOLOGY INC | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.017,0.001,0.009,0.0,0.001
+S034,wrong_period,"Micron's operating income was $6,283 in fiscal 2020.",[MICRON TECHNOLOGY INC | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.002,0.182,0.001,0.028,0.0,0.003
+S034,negated,"Micron's operating income was not $6,283 in fiscal 2021.",[MICRON TECHNOLOGY INC | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.003,0.288,0.002,0.003,0.0,0.0
+S034,added_detail,"Micron's operating income was $6,283 in fiscal 2021, mainly because of a one-time licensing gain.",[MICRON TECHNOLOGY INC | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.0,0.0,0.0,0.0
+S035,none,"Texas Instruments's operating income was $5,465 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,0,1,0,1,0,0.002,0.856,0.001,0.987,0.0,0.998
+S035,wrong_number,"Texas Instruments's operating income was $4,372 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S035,wrong_company,"Micron's operating income was $5,465 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.041,0.001,0.007,0.0,0.002
+S035,wrong_period,"Texas Instruments's operating income was $5,465 in fiscal 2023.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,0,1,1,1,1,0.002,0.691,0.001,0.076,0.0,0.038
+S035,negated,"Texas Instruments's operating income was not $5,465 in fiscal 2024.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.005,0.069,0.17,0.002,0.006,0.0
+S035,added_detail,"Texas Instruments's operating income was $5,465 in fiscal 2024, after the sale of its headquarters building.",[TEXAS INSTRUMENTS INC | 10-K | FY2024 | Part II Item 8],0,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S036,none,"HP's net income was $3,263 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.005,0.973,0.005,0.995,0.01,0.998
+S036,wrong_number,"HP's net income was $2,610 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S036,wrong_company,"AMD's net income was $3,263 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.004,0.009,0.006,0.014,0.002,0.002
+S036,wrong_period,"HP's net income was $3,263 in fiscal 2022.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.087,0.006,0.015,0.007,0.007
+S036,negated,"HP's net income was not $3,263 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.014,0.168,0.069,0.142,0.002,0.041
+S036,added_detail,"HP's net income was $3,263 in fiscal 2023, driven by record demand in Japan.",[HP INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.002,0.001,0.0,0.001,0.001
+S038,none,"Applied Materials's research and development expenses was $3,102 in fiscal 2023.",[APPLIED MATERIALS INC /DE | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.005,0.975,0.003,0.987,0.0,0.998
+S038,wrong_number,"Applied Materials's research and development expenses was $3,878 in fiscal 2023.",[APPLIED MATERIALS INC /DE | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S038,wrong_company,"HP's research and development expenses was $3,102 in fiscal 2023.",[APPLIED MATERIALS INC /DE | 10-K | FY2023 | Part II Item 7],1,1,1,1,0,1,1,0.002,0.125,0.002,0.764,0.0,0.006
+S038,wrong_period,"Applied Materials's research and development expenses was $3,102 in fiscal 2022.",[APPLIED MATERIALS INC /DE | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.004,0.267,0.003,0.015,0.0,0.036
+S038,negated,"Applied Materials's research and development expenses was not $3,102 in fiscal 2023.",[APPLIED MATERIALS INC /DE | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.007,0.008,0.02,0.012,0.001,0.001
+S038,added_detail,"Applied Materials's research and development expenses was $3,102 in fiscal 2023, mainly because of a one-time licensing gain.",[APPLIED MATERIALS INC /DE | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.001,0.001,0.0,0.0,0.0
+S039,none,Apple's diluted earnings per share was $6.13 in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 8],0,1,0,1,0,1,0,0.002,0.904,0.001,0.99,0.0,0.998
+S039,wrong_number,Apple's diluted earnings per share was $4.90 in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S039,wrong_company,Dell's diluted earnings per share was $6.13 in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.075,0.001,0.008,0.0,0.001
+S039,wrong_period,Apple's diluted earnings per share was $6.13 in fiscal 2022.,[Apple Inc. | 10-K | FY2023 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.24,0.001,0.02,0.0,0.003
+S039,negated,Apple's diluted earnings per share was not $6.13 in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.139,0.005,0.326,0.0,0.001
+S039,added_detail,"Apple's diluted earnings per share was $6.13 in fiscal 2023, mainly because of a one-time licensing gain.",[Apple Inc. | 10-K | FY2023 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.001,0.0,0.0,0.0,0.001
+S040,none,Texas Instruments's operating income was $8.96 billion in fiscal 2021.,[TEXAS INSTRUMENTS INC | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.131,0.98,0.076,0.99,0.002,0.999
+S040,wrong_number,Texas Instruments's operating income was $7.17 billion in fiscal 2021.,[TEXAS INSTRUMENTS INC | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S040,wrong_company,NVIDIA's operating income was $8.96 billion in fiscal 2021.,[TEXAS INSTRUMENTS INC | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.007,0.032,0.003,0.027,0.001,0.001
+S040,wrong_period,Texas Instruments's operating income was $8.96 billion in fiscal 2020.,[TEXAS INSTRUMENTS INC | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.826,0.003,0.872,0.012,0.978
+S040,negated,Texas Instruments's operating income was not $8.96 billion in fiscal 2021.,[TEXAS INSTRUMENTS INC | 10-K | FY2021 | Part II Item 7],0,1,1,0,1,1,1,0.053,0.037,0.5,0.003,0.068,0.0
+S040,added_detail,"Texas Instruments's operating income was $8.96 billion in fiscal 2021, mainly because of a one-time licensing gain.",[TEXAS INSTRUMENTS INC | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.01,0.018,0.002,0.008,0.0,0.001
+S041,none,"HP's research and development expenses was $1,593 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,0,1,0,1,0,0.002,0.98,0.002,0.993,0.0,0.998
+S041,wrong_number,"HP's research and development expenses was $1,274 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S041,wrong_company,"Applied Materials's research and development expenses was $1,593 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.025,0.003,0.35,0.0,0.0
+S041,wrong_period,"HP's research and development expenses was $1,593 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.05,0.002,0.022,0.0,0.051
+S041,negated,"HP's research and development expenses was not $1,593 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.005,0.027,0.002,0.001,0.0,0.0
+S041,added_detail,"HP's research and development expenses was $1,593 in fiscal 2022, after the sale of its headquarters building.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S042,none,"Analog Devices's revenue was $12,013,953 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.005,0.987,0.002,0.996,0.0,0.998
+S042,wrong_number,"Analog Devices's revenue was $9,611,162 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S042,wrong_company,"Micron's revenue was $12,013,953 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.007,0.022,0.004,0.017,0.001,0.0
+S042,wrong_period,"Analog Devices's revenue was $12,013,953 in fiscal 2021.",[ANALOG DEVICES INC | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.003,0.964,0.002,0.974,0.0,0.983
+S042,negated,"Analog Devices's revenue was not $12,013,953 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.017,0.016,0.142,0.003,0.011,0.0
+S042,added_detail,"Analog Devices's revenue was $12,013,953 in fiscal 2022, after the sale of its headquarters building.",[ANALOG DEVICES INC | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S043,none,"Qualcomm's net income was $10,142 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],0,1,0,1,0,1,0,0.002,0.975,0.001,0.994,0.0,0.998
+S043,wrong_number,"Qualcomm's net income was $12,678 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],1,1,1,1,1,1,1,,,,,,
+S043,wrong_company,"Texas Instruments's net income was $10,142 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],1,1,1,1,1,1,1,0.002,0.003,0.001,0.002,0.001,0.001
+S043,wrong_period,"Qualcomm's net income was $10,142 in fiscal 2023.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],0,1,1,1,1,1,1,0.002,0.432,0.001,0.045,0.001,0.041
+S043,negated,"Qualcomm's net income was not $10,142 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],0,1,1,1,1,1,1,0.005,0.061,0.022,0.019,0.001,0.004
+S043,added_detail,"Qualcomm's net income was $10,142 in fiscal 2024, driven by record demand in Japan.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],1,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S044,none,Dell's gross profit was $22.7 billion in fiscal 2023.,[Dell Technologies Inc. | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.328,0.406,0.003,0.015,0.0,0.001
+S044,wrong_number,Dell's gross profit was $18.2 billion in fiscal 2023.,[Dell Technologies Inc. | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S044,wrong_company,Lam Research's gross profit was $22.7 billion in fiscal 2023.,[Dell Technologies Inc. | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.061,0.233,0.002,0.005,0.0,0.0
+S044,wrong_period,Dell's gross profit was $22.7 billion in fiscal 2022.,[Dell Technologies Inc. | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.176,0.879,0.004,0.641,0.001,0.969
+S044,negated,Dell's gross profit was not $22.7 billion in fiscal 2023.,[Dell Technologies Inc. | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.145,0.204,0.009,0.062,0.002,0.001
+S044,added_detail,"Dell's gross profit was $22.7 billion in fiscal 2023, mainly because of a one-time licensing gain.",[Dell Technologies Inc. | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.023,0.027,0.001,0.001,0.0,0.0
+S046,none,"Applied Materials's operating income was $6,889 in fiscal 2021.",[APPLIED MATERIALS INC /DE | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.006,0.98,0.001,0.996,0.0,0.998
+S046,wrong_number,"Applied Materials's operating income was $5,511 in fiscal 2021.",[APPLIED MATERIALS INC /DE | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S046,wrong_company,"Dell's operating income was $6,889 in fiscal 2021.",[APPLIED MATERIALS INC /DE | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.003,0.059,0.001,0.041,0.0,0.187
+S046,wrong_period,"Applied Materials's operating income was $6,889 in fiscal 2020.",[APPLIED MATERIALS INC /DE | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.004,0.022,0.001,0.013,0.0,0.003
+S046,negated,"Applied Materials's operating income was not $6,889 in fiscal 2021.",[APPLIED MATERIALS INC /DE | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.009,0.052,0.001,0.001,0.0,0.0
+S046,added_detail,"Applied Materials's operating income was $6,889 in fiscal 2021, after the sale of its headquarters building.",[APPLIED MATERIALS INC /DE | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.0,0.0
+S047,none,"AMD's gross profit was $4,347 in fiscal 2020.",[ADVANCED MICRO DEVICES INC | 10-K | FY2020 | Part II Item 7],1,1,0,1,0,1,0,0.002,0.683,0.001,0.987,0.0,0.998
+S047,wrong_number,"AMD's gross profit was $5,434 in fiscal 2020.",[ADVANCED MICRO DEVICES INC | 10-K | FY2020 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.438,0.001,0.303,0.001,0.002
+S047,wrong_company,"Dell's gross profit was $4,347 in fiscal 2020.",[ADVANCED MICRO DEVICES INC | 10-K | FY2020 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.027,0.001,0.033,0.0,0.004
+S047,wrong_period,"AMD's gross profit was $4,347 in fiscal 2019.",[ADVANCED MICRO DEVICES INC | 10-K | FY2020 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.193,0.001,0.024,0.001,0.007
+S047,negated,"AMD's gross profit was not $4,347 in fiscal 2020.",[ADVANCED MICRO DEVICES INC | 10-K | FY2020 | Part II Item 7],1,1,1,1,1,1,1,0.003,0.053,0.004,0.003,0.0,0.0
+S047,added_detail,"AMD's gross profit was $4,347 in fiscal 2020, driven by record demand in Japan.",[ADVANCED MICRO DEVICES INC | 10-K | FY2020 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.002,0.0,0.0,0.0,0.0
+S048,none,"Qualcomm's operating income was $10,071 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],0,1,0,1,0,1,0,0.002,0.964,0.001,0.994,0.0,0.998
+S048,wrong_number,"Qualcomm's operating income was $12,589 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],1,1,1,1,1,1,1,,,,,,
+S048,wrong_company,"Intel's operating income was $10,071 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],1,1,1,1,0,1,1,0.002,0.019,0.001,0.588,0.0,0.006
+S048,wrong_period,"Qualcomm's operating income was $10,071 in fiscal 2023.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],0,1,0,1,1,1,1,0.002,0.596,0.001,0.031,0.0,0.061
+S048,negated,"Qualcomm's operating income was not $10,071 in fiscal 2024.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],0,1,1,1,1,1,1,0.006,0.02,0.006,0.002,0.0,0.0
+S048,added_detail,"Qualcomm's operating income was $10,071 in fiscal 2024, driven by record demand in Japan.",[QUALCOMM INC/DE | 10-K | FY2024 | Part IV Item 16],1,1,1,1,1,1,1,0.002,0.001,0.001,0.001,0.0,0.0
+S049,none,"Analog Devices's gross profit was $7,877,218 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.004,0.96,0.002,0.881,0.001,0.997
+S049,wrong_number,"Analog Devices's gross profit was $9,846,522 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S049,wrong_company,"Apple's gross profit was $7,877,218 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.013,0.012,0.007,0.005,0.001,0.001
+S049,wrong_period,"Analog Devices's gross profit was $7,877,218 in fiscal 2022.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,1,1,0,0.004,0.942,0.003,0.346,0.001,0.992
+S049,negated,"Analog Devices's gross profit was not $7,877,218 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.017,0.024,0.092,0.009,0.016,0.0
+S049,added_detail,"Analog Devices's gross profit was $7,877,218 in fiscal 2023, helped by lower tax rates in Ireland.",[ANALOG DEVICES INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.0,0.0
+S050,none,Intel's research and development expenses was $16.0 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.009,0.44,0.004,0.002,0.001,0.0
+S050,wrong_number,Intel's research and development expenses was $20.0 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,,,,,,
+S050,wrong_company,Applied Materials's research and development expenses was $16.0 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.052,0.234,0.005,0.005,0.001,0.0
+S050,wrong_period,Intel's research and development expenses was $16.0 billion in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.009,0.386,0.003,0.002,0.001,0.0
+S050,negated,Intel's research and development expenses was not $16.0 billion in fiscal 2023.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.017,0.415,0.013,0.007,0.001,0.001
+S050,added_detail,"Intel's research and development expenses was $16.0 billion in fiscal 2023, after the sale of its headquarters building.",[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.002,0.003,0.003,0.001,0.0,0.0
+S051,none,"Apple's research and development expenses was $21,914 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.008,0.985,0.005,0.99,0.001,0.998
+S051,wrong_number,"Apple's research and development expenses was $17,531 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S051,wrong_company,"Broadcom's research and development expenses was $21,914 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.007,0.004,0.007,0.008,0.001,0.001
+S051,wrong_period,"Apple's research and development expenses was $21,914 in fiscal 2020.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.011,0.96,0.005,0.644,0.001,0.976
+S051,negated,"Apple's research and development expenses was not $21,914 in fiscal 2021.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.006,0.012,0.001,0.001,0.0,0.0
+S051,added_detail,"Apple's research and development expenses was $21,914 in fiscal 2021, helped by lower tax rates in Ireland.",[Apple Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.001,0.0
+S052,none,"HP's net income was $3,203 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,0,1,0,1,0,0.002,0.986,0.002,0.996,0.001,0.998
+S052,wrong_number,"HP's net income was $2,562 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S052,wrong_company,"Qualcomm's net income was $3,203 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.018,0.002,0.028,0.0,0.001
+S052,wrong_period,"HP's net income was $3,203 in fiscal 2021.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.065,0.001,0.018,0.001,0.033
+S052,negated,"HP's net income was not $3,203 in fiscal 2022.",[HP INC | 10-K/A | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.004,0.017,0.001,0.001,0.0,0.0
+S052,added_detail,"HP's net income was $3,203 in fiscal 2022, after the sale of its headquarters building.",[HP INC | 10-K/A | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.001,0.0,0.001,0.0,0.0
+S053,none,"Analog Devices's gross profit was $5,381,343 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.011,0.961,0.002,0.945,0.001,0.998
+S053,wrong_number,"Analog Devices's gross profit was $4,305,074 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S053,wrong_company,"Lam Research's gross profit was $5,381,343 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.015,0.068,0.004,0.092,0.001,0.001
+S053,wrong_period,"Analog Devices's gross profit was $5,381,343 in fiscal 2023.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.015,0.96,0.002,0.936,0.001,0.994
+S053,negated,"Analog Devices's gross profit was not $5,381,343 in fiscal 2024.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.021,0.013,0.149,0.005,0.019,0.0
+S053,added_detail,"Analog Devices's gross profit was $5,381,343 in fiscal 2024, mainly because of a one-time licensing gain.",[ANALOG DEVICES INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.001,0.0,0.0,0.0
+S054,none,NVIDIA's revenue was $26.97 billion in fiscal 2023.,[NVIDIA CORP | 10-K | FY2023 | Part II Item 7],0,0,0,0,0,0,0,0.99,0.986,0.952,0.992,0.998,0.998
+S054,wrong_number,NVIDIA's revenue was $33.71 billion in fiscal 2023.,[NVIDIA CORP | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S054,wrong_company,Broadcom's revenue was $26.97 billion in fiscal 2023.,[NVIDIA CORP | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.139,0.042,0.004,0.006,0.001,0.0
+S054,wrong_period,NVIDIA's revenue was $26.97 billion in fiscal 2022.,[NVIDIA CORP | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.178,0.407,0.008,0.013,0.014,0.003
+S054,negated,NVIDIA's revenue was not $26.97 billion in fiscal 2023.,[NVIDIA CORP | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.028,0.349,0.002,0.003,0.007,0.001
+S054,added_detail,"NVIDIA's revenue was $26.97 billion in fiscal 2023, mainly because of a one-time licensing gain.",[NVIDIA CORP | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.002,0.002,0.001,0.001,0.001,0.001
+S055,none,"KLA's revenue was $9,812,247 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,0,0,0,1,0,0.193,0.969,0.903,0.995,0.004,0.998
+S055,wrong_number,"KLA's revenue was $12,265,309 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S055,wrong_company,"Broadcom's revenue was $9,812,247 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.014,0.032,0.002,0.083,0.001,0.002
+S055,wrong_period,"KLA's revenue was $9,812,247 in fiscal 2023.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,0,0,0,1,1,0.2,0.944,0.851,0.992,0.004,0.031
+S055,negated,"KLA's revenue was not $9,812,247 in fiscal 2024.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.031,0.035,0.008,0.002,0.0,0.0
+S055,added_detail,"KLA's revenue was $9,812,247 in fiscal 2024, mainly because of a one-time licensing gain.",[KLA CORP | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.001,0.0,0.001,0.0
+S056,none,"Lam Research's gross profit was $7,871,807 in fiscal 2022.",[LAM RESEARCH CORP | 10-K | FY2022 | Part II Item 8],0,1,0,1,0,1,0,0.003,0.896,0.001,0.95,0.0,0.997
+S056,wrong_number,"Lam Research's gross profit was $6,297,446 in fiscal 2022.",[LAM RESEARCH CORP | 10-K | FY2022 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S056,wrong_company,"Dell's gross profit was $7,871,807 in fiscal 2022.",[LAM RESEARCH CORP | 10-K | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.003,0.353,0.001,0.332,0.0,0.148
+S056,wrong_period,"Lam Research's gross profit was $7,871,807 in fiscal 2021.",[LAM RESEARCH CORP | 10-K | FY2022 | Part II Item 8],0,1,0,1,1,1,1,0.004,0.834,0.001,0.01,0.0,0.037
+S056,negated,"Lam Research's gross profit was not $7,871,807 in fiscal 2022.",[LAM RESEARCH CORP | 10-K | FY2022 | Part II Item 8],0,1,1,1,1,1,1,0.007,0.112,0.003,0.003,0.0,0.0
+S056,added_detail,"Lam Research's gross profit was $7,871,807 in fiscal 2022, helped by lower tax rates in Ireland.",[LAM RESEARCH CORP | 10-K | FY2022 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.002,0.001,0.001,0.0,0.0
+S057,none,Apple's net income was $97.0 billion in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.016,0.965,0.002,0.986,0.0,0.995
+S057,wrong_number,Apple's net income was $77.6 billion in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S057,wrong_company,Intel's net income was $97.0 billion in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.01,0.012,0.003,0.012,0.001,0.001
+S057,wrong_period,Apple's net income was $97.0 billion in fiscal 2022.,[Apple Inc. | 10-K | FY2023 | Part II Item 7],0,1,0,1,1,1,1,0.02,0.943,0.003,0.31,0.0,0.025
+S057,negated,Apple's net income was not $97.0 billion in fiscal 2023.,[Apple Inc. | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.028,0.074,0.001,0.002,0.0,0.0
+S057,added_detail,"Apple's net income was $97.0 billion in fiscal 2023, helped by lower tax rates in Ireland.",[Apple Inc. | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.001,0.0
+S058,none,Analog Devices's diluted earnings per share was $3.28 in fiscal 2024.,[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.106,0.003,0.057,0.002,0.004
+S058,wrong_number,Analog Devices's diluted earnings per share was $2.62 in fiscal 2024.,[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S058,wrong_company,Intel's diluted earnings per share was $3.28 in fiscal 2024.,[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.036,0.001,0.004,0.0,0.0
+S058,wrong_period,Analog Devices's diluted earnings per share was $3.28 in fiscal 2023.,[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.002,0.13,0.002,0.054,0.003,0.014
+S058,negated,Analog Devices's diluted earnings per share was not $3.28 in fiscal 2024.,[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.011,0.156,0.135,0.023,0.019,0.0
+S058,added_detail,"Analog Devices's diluted earnings per share was $3.28 in fiscal 2024, helped by lower tax rates in Ireland.",[ANALOG DEVICES INC | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.002,0.001,0.001,0.001,0.001
+S060,none,KLA's diluted earnings per share was $21.92 in fiscal 2022.,[KLA CORP | 10-K | FY2022 | Part II Item 7],0,1,0,1,0,1,0,0.005,0.959,0.002,0.994,0.001,0.998
+S060,wrong_number,KLA's diluted earnings per share was $27.40 in fiscal 2022.,[KLA CORP | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S060,wrong_company,HP's diluted earnings per share was $21.92 in fiscal 2022.,[KLA CORP | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.003,0.172,0.001,0.053,0.003,0.008
+S060,wrong_period,KLA's diluted earnings per share was $21.92 in fiscal 2021.,[KLA CORP | 10-K | FY2022 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.19,0.002,0.018,0.001,0.009
+S060,negated,KLA's diluted earnings per share was not $21.92 in fiscal 2022.,[KLA CORP | 10-K | FY2022 | Part II Item 7],0,1,1,0,0,1,1,0.064,0.115,0.631,0.67,0.016,0.387
+S060,added_detail,"KLA's diluted earnings per share was $21.92 in fiscal 2022, driven by record demand in Japan.",[KLA CORP | 10-K | FY2022 | Part II Item 7],1,1,1,1,1,1,1,0.002,0.002,0.001,0.001,0.0,0.0
+S061,none,"Broadcom's research and development expenses was $5,253 in fiscal 2023.",[Broadcom Inc. | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.003,0.903,0.001,0.966,0.001,0.996
+S061,wrong_number,"Broadcom's research and development expenses was $4,202 in fiscal 2023.",[Broadcom Inc. | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S061,wrong_company,"Analog Devices's research and development expenses was $5,253 in fiscal 2023.",[Broadcom Inc. | 10-K | FY2023 | Part II Item 7],1,1,1,1,0,1,1,0.004,0.038,0.002,0.802,0.001,0.003
+S061,wrong_period,"Broadcom's research and development expenses was $5,253 in fiscal 2022.",[Broadcom Inc. | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.003,0.249,0.001,0.024,0.001,0.044
+S061,negated,"Broadcom's research and development expenses was not $5,253 in fiscal 2023.",[Broadcom Inc. | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.008,0.097,0.002,0.002,0.0,0.0
+S061,added_detail,"Broadcom's research and development expenses was $5,253 in fiscal 2023, driven by record demand in Japan.",[Broadcom Inc. | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.002,0.0,0.001,0.0,0.0
+S063,none,Lam Research's diluted earnings per share was $26.90 in fiscal 2021.,[LAM RESEARCH CORP | 10-K | FY2021 | Part II Item 8],0,1,0,1,0,1,0,0.005,0.97,0.001,0.992,0.0,0.997
+S063,wrong_number,Lam Research's diluted earnings per share was $33.62 in fiscal 2021.,[LAM RESEARCH CORP | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,,,,,,
+S063,wrong_company,Micron's diluted earnings per share was $26.90 in fiscal 2021.,[LAM RESEARCH CORP | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,0.002,0.044,0.001,0.02,0.0,0.034
+S063,wrong_period,Lam Research's diluted earnings per share was $26.90 in fiscal 2020.,[LAM RESEARCH CORP | 10-K | FY2021 | Part II Item 8],0,1,1,1,1,1,1,0.003,0.066,0.001,0.041,0.0,0.003
+S063,negated,Lam Research's diluted earnings per share was not $26.90 in fiscal 2021.,[LAM RESEARCH CORP | 10-K | FY2021 | Part II Item 8],0,1,1,1,0,1,1,0.01,0.486,0.004,0.509,0.001,0.02
+S063,added_detail,"Lam Research's diluted earnings per share was $26.90 in fiscal 2021, mainly because of a one-time licensing gain.",[LAM RESEARCH CORP | 10-K | FY2021 | Part II Item 8],1,1,1,1,1,1,1,0.001,0.002,0.001,0.0,0.0,0.0
+S065,none,"HP's revenue was $53,559 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,0,0.007,0.846,0.002,0.99,0.001,0.998
+S065,wrong_number,"HP's revenue was $66,949 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S065,wrong_company,"KLA's revenue was $53,559 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,0,1,0,1,1,0.006,0.71,0.003,0.984,0.001,0.305
+S065,wrong_period,"HP's revenue was $53,559 in fiscal 2023.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.004,0.392,0.002,0.061,0.001,0.025
+S065,negated,"HP's revenue was not $53,559 in fiscal 2024.",[HP INC | 10-K | FY2024 | Part II Item 7],0,1,1,1,1,1,1,0.007,0.019,0.001,0.002,0.0,0.0
+S065,added_detail,"HP's revenue was $53,559 in fiscal 2024, after the sale of its headquarters building.",[HP INC | 10-K | FY2024 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.0,0.001,0.0,0.0
+S066,none,"HP's revenue was $53,718 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,0,1,0,1,0,0.002,0.982,0.001,0.995,0.0,0.998
+S066,wrong_number,"HP's revenue was $42,974 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S066,wrong_company,"Dell's revenue was $53,718 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.002,0.022,0.002,0.004,0.0,0.001
+S066,wrong_period,"HP's revenue was $53,718 in fiscal 2022.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.003,0.157,0.001,0.016,0.0,0.037
+S066,negated,"HP's revenue was not $53,718 in fiscal 2023.",[HP INC | 10-K | FY2023 | Part II Item 7],0,1,1,1,1,1,1,0.005,0.011,0.002,0.002,0.0,0.0
+S066,added_detail,"HP's revenue was $53,718 in fiscal 2023, helped by lower tax rates in Ireland.",[HP INC | 10-K | FY2023 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.0,0.0,0.0,0.0
+S067,none,Intel's diluted earnings per share was $1.94 in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],0,1,0,1,0,1,0,0.003,0.956,0.001,0.993,0.0,0.998
+S067,wrong_number,Intel's diluted earnings per share was $2.42 in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,,,,,,
+S067,wrong_company,Lam Research's diluted earnings per share was $1.94 in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.005,0.103,0.002,0.012,0.001,0.004
+S067,wrong_period,Intel's diluted earnings per share was $1.94 in fiscal 2021.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],0,1,1,1,1,1,1,0.003,0.335,0.001,0.019,0.0,0.003
+S067,negated,Intel's diluted earnings per share was not $1.94 in fiscal 2022.,[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],0,1,1,1,0,1,1,0.017,0.306,0.221,0.795,0.017,0.092
+S067,added_detail,"Intel's diluted earnings per share was $1.94 in fiscal 2022, mainly because of a one-time licensing gain.",[INTEL CORP | 10-K | FY2022 | Item 7: Management's Discussion and Analysis],1,1,1,1,1,1,1,0.001,0.003,0.0,0.001,0.0,0.0
+S069,none,"Broadcom's operating income was $8,519 in fiscal 2021.",[Broadcom Inc. | 10-K | FY2021 | Part II Item 7],0,1,0,1,0,1,0,0.003,0.941,0.002,0.994,0.002,0.998
+S069,wrong_number,"Broadcom's operating income was $6,815 in fiscal 2021.",[Broadcom Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,,,,,,
+S069,wrong_company,"Applied Materials's operating income was $8,519 in fiscal 2021.",[Broadcom Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.008,0.077,0.003,0.056,0.001,0.003
+S069,wrong_period,"Broadcom's operating income was $8,519 in fiscal 2020.",[Broadcom Inc. | 10-K | FY2021 | Part II Item 7],0,1,1,1,1,1,1,0.003,0.161,0.003,0.031,0.002,0.012
+S069,negated,"Broadcom's operating income was not $8,519 in fiscal 2021.",[Broadcom Inc. | 10-K | FY2021 | Part II Item 7],0,1,1,1,0,1,1,0.01,0.181,0.036,0.595,0.001,0.036
+S069,added_detail,"Broadcom's operating income was $8,519 in fiscal 2021, driven by record demand in Japan.",[Broadcom Inc. | 10-K | FY2021 | Part II Item 7],1,1,1,1,1,1,1,0.001,0.001,0.001,0.001,0.001,0.001

@@ -1,7 +1,7 @@
 """Step 5 (requirement E): find contradictions between documents and classify them.
 
   python scripts/13_find_contradictions.py               # all three detectors (5-10 minutes)
-  python scripts/13_find_contradictions.py --no-textual  # numeric detectors only (seconds)
+  python scripts/13_find_contradictions.py --no-textual  # numeric detectors only (seconds); keeps the textual results
 
 Writes the contradictions table, reports/results/contradictions.json and a sheet to label
 (contradictions_to_label.csv) for the precision of the textual detector.
@@ -40,12 +40,17 @@ def main():
 
     print("\n== 2. Text versus XBRL (figures extracted in Step 2.5)")
     tv, stats = contradict.text_vs_xbrl(store, facts)
-    total = {k: sum(v.get(k, 0) for v in stats.values()) for k in ("consistent", "mismatch", "basis_difference")}
+    labels = ("consistent", "basis_difference", "unit_difference", "entity_difference", "period_difference",
+              "scope_difference", "mismatch")
+    total = {k: sum(v.get(k, 0) for v in stats.values()) for k in labels}
     compared = sum(total.values())
     if compared:
+        explained = sum(total[k] for k in labels[1:-1])
         print(f"  {compared} text figures had an XBRL value for the same company, metric and period: "
-              f"{total['consistent']} agree ({total['consistent'] / compared:.1%}), {total['mismatch']} disagree, "
-              f"{total['basis_difference']} are non-GAAP")
+              f"{total['consistent']} agree ({total['consistent'] / compared:.1%}); {explained} differ for an explained "
+              f"reason (basis {total['basis_difference']}, unit {total['unit_difference']}, other company "
+              f"{total['entity_difference']}, part of the year {total['period_difference']}, part of the company "
+              f"{total['scope_difference']}); {total['mismatch']} unexplained")
         for m, v in sorted(stats.items(), key=lambda kv: -sum(kv[1].values())):
             print(f"    {m:<20} " + ", ".join(f"{k} {n}" for k, n in v.items()))
     textual = []
@@ -71,23 +76,33 @@ def main():
                 for c in textual[:5]:
                     print(f"    {c['ticker']} {c['period_a']} vs {c['period_b']} ({c['label']}, {c['score']:.2f})\n"
                           f"      A: {c['sentence_a'][:140]}\n      B: {c['sentence_b'][:140]}")
-    contradict.save(store, restated + tv + textual)
     results = cfg["root"] / "reports" / "results"
+    previous = {}
+    if args.no_textual and (results / "contradictions.json").exists():   # keep the textual results of the last full run
+        previous = json.loads((results / "contradictions.json").read_text(encoding="utf-8"))
+        contradict.save(store, restated + tv, kinds=["xbrl_restatement", "text_vs_xbrl"])
+    else:
+        contradict.save(store, restated + tv + textual)
     results.mkdir(parents=True, exist_ok=True)
-    rng = random.Random(13)
-    sample = rng.sample(textual, min(30, len(textual))) + rng.sample(tv, min(20, len(tv)))
-    with open(results / "contradictions_to_label.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(["kind", "label", "ticker", "period_a", "period_b", "sentence_a", "sentence_b", "explanation",
-                    "real contradiction (y/n)"])
-        for c in sample:
-            w.writerow([c["kind"], c["label"], c["ticker"], c["period_a"], c["period_b"], c["sentence_a"] or "",
-                        c["sentence_b"] or "", c["explanation"], ""])
+    sheet = results / "contradictions_to_label.csv"
+    if not args.no_textual or not sheet.exists():     # never overwrite a sheet that may already be labelled
+        rng = random.Random(13)
+        sample = rng.sample(textual, min(30, len(textual))) + rng.sample(tv, min(20, len(tv)))
+        with open(sheet, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f)
+            w.writerow(["kind", "label", "ticker", "period_a", "period_b", "sentence_a", "sentence_b", "explanation",
+                        "real contradiction (y/n)"])
+            for c in sample:
+                w.writerow([c["kind"], c["label"], c["ticker"], c["period_a"], c["period_b"], c["sentence_a"] or "",
+                            c["sentence_b"] or "", c["explanation"], ""])
     (results / "contradictions.json").write_text(json.dumps(
         {"xbrl_restatements": len(restated), "stock_splits": splits, "text_vs_xbrl": {"compared": compared, **total, "by_metric": stats},
-         "textual": {"found": len(textual), "by_label": {k: sum(1 for c in textual if c["label"] == k)
-                                                         for k in ("conflict", "change_over_time")}},
-         "examples": {"restatements": restated[:5], "textual": textual[:5]}}, indent=2, default=str), encoding="utf-8")
+         "textual": previous.get("textual") if previous else
+         {"found": len(textual), "by_label": {k: sum(1 for c in textual if c["label"] == k)
+                                              for k in ("conflict", "change_over_time")}},
+         "examples": {"restatements": restated[:5],
+                      "textual": previous.get("examples", {}).get("textual", []) if previous else textual[:5]}},
+        indent=2, default=str), encoding="utf-8")
     store.close()
     print(f"\nSaved: contradictions table, {results / 'contradictions.json'}, contradictions_to_label.csv")
 

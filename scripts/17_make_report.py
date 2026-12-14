@@ -104,8 +104,10 @@ def main():
         tv = c["text_vs_xbrl"]
         md.append(f"- XBRL restatements: {c['xbrl_restatements']} (of which {c.get('stock_splits', 'n/a')} are "
                   f"explained by stock splits)\n- Text vs XBRL: {tv['compared']} comparable figures, "
-                  f"{tv.get('consistent', 0)} agree, {tv.get('mismatch', 0)} disagree, {tv.get('basis_difference', 0)} "
-                  f"non-GAAP\n- Textual (NLI): {c['textual']['found']} pairs " +
+                  f"{tv.get('consistent', 0)} agree; differences explained by basis (non-GAAP) {tv.get('basis_difference', 0)}, "
+                  f"unit {tv.get('unit_difference', 0)}, another company {tv.get('entity_difference', 0)}, part of the year "
+                  f"{tv.get('period_difference', 0)}, part of the company {tv.get('scope_difference', 0)}; "
+                  f"unexplained {tv.get('mismatch', 0)}\n- Textual (NLI): {c['textual']['found']} pairs " +
                   str(c["textual"]["by_label"]) + "\n")
     else:
         md.append("*Not run yet: `13_find_contradictions.py`.*\n")
@@ -150,6 +152,56 @@ def main():
         md.append("\nSizes (MB): " + ", ".join(f"{k} {v:.0f}" for k, v in o.get("sizes_mb", {}).items() if v) + "\n")
     else:
         md.append("*Not run yet: `16_optimise.py`.*\n")
+
+    md.append("## 8. Design choices measured (Step 7b, requirement G)\n")
+    x = load(res / "experiments.json")
+    if x:
+        if x.get("chunk_size"):
+            md.append("Chunk size (BM25 with company filter; silver questions):\n\n" + table(
+                ["unit size", "units", "words each", "hit@1", "hit@10", "MRR@10", "found within 500 / 1000 / 2000 words",
+                 "index MB"],
+                [(k, v["units"], f"{v['mean_words']:.0f}", ci(v["hit@1"]), ci(v["hit@10"]), ci(v["mrr@10"]),
+                  " / ".join(f"{v[f'found within {b} words']:.3f}" for b in (500, 1000, 2000)), f"{v['index_mb']:.0f}")
+                 for k, v in x["chunk_size"].items()]) + "\n")
+        em = (x.get("embedding_model") or {}).get("models")
+        if em:
+            md.append("Embedding model (ranking the same candidate pools):\n\n" + table(
+                ["model", "hit@1", "MRR@10", "chunks/s", "dimensions", "hours for the corpus"],
+                [(k, ci(v["hit@1"]), ci(v["mrr@10"]), f"{v['chunks_per_second']:.1f}", v["dimensions"],
+                  f"{v['hours to embed the corpus']:.2f}") for k, v in em.items() if "error" not in v]) + "\n")
+        cl = x.get("context_length") or {}
+        if cl.get("qa"):
+            md.append("Context length, extractive QA:\n\n" + table(
+                ["passages read", "answer correct", "figure in the context", "median ms"],
+                [(k, f"{v['answer correct']:.3f}", f"{v['evidence in context']:.3f}", f"{v['median_ms']:.0f}")
+                 for k, v in cl["qa"].items()]) + "\n")
+        if cl.get("generator"):
+            md.append("Context length, generator:\n\n" + table(
+                ["passages given", "answer correct", "prompt tokens", "median seconds"],
+                [(k, f"{v['answer correct']:.3f}", f"{v['prompt tokens']:.0f}", f"{v['median_seconds']:.1f}")
+                 for k, v in cl["generator"].items()]) + "\n")
+        if x.get("model_size"):
+            md.append("Model size, rerankers of one family:\n\n" + table(
+                ["reranker", "parameters", "hit@1", "MRR@10", "median ms"],
+                [(k, f"{(v.get('parameters') or 0) / 1e6:.1f}M", ci(v["hit@1"]), ci(v.get("mrr@10", "-")),
+                  f"{v['median_ms']:.0f}") for k, v in x["model_size"].items() if "error" not in v]) + "\n")
+    else:
+        md.append("*Not run yet: `18_experiments.py`.*\n")
+
+    md.append("## 9. Independent test of the self-check (requirement F)\n")
+    sc = load(res / "selfcheck_eval.json")
+    if sc:
+        kinds = ["wrong_number", "wrong_company", "wrong_period", "negated", "added_detail"]
+        md.append(f"{sc['claims']} claims built from XBRL facts and the filing sentences that state them: "
+                  f"{sc['true_claims']} true, the rest broken in one known way.\n\n" + table(
+                      ["verifier", "parameters", "true claims accepted", "wrong claims rejected (recall) [95% CI]",
+                       "precision", "F1", *kinds, "ms/claim"],
+                      [(k, f"{v['parameters'] / 1e6:.0f}M" if v["parameters"] else "-", f"{v['true_claims_accepted']:.2f}",
+                        ci(v["recall_ci"]), f"{v['precision']:.2f}", f"{v['f1']:.2f}",
+                        *[f"{v['rejected_by_type'].get(t, 0):.2f}" for t in kinds], f"{v['ms_per_claim']:.0f}")
+                       for k, v in sc["verifiers"].items()]) + "\n")
+    else:
+        md.append("*Not run yet: `19_eval_selfcheck.py`.*\n")
     out = cfg["root"] / "reports" / "RESULTS.md"
     out.write_text("\n".join(md) + "\n", encoding="utf-8")
     store.close()

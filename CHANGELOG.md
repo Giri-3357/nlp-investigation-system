@@ -4,6 +4,55 @@ Each entry says what changed in the pipeline and why. Bump `project.pipeline_ver
 in `configs/default.yaml` to match, so every document in the database records which
 version processed it (column `documents.pipeline_version`).
 
+## 1.1.2 (2026-12-13)
+
+- Fix: `15_eval_system.py` stopped with `KeyError: 'nli_context'`. `evaluate.system.run` rebuilt the engine's
+  settings from its own list for each configuration and so dropped settings it does not know; it now keeps the
+  engine's own settings and changes only those a configuration names. The engine also reads the setting with
+  a default.
+- The source lead-in for NLI (1.1.1) is now on by default (`nli_context: True`), as measured: true claims
+  accepted 0.02 -> 0.92, wrong claims rejected 1.00 -> 0.90 (distilroberta-base).
+- Tests: 160 -> 161 (the evaluation keeps engine settings it does not set).
+
+## 1.1.1 (2026-12-13)
+
+Found by the new self-check test (19_eval_selfcheck.py) on the real corpus: every NLI model accepted only
+2-3% of the true paraphrased claims (word overlap: 88%), while catching 99-100% of the broken ones. The model
+size made no difference (distilroberta-base, deberta-v3-xsmall, deberta-v3-base), so the cause is the input,
+not the model: a filing sentence such as "Revenue for fiscal 2022 was $6,522 million" does not name the
+company, and the company is only in the passage header, which the NLI premise did not include.
+
+- `selfcheck.source_context` turns the citation header into a lead-in ("In Micron Technology Inc's 10-K for
+  fiscal 2022:") and `check(..., context=True)` puts it in front of each NLI premise. Off by default; the
+  engine option `nli_context` turns it on.
+- `19_eval_selfcheck.py` tests every NLI model with and without the lead-in, and saves each claim's
+  entailment score in `selfcheck_claims.csv`.
+- `requirements.txt` lists streamlit and plotly for the dashboard.
+- Tests: 158 -> 160.
+
+## 1.1.0 (2026-12-12)
+
+The brief, checked line by line, had four open points; this version closes the three that need code.
+
+- **E: answers in five parts.** New `answer/sections.py` sorts what the engine already records (claims with
+  their checks and computed values, contradictions, search steps, verdict) into supported facts, inferences,
+  conflicting evidence, missing information and uncertainty. Shown by `14_ask.py` and the app.
+- **E: scope, period, unit and entity differences.** `contradict.explain_difference` labels a text-vs-XBRL
+  difference `basis_difference`, `unit_difference`, `entity_difference`, `period_difference` or
+  `scope_difference` when the sentence shows why; only the rest stays `mismatch`. Before, 3,187 of 4,552
+  comparable figures were "disagree" with no reason given. `13_find_contradictions.py --no-textual` re-runs the
+  numeric detectors in seconds and keeps the textual results and the labelling sheet.
+- **F: independent test of the self-check** (`19_eval_selfcheck.py`, `evaluate/verifier.py`). True claims
+  (figure written as the filing prints it, so the test is about meaning rather than number formats) and five
+  kinds of broken claim; precision, recall and F1 of rejection, per error type, for a lexical baseline and
+  NLI models of three sizes. Built from silver facts, independent of the gold questions.
+- **G: four more design choices measured** (`18_experiments.py`, `evaluate/experiments.py`): chunk size by
+  splitting and merging the stored chunks (same text, only the size changes), compared at a fixed reading
+  budget because larger units contain more figures; embedding models on the same candidate pools (the corpus
+  is not re-embedded); QA and generator context length; reranker size within one model family.
+- `17_make_report.py`: sections 8 and 9 of RESULTS.md. The app shows the five answer parts (version 2.2).
+- Tests: 147 -> 158.
+
 ## 1.0.1 (2026-12-10)
 
 Fixes found by the first full run (FULL 0.394 accuracy, but 0.939 without the self-check: the check

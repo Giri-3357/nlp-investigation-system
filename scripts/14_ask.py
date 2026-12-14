@@ -5,8 +5,9 @@
   python scripts/14_ask.py --generate "What risks do export controls pose to NVIDIA?"   # with the language model
   python scripts/14_ask.py                     # interactive: type questions, empty line to stop
 
-Shows the answer with citations, the self-check verdict and a confidence score;
---explain also shows how the question was routed and every search step.
+Shows the answer with citations, the self-check verdict and a confidence score, then the answer
+split into supported facts, inferences, conflicting evidence, missing information and
+uncertainty (requirement E); --explain also shows how the question was routed and every search step.
 """
 import argparse
 import re
@@ -14,6 +15,7 @@ import textwrap
 
 import _bootstrap  # noqa: F401
 from investigator.answer.engine import AnswerEngine
+from investigator.answer.sections import as_text
 from investigator.config import load_config
 from investigator.ingest.store import Store
 from investigator.models.load import load_models
@@ -24,6 +26,10 @@ def show(a, explain=False):
     print("\n" + textwrap.fill(a.text, 110))
     print(f"\n  verdict: {a.verdict} ({a.support_rate:.0%} of sentences supported)   confidence: {a.confidence:.2f}   "
           f"mode: {a.mode}   {a.seconds:.1f} s")
+    print()
+    for line in as_text(a):
+        print(textwrap.shorten(line, 160) if len(line) > 160 else line)
+    print("\n  Sources:")
     for n, p in a.citations():
         print(f"  [{n}] {p.header}\n      {textwrap.shorten(re.sub(r'\s+', ' ', p.body), 200)}")
     if explain:
