@@ -46,7 +46,7 @@ from investigator.config import load_config  # noqa: E402
 from investigator.ingest.store import Store  # noqa: E402
 from investigator.models import model_cfg  # noqa: E402
 from investigator.models.load import load_models  # noqa: E402
-from investigator.retrieve.load import open_retriever  # noqa: E402
+from investigator.retrieve.load import open_retriever, retrieval_cfg  # noqa: E402
 from investigator.retrieve.router import route  # noqa: E402
 
 RESULTS = ROOT / "reports" / "results"
@@ -194,7 +194,7 @@ def tab_ask(res):
     if not cites:
         st.write("none")
     for n, p in cites:
-        with st.expander(f"[{n}] {p.header}"):
+        with st.expander(plain(f"[{n}] {p.header}")):
             st.markdown(plain(re.sub(r"\s+", " ", p.body)))
 
     st.markdown("#### Route and retrieval steps (B, D)")
@@ -229,7 +229,8 @@ def tab_documents(res):
     st.markdown("#### Automatic document classification")
     show(sql(res, "SELECT COALESCE(doc_class, '(not classified)') AS predicted_class, COUNT(*) AS documents, "
                   "ROUND(AVG(class_conf), 2) AS mean_confidence FROM documents GROUP BY 1 ORDER BY 2 DESC"))
-    r = next((x for x in (load_json("doc_classifier_merged.json"), load_json("doc_classifier_fine.json")) if x), None)
+    r = next((x for x in (load_json("doc_classifier_merged.json"), load_json("doc_classifier.json"),
+                          load_json("doc_classifier_fine.json")) if x), None)
     if r:
         show(pd.DataFrame([{"method": k.split("/")[0], "text": k.split("/")[1], "macro-F1": round(v["macro_f1"], 3),
                             "accuracy": round(v["accuracy"], 3)} for k, v in r["runs"].items()]))
@@ -326,7 +327,7 @@ def tab_transformers(res):
     st.markdown("#### Transformer components")
     show(pd.DataFrame([
         {"task": "Semantic similarity (dense retrieval)",
-         "model": res["cfg"].get("retrieval", {}).get("embedding_model", ""), "shown in": "B, G"},
+         "model": retrieval_cfg(res["cfg"])["embedding_model"], "shown in": "B, G"},
         {"task": "Natural language inference (self-check, contradiction detection)", "model": names["nli"],
          "shown in": "E, F"},
         {"task": "Extractive question answering", "model": names["qa"], "shown in": "Ask, Evaluation"},
@@ -412,7 +413,11 @@ def tab_selfcheck():
         return
     st.markdown(f"{s['claims']} claims built from the filings: {s['true_claims']} true, "
                 f"{s['claims'] - s['true_claims']} with one deliberate error.")
-    v = s["verifiers"]
+    # the system checks with the source header in front of the passage, so that row is the one in use
+    v = {}
+    for name, m in s["verifiers"].items():
+        base = name.replace(" (in use)", "")
+        v[base + (" (in use)" if "(in use)" in name and base.endswith("+ source header") else "")] = m
     show(pd.DataFrame([{"verifier": name, "true claims accepted": round(value(m["true_claims_accepted"]), 3),
                         "wrong claims caught (recall)": round(value(m["recall"]), 3),
                         "precision": round(value(m["precision"]), 3), "F1": round(value(m["f1"]), 3),
@@ -429,7 +434,7 @@ def tab_optimisation():
     x = load_json("experiments.json")
     o = load_json("optimisation.json")
     if not x and not o:
-        missing("16_optimise.py and python scripts/18_experiments.py")
+        st.info("No results yet: run `python scripts/16_optimise.py` and `python scripts/18_experiments.py`.")
         return
     x, o = x or {}, o or {}
     parts = [("Chunk size", x.get("chunk_size"), "chunk size"),
